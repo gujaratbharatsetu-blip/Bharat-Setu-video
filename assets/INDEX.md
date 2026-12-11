@@ -1,0 +1,19 @@
+# BHARAT SETU image library (reuse before generating new)
+
+| File | What it shows | Style | Made for |
+|---|---|---|---|
+| mughal-bhag1/babur.jpg | Babur, Mughal miniature portrait (public domain, British Museum) | real painting | Mughal ભાગ 1 |
+| mughal-bhag1/px_crown.jpg | 13-year-old Akbar being crowned in a garden, courtiers bowing | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_humrun.jpg | Humayun fleeing on horseback across a desert at sunset | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_army.jpg | Mughal cavalry coming down from snowy Afghan mountains | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_baburyoung.jpg | 11-year-old Babur on a big throne in Fergana | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_kabul.jpg | Babur on a hill above Kabul looking east | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_panipat.jpg | Battle of Panipat: cannons vs war elephants | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_baburold.jpg | Old Babur alone in an Agra garden at sunset | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_shersha.jpg | Sher Shah Suri victorious on a rearing horse | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_amarkot.jpg | Amarkot fort at night, newborn baby (Akbar) in a royal tent | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_stairs.jpg | Library stairs with fallen turban and books, oil lamp | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_surat.jpg | Busy 16th-century Surat port, pilgrims and merchants | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_court.jpg | Akbar's court with Birbal, Tansen, Todar Mal | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_english.jpg | English ship and traders landing at Surat (early 1600s) | Pixar 3D | Mughal ભાગ 1 |
+| mughal-bhag1/px_shahjahan.jpg | Old Shah Jahan looking at the Taj Mahal from Agra Fort | Pixar 3D | Mughal ભાગ 1 |
