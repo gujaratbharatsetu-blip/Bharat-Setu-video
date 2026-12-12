@@ -24,3 +24,7 @@
 
 ## Brand
 - `assets/brand/bharat_setu_logo.png`: original BHARAT SETU logo (never alter)
+- `assets/brand/BharatSetu_Intro_CleanWhite_9x16.mp4` / `_16x9.mp4`: approved logo intro (clean white, red line, logo rises, sponsor ad slot below), 4.9 s, with music + welcome voice
+- `assets/brand/welcome_voice.wav`: reusable voice line "નમસ્કાર, ભારત સેતુ ન્યૂઝમાં આપનું સ્વાગત છે" (Ritesh), starts at 1.45 s in the intro
+- `assets/brand/s3music.wav`: clean intro music (pluck chord + soft note)
+- `tools/intro_cleanwhite.py`: renderer for the intro; set AD (sponsor image) or AD_TXT to change the ad slot
