@@ -2,7 +2,7 @@ import sys,math,subprocess
 sys.path.insert(0,'/home/claude/kas'); sys.path.insert(0,'/home/claude/prem')
 from rbase import *
 FPS=30; DUR=4.9
-AD=None; AD_TXT='સંપર્ક કરો: ભારત સેતુ ન્યૂઝ'; RED=(220,28,40); NAVY=(16,32,92)
+AD=None; AD_TXT='સંપર્ક કરો: 93263 58974'; RED=(220,28,40); NAVY=(16,32,92)
 def eo(x): x=max(0,min(1,x)); return 1-(1-x)**4
 def eio(x): x=max(0,min(1,x)); return 4*x**3 if x<0.5 else 1-(-2*x+2)**3/2
 def render(W,H,out,still=None):
@@ -55,7 +55,7 @@ def render(W,H,out,still=None):
                 dd.rounded_rectangle([ax,ay+off,ax+aw,ay+ah+off],radius=28,fill=(255,255,255,255),outline=(225,225,232,255),width=3)
                 dd.rounded_rectangle([ax+aw/2-110,ay+off-22,ax+aw/2+110,ay+off+22],radius=22,fill=RED); dd.text((ax+aw/2,ay+off),'જાહેરાત',font=F(30,900),fill=(255,255,255),anchor='mm')
                 dd.text((ax+aw/2,ay+off+ah*0.42),'તમારી જાહેરાત અહીં',font=F(64 if port else 56,900),fill=NAVY,anchor='mm')
-                dd.text((ax+aw/2,ay+off+ah*0.72),AD_TXT,font=F(38 if port else 32,800),fill=(110,110,125),anchor='mm')
+                dd.text((ax+aw/2,ay+off+ah*0.72),AD_TXT,font=F(46 if port else 38,900),fill=RED,anchor='mm')
             lay.putalpha(lay.getchannel('A').point(lambda v:int(v*ka))); img.alpha_composite(lay)
         # outro: quick white fade last 0.25s
         if T>DUR+1: img.alpha_composite(Image.new('RGBA',(W,H),(255,255,255,int(255*(T-(DUR-0.2))/0.2))))
