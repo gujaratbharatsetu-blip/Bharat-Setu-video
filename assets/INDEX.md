@@ -21,3 +21,6 @@
 ## People
 - `assets/people/hirabhai_solanki_mla_rajula_jafrabad.jpg`: Hirabhai Solanki, MLA Rajula-Jafrabad (portrait, black shirt), from user, Dec 2026
 - `assets/people/hirabhai_solanki_mla_2.jpg`: Hirabhai Solanki, office photo with tea cup (avoid for complaint stories)
+
+## Brand
+- `assets/brand/bharat_setu_logo.png`: original BHARAT SETU logo (never alter)
