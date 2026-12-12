@@ -28,3 +28,5 @@
 - `assets/brand/welcome_voice.wav`: reusable voice line "નમસ્કાર, ભારત સેતુ ન્યૂઝમાં આપનું સ્વાગત છે" (Ritesh), starts at 1.45 s in the intro
 - `assets/brand/s3music.wav`: clean intro music (pluck chord + soft note)
 - `tools/intro_cleanwhite.py`: renderer for the intro; set AD (sponsor image) or AD_TXT to change the ad slot
+- **FINAL INTRO (always use):** `assets/brand/BharatSetu_RedIntro_9x16.mp4` / `_16x9.mp4` (4.3 s: original red sting, tone first, welcome voice at 0.35 s). Raw parts: `RedLogo_9x16.mp4`, `RedLogo_16x9.mp4`, `redlogo.wav` (tone, use at volume 0.55), `welcome_voice.wav`.
+- The clean-white intro files above are rejected; do not use them.
