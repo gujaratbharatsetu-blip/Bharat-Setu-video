@@ -17,3 +17,7 @@
 | mughal-bhag1/px_court.jpg | Akbar's court with Birbal, Tansen, Todar Mal | Pixar 3D | Mughal ભાગ 1 |
 | mughal-bhag1/px_english.jpg | English ship and traders landing at Surat (early 1600s) | Pixar 3D | Mughal ભાગ 1 |
 | mughal-bhag1/px_shahjahan.jpg | Old Shah Jahan looking at the Taj Mahal from Agra Fort | Pixar 3D | Mughal ભાગ 1 |
+
+## People
+- `assets/people/hirabhai_solanki_mla_rajula_jafrabad.jpg`: Hirabhai Solanki, MLA Rajula-Jafrabad (portrait, black shirt), from user, Dec 2026
+- `assets/people/hirabhai_solanki_mla_2.jpg`: Hirabhai Solanki, office photo with tea cup (avoid for complaint stories)
