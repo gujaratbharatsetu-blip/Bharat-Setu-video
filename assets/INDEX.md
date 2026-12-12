@@ -30,3 +30,4 @@
 - `tools/intro_cleanwhite.py`: renderer for the intro; set AD (sponsor image) or AD_TXT to change the ad slot
 - **FINAL INTRO (always use):** `assets/brand/BharatSetu_RedIntro_9x16.mp4` / `_16x9.mp4` (4.3 s: original red sting, tone first, welcome voice at 0.35 s). Raw parts: `RedLogo_9x16.mp4`, `RedLogo_16x9.mp4`, `redlogo.wav` (tone, use at volume 0.55), `welcome_voice.wav`.
 - The clean-white intro files above are rejected; do not use them.
+- `assets/brand/closing_voice.wav`: reusable closing line "તમારા વિસ્તારના સ્થાનિક સમાચાર જોવા માટે અત્યારે જ ફોલો કરો ભારત સેતુ ન્યુઝને" (Ritesh voice); append after the reporter line instead of generating it
