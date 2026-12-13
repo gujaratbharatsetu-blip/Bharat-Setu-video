@@ -37,3 +37,7 @@ Each is labelled "પ્રતીકાત્મક તસવીર" in video. G
 - `assets/generated/2026-12-13-top5/botad_sewage_plant_locked_symbolic.png`: locked, idle municipal sewage plant with padlocked gate (Botad story; reuse for any sewage/plant-closure story)
 - `assets/generated/2026-12-13-top5/surat_manja_parcels_symbolic.png`: Surat warehouse, boxes of manja spools, two police constables out of focus (Chalthan / manja seizure stories; face-blur if reused)
 - `assets/generated/2026-12-13-top5/cold_foggy_morning_symbolic.png`: foggy cold morning with roadside fire and tea stall (weather / winter stories)
+
+## Graphics and thumbnails (14 Dec 2026)
+- `assets/graphics/gujarat_map_navy.png`: Gujarat outline map, navy fill, 1397x1120; Jetpur pin at about (550, 711) px; reuse for any Gujarat location pin
+- `assets/thumbnails/jetpur_murder_thumbnail_16x9.jpg` / `jetpur_murder_cover_9x16.jpg`: Jetpur Helipad ground murder story (accused Riyaz Kadri), reporter Nayan Ravrani
