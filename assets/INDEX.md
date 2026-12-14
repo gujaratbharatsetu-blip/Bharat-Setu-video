@@ -44,3 +44,9 @@ Each is labelled "પ્રતીકાત્મક તસવીર" in video. G
 - `assets/thumbnails/jetpur_daru_post_4x5.jpg` / `jetpur_daru_story_9x16.jpg`: Jetpur liquor raid news card (₹5.83 lakh, 2 arrested, 10 absconding), source Jetpur City Police press note 13 Dec 2026
 - `assets/thumbnails/rajula_snehmilan_thumbnail_16x9.jpg` / `rajula_snehmilan_cover_9x16.jpg`: Rajula-Jafrabad Congress Sneh Milan (Paresh Dhanani face), 14 Dec 2026
 - `assets/thumbnails/sultanpur_ganja_thumbnail_16x9.jpg` / `sultanpur_ganja_cover_9x16.jpg`: Sultanpur (Gondal) SOG ganja seizure, accused Jivanbhai Babariya (police photo), 108 g ganja vs ₹20,000 bike, 15 Dec 2026
+
+## Generated (AI, symbolic, 15 Dec 2026) — reuse, do not regenerate
+Label "પ્રતીકાત્મક તસવીર" in video. Seedream 5 Pro via ElevenLabs.
+- `assets/generated/2026-12-15-junagadh/checkdam_repair_symbolic.jpg`: rural Saurashtra check dam with fresh cement repair, sand bags, shovel (check dam / irrigation / water-works stories)
+- `assets/generated/2026-12-15-junagadh/govt_office_files_cash_symbolic.jpg`: old govt office desk, files tied with red tape, rubber stamp, ₹500 notes under a file (bribery / corruption / ACB stories)
+- `assets/thumbnails/junagadh_lanch_thumbnail_16x9.jpg` / `junagadh_lanch_cover_9x16.jpg`: Junagadh Panchayat-Irrigation officer Rajeshkumar Chavda ₹10,000 bribe story, 15 Dec 2026
