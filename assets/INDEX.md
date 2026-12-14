@@ -43,3 +43,4 @@ Each is labelled "પ્રતીકાત્મક તસવીર" in video. G
 - `assets/thumbnails/jetpur_murder_thumbnail_16x9.jpg` / `jetpur_murder_cover_9x16.jpg`: Jetpur Helipad ground murder story (accused Riyaz Kadri), reporter Nayan Ravrani
 - `assets/thumbnails/jetpur_daru_post_4x5.jpg` / `jetpur_daru_story_9x16.jpg`: Jetpur liquor raid news card (₹5.83 lakh, 2 arrested, 10 absconding), source Jetpur City Police press note 13 Dec 2026
 - `assets/thumbnails/rajula_snehmilan_thumbnail_16x9.jpg` / `rajula_snehmilan_cover_9x16.jpg`: Rajula-Jafrabad Congress Sneh Milan (Paresh Dhanani face), 14 Dec 2026
+- `assets/thumbnails/sultanpur_ganja_thumbnail_16x9.jpg` / `sultanpur_ganja_cover_9x16.jpg`: Sultanpur (Gondal) SOG ganja seizure, accused Jivanbhai Babariya (police photo), 108 g ganja vs ₹20,000 bike, 15 Dec 2026
