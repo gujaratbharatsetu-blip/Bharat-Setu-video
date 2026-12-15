@@ -51,3 +51,10 @@ Label "પ્રતીકાત્મક તસવીર" in video. Seedream 5 P
 - `assets/generated/2026-12-15-junagadh/checkdam_repair_symbolic.jpg`: rural Saurashtra check dam with fresh cement repair, sand bags, shovel (check dam / irrigation / water-works stories)
 - `assets/generated/2026-12-15-junagadh/govt_office_files_cash_symbolic.jpg`: old govt office desk, files tied with red tape, rubber stamp, ₹500 notes under a file (bribery / corruption / ACB stories)
 - `assets/thumbnails/junagadh_lanch_thumbnail_16x9.jpg` / `junagadh_lanch_cover_9x16.jpg`: Junagadh Panchayat-Irrigation officer Rajeshkumar Chavda ₹10,000 bribe story, 15 Dec 2026
+
+## Dhoraji stray dogs (saved 15 Dec 2026, reuse, do not regenerate)
+Label "પ્રતીકાત્મક ગ્રાફિક" in video.
+- `assets/generated/2026-12-12-dhoraji-dogs/stray_dogs_angry_symbolic.jpg`: pack of angry street dogs at sunset, Pixar 3D
+- `assets/generated/2026-12-12-dhoraji-dogs/school_children_scared_dogs_symbolic.jpg`: scared school children, street dogs behind, Pixar 3D
+- `assets/generated/2026-12-12-dhoraji-dogs/palika_officer_sleeping_symbolic.jpg`: officer asleep at desk, dogs chasing people outside, Pixar 3D
+- `assets/thumbnails/dhoraji_shwan_cctv_thumbnail_16x9.jpg` / `dhoraji_shwan_cctv_cover_9x16.jpg`: Dhoraji CCTV dog attack on girl beside mother, reporter Nayan Ravrani
