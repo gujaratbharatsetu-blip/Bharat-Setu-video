@@ -61,3 +61,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/rail/cartoon_20942.jpg` (with text) / `cartoon_20942_raw.png` (no text): colour editorial cartoon of an overcrowded sleeper coach, helpless passenger with ticket and phone, empty TTE chair, RPF constable writing and walking off; no real faces; reuse for any train-crowding / RailMadad story
 - `assets/rail/satire_card_20942_s3.jpg`: real-photo satire card, train 20942 (crowd, S3 board, RPF jawan)
 - 2026-12-17: videos/2026-12-17/train20942_news_9x16.mp4 (ટ્રેન 20942 ન્યૂઝ, 9:16), assets/thumbnails/train20942_cover_9x16.jpg, train20942_thumbnail_16x9.jpg (RPF જવાન ચહેરો)
+- 2026-12-17: videos/2026-12-17/train20942_news_16x9.mp4 (YouTube long)
