@@ -58,3 +58,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/generated/2026-12-12-dhoraji-dogs/school_children_scared_dogs_symbolic.jpg`: scared school children, street dogs behind, Pixar 3D
 - `assets/generated/2026-12-12-dhoraji-dogs/palika_officer_sleeping_symbolic.jpg`: officer asleep at desk, dogs chasing people outside, Pixar 3D
 - `assets/thumbnails/dhoraji_shwan_cctv_thumbnail_16x9.jpg` / `dhoraji_shwan_cctv_cover_9x16.jpg`: Dhoraji CCTV dog attack on girl beside mother, reporter Nayan Ravrani
+- `assets/rail/cartoon_20942.jpg` (with text) / `cartoon_20942_raw.png` (no text): colour editorial cartoon of an overcrowded sleeper coach, helpless passenger with ticket and phone, empty TTE chair, RPF constable writing and walking off; no real faces; reuse for any train-crowding / RailMadad story
+- `assets/rail/satire_card_20942_s3.jpg`: real-photo satire card, train 20942 (crowd, S3 board, RPF jawan)
