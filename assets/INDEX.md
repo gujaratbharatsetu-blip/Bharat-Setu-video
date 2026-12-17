@@ -63,3 +63,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - 2026-12-17: videos/2026-12-17/train20942_news_9x16.mp4 (ટ્રેન 20942 ન્યૂઝ, 9:16), assets/thumbnails/train20942_cover_9x16.jpg, train20942_thumbnail_16x9.jpg (RPF જવાન ચહેરો)
 - 2026-12-17: videos/2026-12-17/train20942_news_16x9.mp4 (YouTube long)
 - 2026-12-17: videos/2026-12-17-jafrabad-zinga/ (જાફરાબાદ ઝીંગા, US વેપાર કરાર, 9:16 + 16:9), assets/thumbnails/jafrabad_zinga_thumbnail_16x9.jpg, jafrabad_zinga_cover_9x16.jpg (હમીરભાઈ સોલંકી, કનૈયાલાલ સોલંકી)
+- 2026-12-17: videos/2026-12-17-rajula-okha-bus/ (રાજુલા-ઓખા સ્લીપર બસ, 9:16 + 16:9 + _yt), assets/thumbnails/rajula_okha_bus_thumbnail_16x9.jpg, rajula_okha_bus_cover_9x16.jpg (હીરાભાઈ સોલંકી + બસ)
