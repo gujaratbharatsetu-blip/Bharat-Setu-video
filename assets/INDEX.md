@@ -66,3 +66,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - 2026-12-17: videos/2026-12-17-rajula-okha-bus/ (રાજુલા-ઓખા સ્લીપર બસ, 9:16 + 16:9 + _yt), assets/thumbnails/rajula_okha_bus_thumbnail_16x9.jpg, rajula_okha_bus_cover_9x16.jpg (હીરાભાઈ સોલંકી + બસ)
 - 2026-12-18: videos/2026-12-18-rajkot-dumper/ (રાજકોટ સાત હનુમાન રોંગ સાઈડ ડમ્પર અકસ્માત, 9:16 + 16:9), assets/thumbnails/rajkot_dumper_thumbnail_16x9.jpg, rajkot_dumper_cover_9x16.jpg (ઘટનાસ્થળ, પસાર થતા વ્યક્તિ + ડમ્પર; ચહેરો ડ્રાઈવર નથી), reporter Nayan Ravrani
 - 2026-12-18: videos/2026-12-18-dhoraji-mahi/ (ધોરાજીની માહી અંટાળા, NCC એર વિંગ રાષ્ટ્રીય કેમ્પ, 9:16 + 16:9), assets/thumbnails/dhoraji_mahi_thumbnail_16x9.jpg, dhoraji_mahi_cover_9x16.jpg; assets/people/mahi_antala_ncc_dhoraji.jpg (Mahi Antala in NCC uniform, from user)
+
+## Plastic (polymer) note story, 19 Dec 2026 — reuse
+- `assets/people/sanjay_malhotra_rbi_governor_cutout.png`: RBI Governor Sanjay Malhotra, background removed (from user photo)
+- `assets/stock/unsplash/`: free Unsplash photos (rupee notes, coins, cotton field/boll, plastic bottles/river, Indian men on phones, washing machine; `counting.jpg` shows US dollars, avoid for India stories)
+- `assets/thumbnails/plastic_note_thumbnail_16x9.jpg` / `plastic_note_cover_9x16.jpg`: white official style (Ahmedabad-Media-like layout, BHARAT SETU branding)
