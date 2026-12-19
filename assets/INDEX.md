@@ -81,3 +81,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/news_build_kagvadar.py`, `news_audio_kagvadar.py`, `news_thumb_kagvadar.py`: full locked-format renderer (hook, body graphics with map pin, number card, route card, stamps, question card, demand chips, bite tags, reporter card, ticker), synthesized SFX (whoosh/ding/pop/stamp) and music bed; reuse as the template for the next story
 - `tools/fonts/`: Noto Sans Gujarati 700/900 and Hind Vadodara 600/700 (Gujarati + Latin digits merged)
 - End card: last 5.3 s of the previous video (e.g. Derdi Hamlo) reused as is, with `closing_voice.wav`
+
+## Vadhera Agniveer welcome, 19 Dec 2026
+- `videos/2026-12-19-vadhera-agniveer/` (વઢેરા, જાફરાબાદ: અગ્નિવીર ધર્મેશભાઈ બાંભણિયાનું ભવ્ય સ્વાગત, 9:16 88.5 s + 16:9_yt), reporter Rasid Sumra; clip audio muted (DJ film songs, copyright)
+- `assets/people/dharmesh_bambhaniya_agniveer_vadhera.jpg`: Dharmeshbhai Bambhaniya, Agniveer, in uniform (frame from reporter's clip)
+- `assets/thumbnails/vadhera_agniveer_thumbnail_16x9.jpg` / `vadhera_agniveer_cover_9x16.jpg`
+- `tools/news_build_vadhera.py`: renderer with person card, flag icon, phone icon card (adds to the Kagvadar template)
+- Note: the "→" sign is not in the Gujarati fonts (renders as a box); use "+" or draw arrows
