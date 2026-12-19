@@ -74,3 +74,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/derdi_hamlo_thumbnail_16x9.jpg` / `derdi_hamlo_cover_9x16.jpg`: Derdi Dhar Awas Yojana (Jetpur) attack on family, 2 injured referred to Junagadh, reporter Nayan Ravrani, 19 Dec 2026
 
 - `assets/thumbnails/jetpur_kankiya_thumbnail_16x9.jpg` / `jetpur_kankiya_cover_9x16.jpg`: Jetpur Kankiya Plot murder (Faizal Pathan, 30, near HDFC Bank), police jeep + ambulance frames, no face photo (user asked not to use the victim photo), reporter Nayan Ravrani, 19 Dec 2026
+
+## Kagvadar peacock story, 19 Dec 2026
+- `videos/2026-12-19-kagvadar-mor/` (કાગવદર, વીણા એનર્જી પવનચક્કી લાઈનમાં મોરનું મોત, 9:16 + 16:9 + 16:9_yt), reporter Rasid Sumra
+- `assets/thumbnails/kagvadar_mor_thumbnail_16x9.jpg` / `kagvadar_mor_cover_9x16.jpg` (સ્થાનિક રહીશનો ચહેરો + મૃત મોર, "૪ મહિના = ૪ મોર")
+- `tools/news_build_kagvadar.py`, `news_audio_kagvadar.py`, `news_thumb_kagvadar.py`: full locked-format renderer (hook, body graphics with map pin, number card, route card, stamps, question card, demand chips, bite tags, reporter card, ticker), synthesized SFX (whoosh/ding/pop/stamp) and music bed; reuse as the template for the next story
+- `tools/fonts/`: Noto Sans Gujarati 700/900 and Hind Vadodara 600/700 (Gujarati + Latin digits merged)
+- End card: last 5.3 s of the previous video (e.g. Derdi Hamlo) reused as is, with `closing_voice.wav`
