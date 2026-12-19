@@ -71,3 +71,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/sanjay_malhotra_rbi_governor_cutout.png`: RBI Governor Sanjay Malhotra, background removed (from user photo)
 - `assets/stock/unsplash/`: free Unsplash photos (rupee notes, coins, cotton field/boll, plastic bottles/river, Indian men on phones, washing machine; `counting.jpg` shows US dollars, avoid for India stories)
 - `assets/thumbnails/plastic_note_thumbnail_16x9.jpg` / `plastic_note_cover_9x16.jpg`: white official style (Ahmedabad-Media-like layout, BHARAT SETU branding)
+- `assets/thumbnails/derdi_hamlo_thumbnail_16x9.jpg` / `derdi_hamlo_cover_9x16.jpg`: Derdi Dhar Awas Yojana (Jetpur) attack on family, 2 injured referred to Junagadh, reporter Nayan Ravrani, 19 Dec 2026
