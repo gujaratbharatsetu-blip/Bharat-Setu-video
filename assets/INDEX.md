@@ -88,3 +88,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/vadhera_agniveer_thumbnail_16x9.jpg` / `vadhera_agniveer_cover_9x16.jpg`
 - `tools/news_build_vadhera.py`: renderer with person card, flag icon, phone icon card (adds to the Kagvadar template)
 - Note: the "→" sign is not in the Gujarati fonts (renders as a box); use "+" or draw arrows
+
+## Dhoraji garbage allegation, 19 Dec 2026 (white-card theme, like the plastic-note story)
+- `videos/2026-12-19-dhoraji-kachro/` (ધોરાજી નગરપાલિકા, કચરાના નામે ₹32 લાખનો કથિત આક્ષેપ, AAP/ASAP નેતા ધાર્મિક માથુકિયા; 9:16 + 16:9, 99.6 s), reporter Nayan Ravrani
+- `assets/people/dharmik_mathukiya_asap.jpg`: Dharmik Mathukiya, ASAP state president (frame from his statement video)
+- `assets/thumbnails/dhoraji_kachro_thumbnail_16x9.jpg` / `dhoraji_kachro_cover_9x16.jpg`: white official thumbnail style (grey line, red-outlined key pill, navy tilted pill, person, red bottom bar, logo in white box)
+- `tools/news_build_whitecards.py`: renderer with the white-card theme (list_card with coloured header + tick/cross rows, calc_card for allegation arithmetic, source_card for "side not known"); `tools/news_thumb_whitetheme.py`: white thumbnail template
