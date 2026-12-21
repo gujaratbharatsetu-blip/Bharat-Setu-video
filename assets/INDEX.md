@@ -94,3 +94,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/dharmik_mathukiya_asap.jpg`: Dharmik Mathukiya, ASAP state president (frame from his statement video)
 - `assets/thumbnails/dhoraji_kachro_thumbnail_16x9.jpg` / `dhoraji_kachro_cover_9x16.jpg`: white official thumbnail style (grey line, red-outlined key pill, navy tilted pill, person, red bottom bar, logo in white box)
 - `tools/news_build_whitecards.py`: renderer with the white-card theme (list_card with coloured header + tick/cross rows, calc_card for allegation arithmetic, source_card for "side not known"); `tools/news_thumb_whitetheme.py`: white thumbnail template
+
+## Visavadar MLA office fire, 21 Dec 2026
+- `videos/2026-12-21-visavadar-office-aag/` (વિસાવદર, જૂનાગઢ: ધારાસભ્ય ગોપાલ ઇટાલિયાના કાર્યાલયમાં આગ અને ચોરી; 9:16 + 16:9, 88.2 s), no reporter named; sources: AAP press note, police statement
+- `assets/thumbnails/visavadar_aag_thumbnail_16x9.jpg` / `visavadar_aag_cover_9x16.jpg`
+- `tools/news_build_visavadar.py`: renderer with icon panels (fuse, door, petrol, fire, pc, file, cctv, police), 16:9 clip-left/cards-right layout, end card; `tools/news_audio_visavadar.py`, `tools/news_thumb_visavadar.py`
