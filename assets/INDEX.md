@@ -110,3 +110,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-21-jafrabad-triple-accident/` (જાફરાબાદ, સામા કાંઠા: ટ્રક અને બે બાઈકનો ટ્રિપલ અકસ્માત, 1 મોત, 2 ઈજાગ્રસ્ત; 9:16 + 16:9, 67 s), reporter Rasid Sumra
 - `assets/thumbnails/jafrabad_triple_thumbnail_16x9.jpg` / `jafrabad_triple_cover_9x16.jpg`
 - `tools/news_build_jafrabad.py` (icons: ambulance, truck, tractor, bike, hospital; toll cards), `news_audio_jafrabad.py`, `news_thumb_jafrabad.py`
+
+## Hemal-Dudhala highway accident, 21 Dec 2026
+- `videos/2026-12-21-hemal-dudhala-accident/` (જાફરાબાદ, હેમાળ-દુધાળા: કાર-બાઈક અકસ્માત, 2 મોત; 9:16 + 16:9, 82 s), reporter Rasid Sumra
+- `assets/thumbnails/hemal_dudhala_thumbnail_16x9.jpg` / `hemal_dudhala_cover_9x16.jpg`
+- `tools/news_build_hemal.py` (icons: car, man, woman; bite section), `news_audio_hemal.py`, `news_thumb_hemal.py`
