@@ -99,3 +99,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-21-visavadar-office-aag/` (વિસાવદર, જૂનાગઢ: ધારાસભ્ય ગોપાલ ઇટાલિયાના કાર્યાલયમાં આગ અને ચોરી; 9:16 + 16:9, 88.2 s), no reporter named; sources: AAP press note, police statement
 - `assets/thumbnails/visavadar_aag_thumbnail_16x9.jpg` / `visavadar_aag_cover_9x16.jpg`
 - `tools/news_build_visavadar.py`: renderer with icon panels (fuse, door, petrol, fire, pc, file, cctv, police), 16:9 clip-left/cards-right layout, end card; `tools/news_audio_visavadar.py`, `tools/news_thumb_visavadar.py`
+
+## Posters
+- `assets/posters/mitra_card_post_4x5.jpg` / `mitra_card_story_9x16.jpg`: ડિજિટલ મીડિયા મિત્ર કાર્ડ, Surat team, 21 Dec 2026
