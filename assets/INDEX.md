@@ -102,3 +102,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Posters
 - `assets/posters/mitra_card_post_4x5.jpg` / `mitra_card_story_9x16.jpg`: ડિજિટલ મીડિયા મિત્ર કાર્ડ, Surat team, 21 Dec 2026
+
+- `assets/brand/BharatSetu_YouTube_Banner.jpg`: YouTube channel banner 2560x1440, slogan "જનતાનો અવાજ, સત્તા સુધીનો સેતુ" (21 Dec 2026); drawn by `tools/youtube_banner.py`
