@@ -104,3 +104,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/posters/mitra_card_post_4x5.jpg` / `mitra_card_story_9x16.jpg`: ડિજિટલ મીડિયા મિત્ર કાર્ડ, Surat team, 21 Dec 2026
 
 - `assets/brand/BharatSetu_YouTube_Banner.jpg`: YouTube channel banner 2560x1440, slogan "જનતાનો અવાજ, સત્તા સુધીનો સેતુ" (21 Dec 2026); drawn by `tools/youtube_banner.py`
+- `tools/news_build_visavadar.py`: renderer with icon panels (fuse, door, petrol, fire, pc, file, cctv, police), 16:9 clip-left/cards-right layout, end card; `tools/news_audio_visavadar.py`, `tools/news_thumb_visavadar.py`
+
+## Jafrabad triple accident, 21 Dec 2026
+- `videos/2026-12-21-jafrabad-triple-accident/` (જાફરાબાદ, સામા કાંઠા: ટ્રક અને બે બાઈકનો ટ્રિપલ અકસ્માત, 1 મોત, 2 ઈજાગ્રસ્ત; 9:16 + 16:9, 67 s), reporter Rasid Sumra
+- `assets/thumbnails/jafrabad_triple_thumbnail_16x9.jpg` / `jafrabad_triple_cover_9x16.jpg`
+- `tools/news_build_jafrabad.py` (icons: ambulance, truck, tractor, bike, hospital; toll cards), `news_audio_jafrabad.py`, `news_thumb_jafrabad.py`
