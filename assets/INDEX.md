@@ -131,3 +131,13 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-22-babra-apmc/` (બાબરા, અમરેલી: APMC ચેરમેન જગદીશભાઈ નાકરાણી; 9:16 + 16:9, 84 s), no reporter named
 - `assets/thumbnails/babra_apmc_thumbnail_16x9.jpg` / `babra_apmc_cover_9x16.jpg`; `assets/people/jagdish_nakrani_babra_apmc_cutout.png` (from user)
 - `tools/news_build_babra.py` (icons: chair, safe, farmer, ticket, book, vote; counter card, seats card), `news_audio_babra.py`, `news_thumb_babra.py`
+
+## Upleta president vs media, 22 Dec 2026 (NEW THEME, reuse for every video)
+- `tools/news_build_newtheme_upleta.py` / `tools/news_thumb_newtheme_upleta.py`: renderer for the theme (white headline cards, logo without box, moving watermark, red-white bottom bar)
+- `assets/thumbnails/upleta_pramukh_thumbnail_16x9.jpg` / `upleta_pramukh_cover_9x16.jpg`, reporter Nayan Ravrani
+- `assets/people/varshaben_gajera_upleta_cutout.png`: Varshaben Gajera, Upleta Nagarpalika president, background removed
+
+## Jafrabad BJP karobari meeting, 22 Dec 2026
+- `videos/2026-12-22-jafrabad-karobari/` (જાફરાબાદ, અમરેલી; 9:16, 90 s), reporter Babubhai Vadhel (બાબુભાઈ વાઢેળ)
+- `assets/thumbnails/jafrabad_karobari_thumbnail_16x9.jpg` / `jafrabad_karobari_cover_9x16.jpg`
+- `assets/people/bharatbhai_mer_cutout.png`: Bharatbhai Mer, Baxi Panch Morcha vice president, background removed
