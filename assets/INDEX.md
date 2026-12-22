@@ -144,3 +144,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/jafrabad_theme/`: full renderer for this theme (`jb.py`, `gfx.py`, `build.py` for 9:16 + 16:9, `cues.json`, `gujmap.png`)
 - `tools/jafrabad_theme/short.py`: HIGHLIGHT YouTube Short (about 23 s) with the approved "પૂરો વીડિયો જુઓ" end card (long-video thumbnail, pulsing play button, red pill, moving arrows)
 - `tools/jafrabad_theme/short10.py yt|ig`: 10-second highlight for YouTube / Instagram (approved design, 23 Dec 2026)
+
+## Kumbhariya (Rajula) lions CCTV, 23 Dec 2026
+- `videos/2026-12-23-kumbhariya-lion/`: 9:16, 16:9 (68 s), 10 s highlights for YouTube and Instagram; reporter Imran Shaikh (ઇમરાન શેખ, જાફરાબાદ)
+- `assets/thumbnails/kumbhariya_lion_thumbnail_16x9.jpg` / `kumbhariya_lion_cover_9x16.jpg`
+- `assets/graphics/asiatic_lion_roar_cutout.png`: Asiatic lion, mouth open, background removed. Photo: Vivek Doshi on Unsplash. Always label "ફાઇલ ફોટો"
+- `tools/kumbhariya_lion/k.py 916|169|yt|ig`: one renderer for all four videos, with tracking red ring, CCTV chip, animal counter card
