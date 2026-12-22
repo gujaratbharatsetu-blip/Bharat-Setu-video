@@ -141,3 +141,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-22-jafrabad-karobari/` (જાફરાબાદ, અમરેલી; 9:16, 90 s), reporter Babubhai Vadhel (બાબુભાઈ વાઢેળ)
 - `assets/thumbnails/jafrabad_karobari_thumbnail_16x9.jpg` / `jafrabad_karobari_cover_9x16.jpg`
 - `assets/people/bharatbhai_mer_cutout.png`: Bharatbhai Mer, Baxi Panch Morcha vice president, background removed
+- `tools/jafrabad_theme/`: full renderer for this theme (`jb.py`, `gfx.py`, `build.py` for 9:16 + 16:9, `cues.json`, `gujmap.png`)
+- `tools/jafrabad_theme/short.py`: HIGHLIGHT YouTube Short (about 23 s) with the approved "પૂરો વીડિયો જુઓ" end card (long-video thumbnail, pulsing play button, red pill, moving arrows)
