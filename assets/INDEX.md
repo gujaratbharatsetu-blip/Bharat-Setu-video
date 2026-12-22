@@ -126,3 +126,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/nidatt_barot_rajkot_cutout.png`, `rajdeepsinh_jadeja_rajkot_congress_cutout.png`: background removed (from reporter's clips)
 - `assets/stock/unsplash/`: hornok (truck back, "Horn OK Please"), truckgr (truck front), bikesahm (bikes at signal), traffic (Mumbai street), gavel (court), puddle (wet broken road); label "પ્રતીકાત્મક તસવીર"
 - `tools/news_build_rajkot_vahan.py` (car_img + CarWipe: car rear with text being erased; needs `news_silence_map.py` as tm.py), `news_audio_rajkot_vahan.py`, `news_thumb_rajkot_vahan.py`
+
+## Babra APMC chairman election, 22 Dec 2026
+- `videos/2026-12-22-babra-apmc/` (બાબરા, અમરેલી: APMC ચેરમેન જગદીશભાઈ નાકરાણી; 9:16 + 16:9, 84 s), no reporter named
+- `assets/thumbnails/babra_apmc_thumbnail_16x9.jpg` / `babra_apmc_cover_9x16.jpg`; `assets/people/jagdish_nakrani_babra_apmc_cutout.png` (from user)
+- `tools/news_build_babra.py` (icons: chair, safe, farmer, ticket, book, vote; counter card, seats card), `news_audio_babra.py`, `news_thumb_babra.py`

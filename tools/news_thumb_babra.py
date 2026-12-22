@@ -1,0 +1,35 @@
+import sys; sys.argv=["x","169","A","0"]
+src=open("build.py").read(); exec(src.split("# ---------- media sources")[0])
+g=src[src.index("GREEN = "):src.index("def tick_icon")]; exec(g)
+exec(src[src.index("def ico(kind"):src.index("class Count")])
+LOGO=Image.open(REPO+"assets/brand/bharat_setu_logo.png").convert("RGBA"); GREY=(62,66,74)
+def fit(t,w): return t if t.width<=w else t.resize((w,int(t.height*w/t.width)),Image.LANCZOS)
+def P(im,a,x,y): im.paste(a,(int(x),int(y)),a)
+def lg(w): return LOGO.resize((w,int(LOGO.height*w/LOGO.width)),Image.LANCZOS)
+# white-studio photo: border flood fill for a soft cut-out
+ph=cv2.imread("src/jn.jpg"); h,w=ph.shape[:2]; big=cv2.resize(ph,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
+def base(w,h):
+    a=np.full((h,w,3),255,np.uint8); return Image.fromarray(a).convert("RGBA")
+def mult(im,hh,x,y,crop):
+    c=Image.open("work/jn_cut.png").convert("RGBA"); al=c.split()[3]; v=np.array(c.convert("RGB")).astype(np.float32)
+    m=np.clip((v.min(2)-150)/80,0,1)[...,None]; gy=v.mean(2,keepdims=True); v=v*(1-m)+m*(gy+.35*(v-gy)); v=v*(1-m)+(255*(v/255)**2.6)*m  # bring out the white kurta folds
+    c=Image.fromarray(v.astype(np.uint8)).convert("RGBA"); c.putalpha(al); c=c.crop(al.point(lambda q:255 if q>40 else 0).getbbox())
+    return c.resize((int(c.width*hh/c.height),hh),Image.LANCZOS)
+def grad(w,h):
+    g=np.linspace(250,205,h)[:,None,None]*np.ones((1,w,3)); return Image.fromarray(g.astype(np.uint8)).convert("RGBA")
+im=grad(1280,720)
+p=shadow(mult(im,1120,0,0,1.0),14,4,120); P(im,p,1280-p.width+70,130)
+P(im,pill("બાબરા | અમરેલી",H700,38,NAVY,WHITE,24,12,8),40,34)
+a=fit(text_img("15 વર્ષનું રાજ",F900,122,GREY),720); b=fit(text_img("ખતમ!",F900,190,RED,5,WHITE),700)
+P(im,a,40,130); P(im,b,36,140+a.height)
+s=ico("safe",190); P(im,s,44,505); t=text_img("₹20 કરોડની",F900,72,NAVY); q=pill("ચાવી કોને?",F900,62,RED,WHITE,22,12,10)
+P(im,t,256,500); P(im,q,256,590)
+n=pill("જગદીશભાઈ નાકરાણી, નવા ચેરમેન",H700,28,NAVY,WHITE,16,9,6); P(im,n,1280-n.width-20,720-n.height-14)
+l=lg(205); P(im,l,1280-l.width-14,12); im.convert("RGB").save("work/thumb.jpg",quality=94)
+im=grad(1080,1920); p=shadow(mult(im,1500,0,0,1.0),16,4,120); P(im,p,1080-p.width+150,700)
+l=lg(300); P(im,l,1080-l.width-40,215); P(im,pill("બાબરા | અમરેલી",H700,46,NAVY,WHITE,28,15,8),50,270)
+a=fit(text_img("15 વર્ષનું રાજ",F900,170,GREY),980); b=fit(text_img("ખતમ!",F900,240,RED,6,WHITE),540)
+P(im,a,50,440); P(im,b,50,455+a.height)
+P(im,ico("safe",250),50,1130); P(im,fit(text_img("₹20 કરોડની",F900,92,NAVY,5,WHITE),470),40,1410); P(im,pill("ચાવી કોને?",F900,74,RED,WHITE,24,14,10),40,1525)
+n=pill("જગદીશભાઈ નાકરાણી, નવા ચેરમેન",H700,42,NAVY,WHITE,24,12,6); P(im,n,1080-n.width-40,1745)
+im.convert("RGB").save("work/cover.jpg",quality=94)
