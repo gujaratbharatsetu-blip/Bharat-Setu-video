@@ -143,3 +143,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/bharatbhai_mer_cutout.png`: Bharatbhai Mer, Baxi Panch Morcha vice president, background removed
 - `tools/jafrabad_theme/`: full renderer for this theme (`jb.py`, `gfx.py`, `build.py` for 9:16 + 16:9, `cues.json`, `gujmap.png`)
 - `tools/jafrabad_theme/short.py`: HIGHLIGHT YouTube Short (about 23 s) with the approved "પૂરો વીડિયો જુઓ" end card (long-video thumbnail, pulsing play button, red pill, moving arrows)
+- `tools/jafrabad_theme/short10.py yt|ig`: 10-second highlight for YouTube / Instagram (approved design, 23 Dec 2026)
