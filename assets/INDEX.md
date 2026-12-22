@@ -115,3 +115,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-21-hemal-dudhala-accident/` (જાફરાબાદ, હેમાળ-દુધાળા: કાર-બાઈક અકસ્માત, 2 મોત; 9:16 + 16:9, 82 s), reporter Rasid Sumra
 - `assets/thumbnails/hemal_dudhala_thumbnail_16x9.jpg` / `hemal_dudhala_cover_9x16.jpg`
 - `tools/news_build_hemal.py` (icons: car, man, woman; bite section), `news_audio_hemal.py`, `news_thumb_hemal.py`
+
+## Rajkot Sahajanand Vatika dharna, 22 Dec 2026
+- `videos/2026-12-22-rajkot-sahajanand-vatika/` (રાજકોટ, કાલાવડ રોડ: સહજાનંદ વાટિકા સોસાયટીના રહેવાસીઓના ધરણા; 9:16 + 16:9, 78 s), reporter Indrajit Sayariya
+- `assets/thumbnails/rajkot_sahajanand_thumbnail_16x9.jpg` / `rajkot_sahajanand_cover_9x16.jpg` (white style, cut-out person)
+- `tools/news_build_rajkot_vatika.py` (icons: road, drop, light, cal, neta; 9:16 footage 1400 px high with pan, logo and chips lowered), `news_audio_rajkot_vatika.py`, `news_thumb_rajkot_vatika.py`
