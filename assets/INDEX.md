@@ -120,3 +120,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-22-rajkot-sahajanand-vatika/` (રાજકોટ, કાલાવડ રોડ: સહજાનંદ વાટિકા સોસાયટીના રહેવાસીઓના ધરણા; 9:16 + 16:9, 78 s), reporter Indrajit Sayariya
 - `assets/thumbnails/rajkot_sahajanand_thumbnail_16x9.jpg` / `rajkot_sahajanand_cover_9x16.jpg` (white style, cut-out person)
 - `tools/news_build_rajkot_vatika.py` (icons: road, drop, light, cal, neta; 9:16 footage 1400 px high with pan, logo and chips lowered), `news_audio_rajkot_vatika.py`, `news_thumb_rajkot_vatika.py`
+
+## Rajkot vehicle-text ban, Gujarat High Court, 22 Dec 2026
+- `videos/2026-12-22-rajkot-vahan-lakhan-hc/` (રાજકોટ: વાહનો પરના લખાણના પ્રતિબંધને હાઈકોર્ટમાં પડકાર; 9:16 + 16:9, 88 s), reporter Indrajit Sayariya; YouTube long: https://youtu.be/A0D4CZJ6I8k
+- `assets/people/nidatt_barot_rajkot_cutout.png`, `rajdeepsinh_jadeja_rajkot_congress_cutout.png`: background removed (from reporter's clips)
+- `assets/stock/unsplash/`: hornok (truck back, "Horn OK Please"), truckgr (truck front), bikesahm (bikes at signal), traffic (Mumbai street), gavel (court), puddle (wet broken road); label "પ્રતીકાત્મક તસવીર"
+- `tools/news_build_rajkot_vahan.py` (car_img + CarWipe: car rear with text being erased; needs `news_silence_map.py` as tm.py), `news_audio_rajkot_vahan.py`, `news_thumb_rajkot_vahan.py`
