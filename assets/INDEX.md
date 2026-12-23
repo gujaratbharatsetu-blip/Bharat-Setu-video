@@ -156,3 +156,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/rajkot_bhagvatipara/r.py`: builder; `road()` is a reusable animated wrong-side collision graphic (label it "પ્રતીકાત્મક ગ્રાફિક")
 - `assets/people/bhupendra_patel_cm_remote_cutout.png`: CM Bhupendra Patel holding the red remote, cut-out from own Gondal footage, 23 Dec 2026
 - `assets/thumbnails/gondal_cm_thumbnail_16x9.jpg`, `assets/thumbnails/gondal_cm_cover_9x16.jpg`: Gondal statue unveiling story
+
+## Jasadhar lion cubs (Gir Somnath), 23 Dec 2026
+- `videos/2026-12-23-jasadhar-sinhbal/`: 9:16, 16:9 (83 s), 11 s highlights for YouTube and Instagram; reporter Rasid Sumra (રસીદ સુમરા)
+- `assets/thumbnails/jasadhar_sinhbal_thumbnail_16x9.jpg` / `jasadhar_sinhbal_cover_9x16.jpg`
+- `assets/people/danabhai_bharwad_sinhbal_cutout.png`: Danabhai Bharwad with two cubs, background removed (from user's clip)
+- `assets/graphics/gir_lions/`: 6 Asiatic lion photos from Unsplash (photographer in the file name). Always label "ફાઇલ ફોટો"
+- `tools/jasadhar_sinhbal/k.py 916|169|yt|ig`: photo-story renderer (fast zoom shots, clapper board, phone, notice with stamp, 3 teams, chairman card)
