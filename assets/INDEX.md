@@ -163,3 +163,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/danabhai_bharwad_sinhbal_cutout.png`: Danabhai Bharwad with two cubs, background removed (from user's clip)
 - `assets/graphics/gir_lions/`: 6 Asiatic lion photos from Unsplash (photographer in the file name). Always label "ફાઇલ ફોટો"
 - `tools/jasadhar_sinhbal/k.py 916|169|yt|ig`: photo-story renderer (fast zoom shots, clapper board, phone, notice with stamp, 3 teams, chairman card)
+- `assets/people/hirabhai_solanki_cutout.png`: Hirabhai Solanki, MLA, background removed (from the user portrait), Dec 2026
+- `assets/thumbnails/rajula_rcc_road_thumbnail_16x9.jpg`, `rajula_rcc_road_cover_9x16.jpg`: Rajula RCC road story, 23 Dec 2026
+- `tools/rajula_rcc_road/`: builder for that story (names strip, jam and pending-list graphics)
