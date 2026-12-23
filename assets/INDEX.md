@@ -150,3 +150,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/kumbhariya_lion_thumbnail_16x9.jpg` / `kumbhariya_lion_cover_9x16.jpg`
 - `assets/graphics/asiatic_lion_roar_cutout.png`: Asiatic lion, mouth open, background removed. Photo: Vivek Doshi on Unsplash. Always label "ફાઇલ ફોટો"
 - `tools/kumbhariya_lion/k.py 916|169|yt|ig`: one renderer for all four videos, with tracking red ring, CCTV chip, animal counter card
+
+## Rajkot Bhagvatipara bridge crash (23 Dec 2026)
+- `assets/thumbnails/rajkot_bhagvatipara_thumbnail_16x9.jpg` / `rajkot_bhagvatipara_cover_9x16.jpg`: rickshaw and Creta collision, reporter Indrajit Sayriya
+- `tools/rajkot_bhagvatipara/r.py`: builder; `road()` is a reusable animated wrong-side collision graphic (label it "પ્રતીકાત્મક ગ્રાફિક")
