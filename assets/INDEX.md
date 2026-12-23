@@ -181,6 +181,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Timbi (Jafrabad) gauchar land, 23 Dec 2026
 - `assets/thumbnails/timbi_gauchar_thumbnail_16x9.jpg` / `timbi_gauchar_cover_9x16.jpg`; `assets/people/ghanshyam_bhalala_timbi_cutout.png`: Ghanshyambhai Bhalala, farmer leader, Timbi, background removed (from user photo)
+- `assets/posters/timbi_gauchar_whatsapp_plate.jpg`: WhatsApp status plate
 - `assets/stock/timbi_gauchar/`: Unsplash photos (cows, wild boar, thorn scrubland, thorns, Asiatic lion, leopard, farm land; photographer in the file name). Label "પ્રતીકાત્મક ફોટો", lion and leopard "ફાઇલ ફોટો"
 - `tools/timbi_gauchar/k.py 169|916`: photo-story renderer (still photos with slow zoom, two bites with cutaways, letter hidden then revealed, demand list). `prep.py` masks the phone number and signature on the letter
 - `videos/2026-12-23-timbi-gauchar/`: 16:9 (125 s), 11 s highlights for YouTube and Instagram
