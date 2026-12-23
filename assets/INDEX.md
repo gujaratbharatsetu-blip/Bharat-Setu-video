@@ -173,3 +173,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/mayur_changani_cutout.png`: from the photo the user gave
 - `assets/stock/unsplash/`: pylon, farmer and police photos (seen from behind). Always label "પ્રતીકાત્મક ફોટો"
 - `tools/mayur_changani/m2.py 916|169|yt|ig`: renderer; `plate.py`: status plate
+
+## Vijpadi (Savarkundla) case, 23 Dec 2026
+- `videos/2026-12-23-vijpadi-hatya/`: 16:9 and 9:16 (91 s), 8.5 s highlights for YouTube and Instagram; reporter Rasid Sumra (રસીદ સુમરા)
+- `assets/thumbnails/vijpadi_hatya_thumbnail_16x9.jpg` / `vijpadi_hatya_cover_9x16.jpg`, `assets/posters/vijpadi_hatya_whatsapp_plate.jpg` (WhatsApp status plate)
+- `tools/vijpadi_hatya/k.py 916|169|yt|ig`: renderer with timeline card (rowcard); `thumb.py` also makes the WhatsApp plate
