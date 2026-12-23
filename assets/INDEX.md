@@ -187,3 +187,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-23-timbi-gauchar/`: 16:9 (125 s), 11 s highlights for YouTube and Instagram
 - YouTube long video: https://youtu.be/LZj_Z7zJZMs ; `short.py yt|ig`: 10 s highlight
 - Credit line for the video: "અહેવાલ: ભારત સેતુ ન્યૂઝ ડેસ્ક" (no reporter named)
+
+- assets/people/chhatadiya_gramjan_cutout.png: છતડીયા (ધારી) ગ્રામજન, બાઈટ આપનાર, કટ-આઉટ
+- assets/thumbnails/chhatadiya_*.jpg, assets/posters/chhatadiya_whatsapp_plate.jpg: છતડીયા સ્ટોરી
+- tools/chhatadiya/: છતડીયા વીડિયોના બિલ્ડર
