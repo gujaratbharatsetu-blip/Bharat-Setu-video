@@ -166,3 +166,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/hirabhai_solanki_cutout.png`: Hirabhai Solanki, MLA, background removed (from the user portrait), Dec 2026
 - `assets/thumbnails/rajula_rcc_road_thumbnail_16x9.jpg`, `rajula_rcc_road_cover_9x16.jpg`: Rajula RCC road story, 23 Dec 2026
 - `tools/rajula_rcc_road/`: builder for that story (names strip, jam and pending-list graphics)
+
+## Mayur Changani bail (Bharuch, Mahuva), 23 Dec 2026
+- `videos/2026-12-23-mayur-changani-jamin/`: 16:9 and 9:16 (100 s), 12 s highlights for YouTube and Instagram. Long video: https://youtu.be/qOjuw0kVvTA
+- `assets/thumbnails/mayur_changani_thumbnail_16x9.jpg` / `mayur_changani_cover_9x16.jpg`; `assets/posters/mayur_changani_whatsapp_status_9x16.jpg`: WhatsApp status plate
+- `assets/people/mayur_changani_cutout.png`: from the photo the user gave
+- `assets/stock/unsplash/`: pylon, farmer and police photos (seen from behind). Always label "પ્રતીકાત્મક ફોટો"
+- `tools/mayur_changani/m2.py 916|169|yt|ig`: renderer; `plate.py`: status plate
