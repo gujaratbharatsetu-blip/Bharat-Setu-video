@@ -191,3 +191,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - assets/people/chhatadiya_gramjan_cutout.png: છતડીયા (ધારી) ગ્રામજન, બાઈટ આપનાર, કટ-આઉટ
 - assets/thumbnails/chhatadiya_*.jpg, assets/posters/chhatadiya_whatsapp_plate.jpg: છતડીયા સ્ટોરી
 - tools/chhatadiya/: છતડીયા વીડિયોના બિલ્ડર
+
+## Rajkot Aji Dam / ACB bribe case, 24 Dec 2026
+- `videos/2026-12-24-ajidem-lanch/`: 16:9 (120 s), 11 s highlights for YouTube and Instagram; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક". Long video: https://youtu.be/KOBwKVwT2Zc
+- `assets/thumbnails/ajidem_lanch_thumbnail_16x9.jpg` / `ajidem_lanch_cover_9x16.jpg`, `assets/posters/ajidem_lanch_whatsapp_plate.jpg`
+- `assets/people/police_officer_back_symbolic_cutout.png`: policeman seen from behind, background removed (Unsplash). Always label "પ્રતીકાત્મક ફોટો"
+- `assets/graphics/ajidem_police_station_sign.png`: Aji Dam police station sign, Rajkot (from user)
+- `tools/ajidem_lanch/`: photo-story renderer (menu card, bar jump, 1064 card, stamp)
