@@ -154,3 +154,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Rajkot Bhagvatipara bridge crash (23 Dec 2026)
 - `assets/thumbnails/rajkot_bhagvatipara_thumbnail_16x9.jpg` / `rajkot_bhagvatipara_cover_9x16.jpg`: rickshaw and Creta collision, reporter Indrajit Sayriya
 - `tools/rajkot_bhagvatipara/r.py`: builder; `road()` is a reusable animated wrong-side collision graphic (label it "પ્રતીકાત્મક ગ્રાફિક")
+- `assets/people/bhupendra_patel_cm_remote_cutout.png`: CM Bhupendra Patel holding the red remote, cut-out from own Gondal footage, 23 Dec 2026
+- `assets/thumbnails/gondal_cm_thumbnail_16x9.jpg`, `assets/thumbnails/gondal_cm_cover_9x16.jpg`: Gondal statue unveiling story
