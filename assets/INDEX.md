@@ -203,3 +203,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-24-jetpur-panchvati/`: 16:9 and 9:16 (87 s), 9 s highlights for YouTube and Instagram; reporter Nayanbhai Ravrani. Long video: https://youtu.be/BUAyEqFVZQ0
 - `assets/thumbnails/jetpur_panchvati_thumbnail_16x9.jpg` / `jetpur_panchvati_cover_9x16.jpg`, `assets/posters/jetpur_panchvati_whatsapp_plate.jpg`
 - `tools/jetpur_panchvati/`: build scripts (Google before/after photos, satellite zoom, day counter, broken-line card)
+
+## Shiyalbet (Jafrabad) drinking water, 24 Dec 2026
+- `videos/2026-12-24-shiyalbet-pani/`: 16:9 and 9:16 (115 s), 11 s highlights for YouTube and Instagram; credit "સહ પત્રકાર" only (no name). Long video: https://youtu.be/uoeuHq1NJvc
+- `assets/thumbnails/shiyalbet_pani_*`, `assets/posters/shiyalbet_pani_whatsapp_plate.jpg`
+- `assets/people/manjuben_sarpanch_shiyalbet_cutout.png`: Manjuben, sarpanch of Shiyalbet, background removed
+- `assets/stock/shiyalbet_pani/`: Unsplash photos (women with water pots, pipes in sea, dripping tap; photographer in the file name). Always label "પ્રતીકાત્મક ફોટો"
+- `tools/shiyalbet_pani/`: builder; `drift.py` is the coast map with the pipeline drifting to Mahuva; map formula: x=36+(lon-68.12)*208.2, y=36+(24.71-lat)*228.3 on gujmap.png
