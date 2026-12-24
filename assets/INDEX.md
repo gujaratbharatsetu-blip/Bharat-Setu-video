@@ -266,3 +266,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 - `people/akhilesh_yadav_cutout_2026-12-24.png`: Akhilesh Yadav cut-out, own footage, Rajkot airport, 24 Dec 2026
 - `thumbnails/rajkot_akhilesh_*`: thumbnail and cover; builder in `tools/rajkot_akhilesh`
+
+## Choki Sorath samuh lagna, Bhaktidham Ashram, 24 Dec 2026
+- `assets/thumbnails/choki_sorath_*`, `assets/posters/choki_sorath_whatsapp_plate.jpg`; reporter: Nayanbhai Ravrani
+- `assets/people/vijaybapu_choki_sorath_cutout.png`: Mahant Vijaybapu, folded hands, background removed
+- `tools/choki_sorath_samuh_lagna/`: builder and voice; `date` card, `towns` chips, `girls` row. The invitation card shows phone numbers at the bottom: crop them out
