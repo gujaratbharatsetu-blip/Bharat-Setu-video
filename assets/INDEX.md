@@ -256,3 +256,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/jafrabad_pani_trench_man_cutout.png`: man in blue cap at the trench, name not known; do not put a name on it
 - `tools/jafrabad_pani/`: builder (`k.py 169|916`, `sh.py` = 3 highlights A 14 s, B 12 s, C 9 s; `cal()` = water calendar card, `grid()` = tick list)
 - `videos/2026-12-24-jafrabad-pani/`: 16:9 and 9:16 (104 s), highlight A (14 s). Long video: https://youtu.be/zlEBW0caGN4
+
+## Babra truck-scooter accident, Dayaram Circle, 24 Dec 2026
+- `videos/2026-12-24-babra-truck-scooter/`: 16:9 and 9:16 (58 s), 10.5 s highlights for YouTube and Instagram; no reporter named in the source
+- `assets/thumbnails/babra_truck_scooter_*`, `assets/posters/babra_truck_scooter_whatsapp_plate.jpg`
+- `assets/graphics/babra_truck_cutout.png`: red truck, background removed, number plate blurred
+- `assets/people/babra_accident_woman_cutout.png`: injured woman, use only for this story
+- `tools/babra_truck_scooter/`: builder; `Turn` = animated top view of truck and scooter in a bend (label "પ્રતીકાત્મક ગ્રાફિક"); `plate_blur.py` blurs a yellow number plate
