@@ -279,3 +279,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Jetpur kite string injury, 25 Dec 2026
 - `assets/thumbnails/jetpur_patang_dori_thumbnail_16x9.jpg` / `jetpur_patang_dori_cover_9x16.jpg`, `assets/posters/jetpur_patang_dori_whatsapp_plate.jpg`, `assets/people/gaurav_makwana_jetpur_cutout.png`; reporter Chirag Solanki
 - `tools/jetpur_patang_dori/`: build scripts; `kite.py` is a reusable illustrated scene (boy walking, kite string drops on the hand)
+
+## Christmas greeting (AI generated, 25 Dec 2026): reuse, do not regenerate
+- `assets/generated/2026-12-25-christmas/`: `1_star.jpg` Bethlehem star, `2_nativity.jpg` baby Jesus with Mary and Joseph, `3_church.jpg` candle prayer in church, `4_santa.jpg` Santa with lantern and gift, `5_tree.jpg` family at Christmas tree and church (all 1152x2048)
+- `assets/audio/bharatsetu_christmas_theme_2026.mp3`: own instrumental theme, 36 s
+- `assets/posters/4_WhatsApp_Plate_Natal.jpg`: WhatsApp status plate; renderer in `tools/christmas_2026/`
