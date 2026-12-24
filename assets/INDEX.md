@@ -275,3 +275,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-24-jetpur-ladi-road/`: 16:9 (110 s) and 11 s 9:16 highlight; reporter Chirag Solanki
 - `assets/people/jayesh_radadiya_*`: Jayesh Radadiya, MLA Jetpur (from user; use label "ફાઇલ ફોટો")
 - `assets/thumbnails/jetpur_ladi_road_*`; `tools/jetpur_ladi_road/`: builder (filling glass of red water, MLA cut-out, day and case counters)
+- `assets/posters/jetpur_ladi_road_whatsapp_plate.jpg`; long video: https://youtu.be/GMIBfJ3w2Dk
