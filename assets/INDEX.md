@@ -271,3 +271,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/choki_sorath_*`, `assets/posters/choki_sorath_whatsapp_plate.jpg`; reporter: Nayanbhai Ravrani
 - `assets/people/vijaybapu_choki_sorath_cutout.png`: Mahant Vijaybapu, folded hands, background removed
 - `tools/choki_sorath_samuh_lagna/`: builder and voice; `date` card, `towns` chips, `girls` row. The invitation card shows phone numbers at the bottom: crop them out
+## Jetpur Ladi Road red tap water, 24 Dec 2026
+- `videos/2026-12-24-jetpur-ladi-road/`: 16:9 (110 s) and 11 s 9:16 highlight; reporter Chirag Solanki
+- `assets/people/jayesh_radadiya_*`: Jayesh Radadiya, MLA Jetpur (from user; use label "ફાઇલ ફોટો")
+- `assets/thumbnails/jetpur_ladi_road_*`; `tools/jetpur_ladi_road/`: builder (filling glass of red water, MLA cut-out, day and case counters)
