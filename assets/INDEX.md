@@ -210,3 +210,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/manjuben_sarpanch_shiyalbet_cutout.png`: Manjuben, sarpanch of Shiyalbet, background removed
 - `assets/stock/shiyalbet_pani/`: Unsplash photos (women with water pots, pipes in sea, dripping tap; photographer in the file name). Always label "પ્રતીકાત્મક ફોટો"
 - `tools/shiyalbet_pani/`: builder; `drift.py` is the coast map with the pipeline drifting to Mahuva; map formula: x=36+(lon-68.12)*208.2, y=36+(24.71-lat)*228.3 on gujmap.png
+
+## Dungar (Rajula) J. N. Mehta High School reunion, 24 Dec 2026
+- `assets/thumbnails/dungar_snehmilan_*`, `assets/posters/dungar_snehmilan_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક" (no reporter name)
+- `assets/people/dungar_snehmilan_participant_cutout.png`: participant at the reunion, name not known; do not put a name on it
+- `tools/dungar_snehmilan/`: builder (class timeline, chat card, name cards, Google/guru card)
