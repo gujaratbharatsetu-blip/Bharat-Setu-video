@@ -49,6 +49,7 @@ P['2_indhan']=page('fuel.jpg','50% 62%',f['asof'],'પેટ્રોલ-ડી�
 <div style='{G};background:var(--m);color:#fff;border-radius:16px;padding:18px 14px 8px;font-size:38px;line-height:1.3;text-align:right'><span style='text-align:left'>ઇંધણ</span><span>ભાવ</span><span>તારીખ</span></div>{rows}
 <div style='height:30px'></div>{tag(f['tag'])}""",f['source'])
 def chg(v):
+    if not v: return "<div style='height:45px'></div>"
     dn=v.startswith('-'); c='#c4161c' if dn else '#0b7d3e'
     return f"<div class=num style='font-size:36px;line-height:1.25;color:{c}'><svg width=26 height=23 viewBox='0 0 34 30'><path d='{'M0 2H34L17 30Z' if dn else 'M0 28H34L17 0Z'}' fill='{c}'/></svg> {v.lstrip('+-')}</div>"
 def block(r):
