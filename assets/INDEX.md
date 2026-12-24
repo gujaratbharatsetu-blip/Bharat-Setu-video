@@ -221,5 +221,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/rajkot_ashva_show_*`, `assets/posters/rajkot_ashva_show_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક"
 - `assets/people/jitu_vaghani_horse_rajkot.png`: Jitu Vaghani on the white horse at Racecourse, Rajkot (from user's clip)
 - `tools/rajkot_ashva_show/`: builder (rider counter, chair vs horse card, face-following 9:16 crop)
-- people/hirabhai_solanki_cutout.png: હીરાભાઈ સોલંકી, ધારાસભ્ય રાજુલા (ફાઇલ ફોટો, કટ-આઉટ)
-- people/bharatbhai_mer_cutout.png: ભરતભાઈ મેર, પ્રદેશ ભાજપ બક્ષીપંચ મોરચા ઉપપ્રમુખ (કટ-આઉટ, 24-12-2026)
+- people/hirabhai_solanki_cutout_2026-12-24.png: હીરાભાઈ સોલંકી, ધારાસભ્ય રાજુલા (ફાઇલ ફોટો, કટ-આઉટ)
+- people/bharatbhai_mer_cutout_2026-12-24.png: ભરતભાઈ મેર, પ્રદેશ ભાજપ બક્ષીપંચ મોરચા ઉપપ્રમુખ (કટ-આઉટ, 24-12-2026)
