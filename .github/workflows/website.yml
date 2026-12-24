@@ -1,32 +1,28 @@
-# Bharat Setu website: takes new videos from the YouTube channel and publishes the "website" folder.
+# Bharat Setu website: takes new videos from the YouTube channel and publishes the "website" folder to the gh-pages branch.
 name: Website
 on:
   schedule: [{cron: '7,22,37,52 * * * *'}]
   workflow_dispatch:
   push: {branches: [main], paths: ['website/**', '.github/workflows/website.yml']}
-permissions: {contents: read, pages: write, id-token: write}
+permissions: {contents: write}
 concurrency: {group: website, cancel-in-progress: false}
 jobs:
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: website, filter: 'blob:none'}
-      - id: u
+      - env: {EVENT: '${{ github.event_name }}'}
         run: |
-          URL=https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/videos.json
-          if curl -fsSL "$URL?$(date +%s)" -o /tmp/live.json && python3 -m json.tool /tmp/live.json >/dev/null; then OLD=/tmp/live.json
-          elif [ "${{ github.event_name }}" = schedule ]; then echo "Live list not reachable, trying again next time"; exit 0
-          else OLD=website/videos.json; fi
-          cp "$OLD" /tmp/old.json
-          python3 website/update.py /tmp/new.json /tmp/old.json || { [ "${{ github.event_name }}" = schedule ] && exit 0; cp /tmp/old.json /tmp/new.json; }
-          if cmp -s /tmp/new.json /tmp/old.json && [ "${{ github.event_name }}" = schedule ]; then exit 0; fi
-          cp /tmp/new.json website/videos.json; rm -f website/update.py; echo go=1 >> "$GITHUB_OUTPUT"
-      - if: steps.u.outputs.go
-        uses: actions/upload-pages-artifact@v3
-        with: {path: website}
-      - if: steps.u.outputs.go
-        id: d
-        uses: actions/deploy-pages@v4
+          set -e
+          cp website/videos.json /tmp/old.json
+          if git fetch --depth 1 origin gh-pages; then git show FETCH_HEAD:videos.json > /tmp/live.json && cp /tmp/live.json /tmp/old.json
+          elif [ "$EVENT" = schedule ]; then echo "Published copy not reachable, trying again next time"; exit 0; fi
+          python3 website/update.py /tmp/new.json /tmp/old.json || cp /tmp/old.json /tmp/new.json
+          if cmp -s /tmp/new.json /tmp/old.json && [ "$EVENT" = schedule ]; then echo "No new videos"; exit 0; fi
+          mkdir /tmp/site && cp -r website/. /tmp/site && rm -f /tmp/site/update.py && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
+          URL=$(git config remote.origin.url); AUTH=$(git config --get http.https://github.com/.extraheader)
+          cd /tmp/site && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update website"
+          git -c http.https://github.com/.extraheader="$AUTH" push -f "$URL" gh-pages
