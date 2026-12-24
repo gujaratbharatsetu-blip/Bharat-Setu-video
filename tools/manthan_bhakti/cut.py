@@ -1,0 +1,17 @@
+import cv2,numpy as np
+a=cv2.imread('/mnt/user-data/uploads/b9a98aac-image.jpg')[12:688,0:586]
+a=cv2.resize(a,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
+a=cv2.addWeighted(a,1.35,cv2.GaussianBlur(a,(0,0),2),-.35,0)
+cv2.imwrite('couple.jpg',a,[1,95])
+s=cv2.resize(a,(586,676),interpolation=cv2.INTER_AREA);m=np.full(s.shape[:2],cv2.GC_PR_BGD,np.uint8)
+def P(pts,v): cv2.fillPoly(m,[np.int32(pts)-[0,12]],v)
+cv2.rectangle(m,(0,0),(300,110),0,-1);cv2.rectangle(m,(0,80),(55,280),0,-1);cv2.rectangle(m,(255,60),(300,150),0,-1);cv2.rectangle(m,(300,250),(372,325),0,-1);cv2.rectangle(m,(0,0),(586,14),0,-1)
+P([(170,140),(230,142),(280,180),(300,250),(300,340),(300,400),(290,470),(240,688),(0,688),(0,350),(50,320),(85,250),(110,170)],3)
+P([(400,20),(470,8),(540,40),(570,90),(585,120),(585,688),(240,688),(245,520),(270,440),(330,360),(410,300),(370,240),(330,180),(315,100),(350,50)],3)
+P([(130,190),(230,170),(270,220),(275,380),(270,430),(220,680),(10,680),(10,380),(80,330),(110,260)],1)
+P([(360,60),(470,20),(540,60),(570,130),(575,680),(260,680),(270,520),(300,430),(420,330),(390,250),(345,170),(330,110)],1)
+b=np.zeros((1,65));f=np.zeros((1,65));cv2.grabCut(s,m,None,b,f,6,cv2.GC_INIT_WITH_MASK)
+k=((m==1)|(m==3)).astype(np.uint8)*255;k=cv2.morphologyEx(k,cv2.MORPH_OPEN,np.ones((3,3)));n,l,st,_=cv2.connectedComponentsWithStats(k);k=((l==1+np.argmax(st[1:,4]))*255).astype(np.uint8)
+k=cv2.morphologyEx(k,cv2.MORPH_CLOSE,np.ones((5,5)));k=cv2.GaussianBlur(cv2.resize(k,(1172,1352),interpolation=cv2.INTER_CUBIC),(0,0),3);k=np.clip((k.astype(int)-110)*2,0,255).astype(np.uint8)
+cv2.imwrite('couple_cut.png',np.dstack([a,k]))
+q=k[...,None]/255.;cv2.imwrite('c.jpg',(a*q+255*(1-q)).astype(np.uint8))

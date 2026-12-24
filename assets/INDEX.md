@@ -236,3 +236,11 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/stock/rajkot_hadka/`: Unsplash photos (bones, backhoes, street cows, skull). Always label "પ્રતીકાત્મક ફોટો"
 - `assets/graphics/cow_head_cutout.png`: cow head, background removed (Unsplash, Anmol Agarwal)
 - `tools/rajkot_hadka/`: builder (`mk.py` writes `k.py`; `k.py 169|916|yt|ig`), route map with moving rickshaw, price card, stamp
+
+## Rajkot Manthan-Bhakti love marriage, Gujarat High Court, 24 Dec 2026
+- `videos/2026-12-24-rajkot-manthan-bhakti/`: 16:9 and 9:16 (127.6 s), 3 highlights (A 8.4 s, B 9.9 s, C 12 s), each for YouTube and Instagram; reporter Indrajit Sayriya
+- `assets/thumbnails/rajkot_manthan_bhakti_*`, `assets/posters/rajkot_manthan_bhakti_whatsapp_plate.jpg`
+- `assets/people/manthan_bhakti_rajkot_cutout.png`: couple, background removed (photo from user)
+- `assets/audio/prem_geet_hath_taro_zalyo_chhe.mp3`: original Gujarati love song (ElevenLabs), 60 s; sung 5-15 s and 41-51 s, instrumental 16-40 s
+- `assets/stock/manthan_bhakti/`: Unsplash photos (mehndi hands, ring, chairs, courtrooms, justice statue; photographer in the file name). Always label "પ્રતીકાત્મક ફોટો"
+- `tools/manthan_bhakti/`: builder (`m.py 169|916`, `sh.py` for highlights, `th.py`); twist stamps, route map, song break with hearts

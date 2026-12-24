@@ -1,0 +1,28 @@
+from gfx import *
+def rowcard(title,rows,foot,w,rh,hh,k,e0):
+    fT,fA,fB=(F(66),F(56),F(44,0)) if V else (F(54),F(48),F(38,0));fh=66 if V else 54;ht=hh+rh*len(rows)+fh
+    im,d,p=base(w,ht);d.rounded_rectangle((p,p,p+w,p+hh+20),22,fill=RED);d.rectangle((p,p+hh,p+w,p+hh+20),fill="white");d.text((p+w/2,p+hh/2+3),title,font=fT,fill="white",anchor="mm")
+    for i,(e,a,b) in enumerate(rows[:k]):
+        y=p+hh+i*rh+rh/2;hot=i==k-1;x=p+34
+        if hot: d.rounded_rectangle((p+12,y-rh/2+7,p+w-12,y+rh/2-5),14,fill=(253,238,239))
+        g=emoji(e,e0);im.alpha_composite(g,(int(x+(e0-g.width)/2),int(y-g.height/2)));d.text((x+e0+28,y-rh*.17),a,font=fA,fill=RED if hot else DK,anchor="lm");d.text((x+e0+28,y+rh*.25),b,font=fB,fill=GR,anchor="lm")
+    d.line((p+30,p+ht-fh,p+w-30,p+ht-fh),fill=(222,223,228),width=2);d.text((p+w/2,p+ht-fh/2+1),foot,font=F(36 if V else 32,0),fill=GR,anchor="mm");return im
+def reporter():
+    a,b="અહેવાલ","ઇન્દ્રજીત સાયરીયા";fa,fb=F(40 if V else 34,0),F(56 if V else 48);w=int(tl(b,fb))+75;hh=165 if V else 136;p=24
+    im=shadowed(w,hh,p,16,140,10);d=ImageDraw.Draw(im);d.rounded_rectangle((p,p,p+w,p+hh),16,fill="white");d.rounded_rectangle((p,p,p+16,p+hh),8,fill=RED);d.text((p+42,p+hh*.27),a,font=fa,fill=RED,anchor="lm");d.text((p+42,p+hh*.66),b,font=fb,fill=DK,anchor="lm");return np.array(im)
+def chip(t):
+    f=F(38 if V else 32,0);w=int(tl(t,f))+44;hh=62 if V else 54;im=Image.new("RGBA",(w,hh));d=ImageDraw.Draw(im);d.rounded_rectangle((0,0,w-1,hh-1),12,fill=(20,20,26,190));d.text((w/2,hh/2+3),t,font=f,fill="white",anchor="mm");return np.array(im)
+def endcard():
+    e=Image.new("RGB",(W,H),"white");d=ImageDraw.Draw(e);L=Image.open(R+"assets/brand/bharat_setu_logo.png").convert("RGBA");L.thumbnail((760,580) if V else (560,425),Image.LANCZOS)
+    y=360 if V else 50;e.paste(L,((W-L.width)//2,y),L);y+=L.height+(90 if V else 45);d.text((W/2,y),"તમારા વિસ્તારના સ્થાનિક સમાચાર માટે",font=F(56 if V else 52,0),fill=GR,anchor="mm");y+=130 if V else 105
+    f=F(64 if V else 58,0);t="ફોલો કરો: ભારત સેતુ ન્યૂઝ";w=tl(t,f)/2+50;d.rounded_rectangle((W/2-w,y-62,W/2+w,y+62),24,fill=RED);d.text((W/2,y+4),t,font=f,fill="white",anchor="mm")
+    y+=170 if V else 125;d.text((W/2,y),"જાહેરાત માટે સંપર્ક કરો",font=F(46 if V else 42,0),fill=GR,anchor="mm");y+=80 if V else 68;d.text((W/2,y),"9326358974",font=F(76 if V else 64,0),fill=RED,anchor="mm")
+    d.rectangle((0,0,W,14),fill=RED);d.rectangle((0,H-14,W,H),fill=RED);return np.array(e)[...,::-1].copy()
+def fit0(src,v,mute): 
+    h,w=src.shape[:2];cx,cy,z=v;ar=W/H;ch=h/z;cw=ch*ar
+    if cw>w/z: cw=w/z;ch=cw/ar
+    x=min(max(cx*w-cw/2,0),w-cw);y=min(max(cy*h-ch/2,0),h-ch);k=W/cw;M=np.float32([[k,0,-x*k],[0,k,-y*k]]);q=cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_AREA if k<.7 else cv2.INTER_LINEAR if k<1.3 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    if k>1.3: q=cv2.addWeighted(q,1.45,cv2.GaussianBlur(q,(0,0),2.5),-.45,0)
+    if mute: q=cv2.addWeighted(q,.62,cv2.cvtColor(cv2.cvtColor(q,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR),.38,-4)
+    return q
+def rowst(title,rows,foot,times,t1): return States(T,[rowcard(title,rows,foot,980 if V else 1180,180 if V else 150,110 if V else 88,k,130 if V else 108) for k in range(len(rows)+1)],times,t1)
