@@ -223,3 +223,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/rajkot_ashva_show/`: builder (rider counter, chair vs horse card, face-following 9:16 crop)
 - people/hirabhai_solanki_cutout_2026-12-24.png: હીરાભાઈ સોલંકી, ધારાસભ્ય રાજુલા (ફાઇલ ફોટો, કટ-આઉટ)
 - people/bharatbhai_mer_cutout_2026-12-24.png: ભરતભાઈ મેર, પ્રદેશ ભાજપ બક્ષીપંચ મોરચા ઉપપ્રમુખ (કટ-આઉટ, 24-12-2026)
+
+## Dhoraji Ward 1 open pits, 24 Dec 2026
+- `videos/2026-12-24-dhoraji-khada/`: 16:9 and 9:16 (68 s), 10 s highlights for YouTube and Instagram; reporter Indrajit Sayriya. Long video: https://youtu.be/bndiDuZdwFg
+- `assets/thumbnails/dhoraji_khada_*`, `assets/posters/dhoraji_khada_whatsapp_plate.jpg`
+- `assets/graphics/palika_officer_sleeping_car_in_pit.png` and `palika_officer_sleeping_cutout.png`: sleeping officer cartoon, with the stuck car in his window / background removed. Always label "પ્રતીકાત્મક ગ્રાફિક"
+- `tools/dhoraji_khada/`: builder; `pipe()` = road being dug for a pipe, `burst()` = water main burst (both animated)
