@@ -198,3 +198,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/police_officer_back_symbolic_cutout.png`: policeman seen from behind, background removed (Unsplash). Always label "પ્રતીકાત્મક ફોટો"
 - `assets/graphics/ajidem_police_station_sign.png`: Aji Dam police station sign, Rajkot (from user)
 - `tools/ajidem_lanch/`: photo-story renderer (menu card, bar jump, 1064 card, stamp)
+
+## Jetpur Panchvati Society water line, 24 Dec 2026
+- `videos/2026-12-24-jetpur-panchvati/`: 16:9 and 9:16 (87 s), 9 s highlights for YouTube and Instagram; reporter Nayanbhai Ravrani. Long video: https://youtu.be/BUAyEqFVZQ0
+- `assets/thumbnails/jetpur_panchvati_thumbnail_16x9.jpg` / `jetpur_panchvati_cover_9x16.jpg`, `assets/posters/jetpur_panchvati_whatsapp_plate.jpg`
+- `tools/jetpur_panchvati/`: build scripts (Google before/after photos, satellite zoom, day counter, broken-line card)
