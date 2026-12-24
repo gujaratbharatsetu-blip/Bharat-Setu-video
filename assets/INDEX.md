@@ -244,3 +244,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/audio/prem_geet_hath_taro_zalyo_chhe.mp3`: original Gujarati love song (ElevenLabs), 60 s; sung 5-15 s and 41-51 s, instrumental 16-40 s
 - `assets/stock/manthan_bhakti/`: Unsplash photos (mehndi hands, ring, chairs, courtrooms, justice statue; photographer in the file name). Always label "પ્રતીકાત્મક ફોટો"
 - `tools/manthan_bhakti/`: builder (`m.py 169|916`, `sh.py` for highlights, `th.py`); twist stamps, route map, song break with hearts
+
+## Jamnagar range IG surprise visit, 24 Dec 2026
+- `videos/2026-12-24-jamnagar-ig-visit/`: 16:9 and 9:16 (72 s), 11 s highlights for YouTube and Instagram; source: news desk (no reporter). Long video: https://youtu.be/fgVPhPQnIOk
+- `assets/thumbnails/jamnagar_ig_visit_*`, `assets/posters/jamnagar_ig_visit_whatsapp_plate.jpg`
+- `assets/people/jamnagar_police_officer_cutout_2026-12-24.png`: officer in peaked cap, cut from the user's clip
+- `tools/jamnagar_ig_visit/`: builder (location checklist, team card, map pin on Jamnagar)
