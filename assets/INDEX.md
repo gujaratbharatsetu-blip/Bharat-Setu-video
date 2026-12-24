@@ -229,3 +229,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/dhoraji_khada_*`, `assets/posters/dhoraji_khada_whatsapp_plate.jpg`
 - `assets/graphics/palika_officer_sleeping_car_in_pit.png` and `palika_officer_sleeping_cutout.png`: sleeping officer cartoon, with the stuck car in his window / background removed. Always label "પ્રતીકાત્મક ગ્રાફિક"
 - `tools/dhoraji_khada/`: builder; `pipe()` = road being dug for a pipe, `burst()` = water main burst (both animated)
+
+## Rajkot Sokhda cattle bones allegation, 24 Dec 2026
+- `videos/2026-12-24-rajkot-hadka/`: 16:9 and 9:16 (88.6 s), 10.8 s highlights for YouTube and Instagram; reporter Indrajit Sayriya. Long video: https://youtu.be/kbdozceEP2Q
+- `assets/thumbnails/rajkot_hadka_*`, `assets/posters/rajkot_hadka_whatsapp_plate.jpg`
+- `assets/stock/rajkot_hadka/`: Unsplash photos (bones, backhoes, street cows, skull). Always label "પ્રતીકાત્મક ફોટો"
+- `assets/graphics/cow_head_cutout.png`: cow head, background removed (Unsplash, Anmol Agarwal)
+- `tools/rajkot_hadka/`: builder (`mk.py` writes `k.py`; `k.py 169|916|yt|ig`), route map with moving rickshaw, price card, stamp
