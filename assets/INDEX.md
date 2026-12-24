@@ -276,3 +276,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/jayesh_radadiya_*`: Jayesh Radadiya, MLA Jetpur (from user; use label "ફાઇલ ફોટો")
 - `assets/thumbnails/jetpur_ladi_road_*`; `tools/jetpur_ladi_road/`: builder (filling glass of red water, MLA cut-out, day and case counters)
 - `assets/posters/jetpur_ladi_road_whatsapp_plate.jpg`; long video: https://youtu.be/GMIBfJ3w2Dk
+## Jetpur kite string injury, 25 Dec 2026
+- `assets/thumbnails/jetpur_patang_dori_thumbnail_16x9.jpg` / `jetpur_patang_dori_cover_9x16.jpg`, `assets/posters/jetpur_patang_dori_whatsapp_plate.jpg`, `assets/people/gaurav_makwana_jetpur_cutout.png`; reporter Chirag Solanki
+- `tools/jetpur_patang_dori/`: build scripts; `kite.py` is a reusable illustrated scene (boy walking, kite string drops on the hand)
