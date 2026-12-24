@@ -250,3 +250,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/jamnagar_ig_visit_*`, `assets/posters/jamnagar_ig_visit_whatsapp_plate.jpg`
 - `assets/people/jamnagar_police_officer_cutout_2026-12-24.png`: officer in peaked cap, cut from the user's clip
 - `tools/jamnagar_ig_visit/`: builder (location checklist, team card, map pin on Jamnagar)
+
+## Jafrabad water pipeline (Pipalikantha, Gayatri, Aghor Vadi), 24 Dec 2026
+- `assets/thumbnails/jafrabad_pani_*`, `assets/posters/jafrabad_pani_whatsapp_plate.jpg`; reporter Rasid Sumra
+- `assets/people/jafrabad_pani_trench_man_cutout.png`: man in blue cap at the trench, name not known; do not put a name on it
+- `tools/jafrabad_pani/`: builder (`k.py 169|916`, `sh.py` = 3 highlights A 14 s, B 12 s, C 9 s; `cal()` = water calendar card, `grid()` = tick list)
