@@ -255,3 +255,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/jafrabad_pani_*`, `assets/posters/jafrabad_pani_whatsapp_plate.jpg`; reporter Rasid Sumra
 - `assets/people/jafrabad_pani_trench_man_cutout.png`: man in blue cap at the trench, name not known; do not put a name on it
 - `tools/jafrabad_pani/`: builder (`k.py 169|916`, `sh.py` = 3 highlights A 14 s, B 12 s, C 9 s; `cal()` = water calendar card, `grid()` = tick list)
+- `videos/2026-12-24-jafrabad-pani/`: 16:9 and 9:16 (104 s), highlight A (14 s). Long video: https://youtu.be/zlEBW0caGN4
