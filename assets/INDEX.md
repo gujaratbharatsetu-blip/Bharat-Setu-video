@@ -216,3 +216,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/dungar_snehmilan_*`, `assets/posters/dungar_snehmilan_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક" (no reporter name)
 - `assets/people/dungar_snehmilan_participant_cutout.png`: participant at the reunion, name not known; do not put a name on it
 - `tools/dungar_snehmilan/`: builder (class timeline, chat card, name cards, Google/guru card)
+
+## Rajkot Ashva Show, minister Jitu Vaghani on horse, 24 Dec 2026
+- `assets/thumbnails/rajkot_ashva_show_*`, `assets/posters/rajkot_ashva_show_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક"
+- `assets/people/jitu_vaghani_horse_rajkot.png`: Jitu Vaghani on the white horse at Racecourse, Rajkot (from user's clip)
+- `tools/rajkot_ashva_show/`: builder (rider counter, chair vs horse card, face-following 9:16 crop)
