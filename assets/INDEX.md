@@ -263,3 +263,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/graphics/babra_truck_cutout.png`: red truck, background removed, number plate blurred
 - `assets/people/babra_accident_woman_cutout.png`: injured woman, use only for this story
 - `tools/babra_truck_scooter/`: builder; `Turn` = animated top view of truck and scooter in a bend (label "પ્રતીકાત્મક ગ્રાફિક"); `plate_blur.py` blurs a yellow number plate
+
+- `people/akhilesh_yadav_cutout_2026-12-24.png`: Akhilesh Yadav cut-out, own footage, Rajkot airport, 24 Dec 2026
+- `thumbnails/rajkot_akhilesh_*`: thumbnail and cover; builder in `tools/rajkot_akhilesh`
