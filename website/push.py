@@ -112,7 +112,7 @@ def poll(t,today):
 QUEUE='https://script.google.com/macros/s/AKfycbwc8KAAGCgcuYmaj3u0Ai0xvsLG1Z3s7RX9_EZUrMTby3VognkKV_6GKRuveEALPJ_gYg/exec?q=msgs'
 def queue():
     q=json.loads(urllib.request.urlopen(QUEUE,timeout=40).read()); return q if isinstance(q,list) else []
-def mark(t,i,o,new=0): call(f"{DB}/poll/m-{i}"+('?currentDocument.exists=false' if new else ''),t,'PATCH',{'fields':{k:{'stringValue':v} if isinstance(v,str) else {'integerValue':str(v)} for k,v in o.items()}})
+def mark(t,i,o,new=0): call(f"{DB}/poll/"+(f'm-{i}' if i else 'bhav')+('?currentDocument.exists=false' if new else ''),t,'PATCH',{'fields':{k:{'stringValue':v} if isinstance(v,str) else {'integerValue':str(v)} for k,v in o.items()}})
 def awake(): return 7<=(datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)).hour<22
 def ready(q): return [m for m in q if m.get('now') or awake()]
 def messages(t,k,q=None):
@@ -123,6 +123,17 @@ def messages(t,k,q=None):
             if e.code in(400,409,412): continue
             raise
         ok=send(t,k,{'title':m['h'],'body':m['b'],'url':m['l'],'tag':'m-'+m['id']}); mark(t,m['id'],{'n':len(ok),'g':' '.join(hashlib.sha256((p+m['id']).encode()).hexdigest()[:12] for p in ok[:20000])})
+def bhav(t,day):
+    """Keeps yesterday's last gold and silver price (rupees per gram x 10000, without duty) for the arrows in the app: poll/bhav."""
+    r=urllib.request.Request('https://xaus.com/api/v1/spot?currency=INR&compact=1',headers={'User-Agent':'BharatSetuNews/1.0 (+https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/)'})
+    j=json.loads(urllib.request.urlopen(r,timeout=20).read()); c=[round(j[x]*j['fx_rate']/31.1034768*1e4) for x in('spot_usd_oz','silver_usd_oz')]
+    if not(1e6<c[0]*1.0<1e9 and 1e5<c[1]<5e7): raise ValueError(c)
+    try: f={k:int(v['integerValue']) for k,v in call(f'{DB}/poll/bhav',t)['fields'].items()}
+    except urllib.error.HTTPError as e:
+        if e.code!=404: raise
+        f={'d':0,'pd':0,'pg':0,'ps':0,'cg':0,'cs':0}
+    if f['d'] and f['d']!=day: f.update(pd=f['d'],pg=f['cg'],ps=f['cs'])
+    f.update(d=day,cg=c[0],cs=c[1]); mark(t,None,f)
 def main(vids):
     t=token('https://www.googleapis.com/auth/cloud-platform'); now=datetime.now(timezone.utc); ist=now+timedelta(hours=5,minutes=30)
     st=read(t,'private/state') or {'last':now.strftime('%Y-%m-%dT%H:%M'),'sent':'','rules':''}
@@ -133,6 +144,8 @@ def main(vids):
         except Exception as e: print('access rules not updated yet:',e)
     try: poll(t,ist.strftime('%Y-%m-%d'))
     except Exception as e: print('vote:',type(e).__name__,e)
+    try: bhav(t,int(ist.strftime('%Y%m%d')))
+    except Exception as e: print('gold price:',type(e).__name__,e)
     k=key(t)
     if '--key' in sys.argv: json.dump({'k':k['pub']},open(sys.argv[-1],'w')); return
     q=[]
