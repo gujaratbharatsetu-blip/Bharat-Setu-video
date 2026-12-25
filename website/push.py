@@ -72,7 +72,10 @@ def send(t,k,m):
             return f'failed {c}'
         except Exception as e: return 'failed '+type(e).__name__
     with ThreadPoolExecutor(8) as p: r=list(p.map(one,phones(t)))
-    print('notification:',m['title'][:50],{x:r.count(x) for x in set(r)} or 'no phones yet'); return r.count('sent')
+    c={x:r.count(x) for x in sorted(set(r))} or 'no phones yet'; print('notification:',m['title'][:50],c)
+    # the last 20 results can be read in Firestore: private/log
+    old=(read(t,'private/log') or {}).get('log',''); write(t,'private/log',{'log':'\n'.join(([datetime.now(timezone.utc).strftime('%m-%dT%H:%MZ ')+m['title'][:40]+' '+str(c)]+old.split('\n'))[:20])})
+    return r.count('sent')
 def news(vs,last,now):
     """One message for the long videos published after "last" (never older than a day)."""
     since=max(last,(now-timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M'))
