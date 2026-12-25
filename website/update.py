@@ -77,7 +77,7 @@ def api(tok):
         o[s]=[(i['contentDetails']['videoId'],i['snippet']['title'],i['contentDetails']['videoPublishedAt']) for i in d['items'] if i['status']['privacyStatus']=='public' and 'videoPublishedAt' in i['contentDetails']]
     return o
 # Reporters: page name -> how their name is written in video descriptions
-REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya'}
+REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani'}
 def details(tok,vs):
     """Adds to each video: l = length in seconds, b = reporter named in the text, r = place among this week's five most viewed long videos."""
     seen={}
