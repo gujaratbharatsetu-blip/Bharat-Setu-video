@@ -18,4 +18,5 @@ jobs:
           git fetch --depth 1 origin gh-pages && git show FETCH_HEAD:videos.json > /tmp/live.json
           # after a change to the watcher itself: forget one video, so that the whole chain is tried for real
           if [ '${{ github.event_name }}' = push ]; then python3 -c "import json;v=json.load(open('/tmp/live.json'));json.dump(v[1:],open('/tmp/live.json','w'))"; fi
+          pip install -q pywebpush==2.5.0 || true
           python3 -u website/watch.py /tmp/live.json

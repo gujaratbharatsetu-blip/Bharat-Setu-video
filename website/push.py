@@ -1,6 +1,6 @@
 """Phone notifications for the website/app. Runs in the Website workflow after every check for new videos.
 Who gets them: phones whose owner pressed "Allow" (collection "push" in the project's Firestore: only the browser's own delivery address, no name or number).
-What is sent: one notification for new long videos since the last one (Shorts are left out), and any message in notify.json, once each.
+What is sent: one notification for new long videos since the last one (Shorts are left out), any message in notify.json, once each, and the messages the owner writes in the admin app.
 Quiet from 22:00 to 07:00 Indian time: news of the night goes out in the morning as one notification.
 The signing key is made on the first run and stays in Firestore (private/vapid); nobody else can read it."""
 import json,os,sys,hashlib,urllib.request,urllib.error
@@ -104,6 +104,18 @@ def poll(t,today):
         call(u,t,'PATCH',{'fields':{**{k:{'integerValue':'0'} for k in 'abcd'},'open':{'booleanValue':op}}}); print('vote opened:',p['id']); return
     print('votes:',{k:int(f[k]['integerValue']) for k in 'abcd'})
     if f['open']['booleanValue']!=op: call(u+'?updateMask.fieldPaths=open',t,'PATCH',{'fields':{'open':{'booleanValue':op}}})
+QUEUE='https://script.google.com/macros/s/AKfycbwc8KAAGCgcuYmaj3u0Ai0xvsLG1Z3s7RX9_EZUrMTby3VognkKV_6GKRuveEALPJ_gYg/exec?q=msgs'
+def queue():
+    q=json.loads(urllib.request.urlopen(QUEUE,timeout=40).read()); return q if isinstance(q,list) else []
+def mark(t,i,o,new=0): call(f"{DB}/poll/m-{i}"+('?currentDocument.exists=false' if new else ''),t,'PATCH',{'fields':{k:{'integerValue':str(v)} for k,v in o.items()}})
+def messages(t,k,q=None):
+    """The owner's messages from the admin app (tools/login/Code.gs keeps them). poll/m-ID is made first and only one job can make it, so nothing goes out twice; the admin app reads the result there."""
+    for m in sorted(queue() if q is None else q,key=lambda m:m['s']):
+        try: mark(t,m['id'],{'n':-1},1)
+        except urllib.error.HTTPError as e:
+            if e.code in(400,409,412): continue
+            raise
+        n=send(t,k,{'title':m['h'],'body':m['b'],'url':m['l'],'tag':'m-'+m['id']}); mark(t,m['id'],{'n':n})
 def main(vids):
     t=token('https://www.googleapis.com/auth/cloud-platform'); now=datetime.now(timezone.utc); ist=now+timedelta(hours=5,minutes=30)
     st=read(t,'private/state') or {'last':now.strftime('%Y-%m-%dT%H:%M'),'sent':'','rules':''}
@@ -116,7 +128,12 @@ def main(vids):
     except Exception as e: print('vote:',type(e).__name__,e)
     k=key(t)
     if '--key' in sys.argv: json.dump({'k':k['pub']},open(sys.argv[-1],'w')); return
+    q=[]
+    try: q=queue(); mark(t,'check',{'n':len(q),'at':int(now.timestamp())})
+    except Exception as e: print('messages:',type(e).__name__,e)
     if not 7<=ist.hour<22: print('quiet hours'); return
+    messages(t,k,q)
+    if vids=='--messages': return
     sent=st['sent'].split()
     for m in json.load(open(HERE+'/notify.json',encoding='utf-8')):
         # marked as sent only once a phone has received it

@@ -25,6 +25,11 @@ const hex = b => b.map(x => ('0' + (x & 255).toString(16)).slice(-2)).join('');
 const sign = u => u + '.' + hex(Utilities.computeHmacSha256Signature(u, PR.getProperty('SECRET')));
 const who = t => { const u = String(t || '').split('.')[0]; if (!/^[0-9a-f]{12}$/.test(u) || sign(u) !== t) throw 'login';
   const r = tab('લોકો').getDataRange().getValues().find(x => x[3] === u); if (!r) throw 'login'; return { u: u, n: r[0], m: String(r[1]) }; };
+// The admin app has its own login: the owner's number, checked by SMS inside the admin app. A login in the news app does not open it.
+const asign = u => u + '.' + hex(Utilities.computeHmacSha256Signature('admin.' + u, PR.getProperty('SECRET')));
+const boss = t => { const u = String(t || '').split('.')[0]; if (!/^[0-9a-f]{12}$/.test(u) || asign(u) !== t) throw 'login';
+  const r = tab('લોકો').getDataRange().getValues().find(x => x[3] === u); if (!r || String(r[1]) !== OWNER) throw 'login'; };
+const msgs = () => { try { return JSON.parse(PR.getProperty('MSG') || '[]'); } catch (e) { return []; } };
 const now = () => Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy HH:mm');
 const text = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, n);
 const mob = m => { m = String(m || '').replace(/\D/g, '').slice(-10); if (!/^[6-9]\d{9}$/.test(m)) throw 'number'; return m; };
@@ -32,30 +37,38 @@ const sms = (p, d) => { const k = PR.getProperty('SM_KEY'); if (!k) throw 'off';
   const r = UrlFetchApp.fetch('https://api.startmessaging.com/otp/' + p, { method: 'post', contentType: 'application/json', headers: { 'X-API-Key': k }, payload: JSON.stringify(d), muteHttpExceptions: true });
   let j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {} return { ok: r.getResponseCode() < 300, c: r.getResponseCode(), j: j, s: r.getContentText() }; };
 const A = {
-  otp(q) { const m = mob(q.m), C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; const C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
     const all = PR.getProperty('DAY') === d ? +PR.getProperty('DAYN') : 0, one = +C.get('n' + m) || 0;
     if (all >= DAY_MAX) throw 'full'; if (one >= NUM_MAX) throw 'many';
     const r = sms('send', { phoneNumber: '+91' + m, idempotencyKey: Utilities.getUuid() });
     if (!r.ok) { console.error('send', r.c, r.s.slice(0, 300)); throw /RATE_LIMIT/.test(r.s) ? 'many' : 'sms'; }
     PR.setProperties({ DAY: d, DAYN: String(all + 1) }); C.put('n' + m, String(one + 1), 21600);
     const id = r.j.data && r.j.data.requestId || r.j.requestId; C.put('r' + id, m, 600); return { r: id }; },
-  ok(q) { const m = CacheService.getScriptCache().get('r' + q.r); if (!m) throw 'late'; const n = text(q.n, 40); if (n.length < 2) throw 'name';
+  ok(q) { const m = CacheService.getScriptCache().get('r' + q.r); if (!m) throw 'late'; if (q.adm && m !== OWNER) throw 'owner'; const n = q.adm ? 'માલિક' : text(q.n, 40); if (n.length < 2) throw 'name';
     if (!/^\d{4,6}$/.test(q.c)) throw 'code';
     const r = sms('verify', { requestId: q.r, otpCode: q.c });
     if (!r.ok || (r.j.data && r.j.data.verified === false)) { console.warn('verify', r.c, r.s.slice(0, 300)); throw /EXPIRED|EXCEEDED|ALREADY/.test(r.s) ? 'late' : 'code'; }
     CacheService.getScriptCache().remove('r' + q.r);
     const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u;
-    if (i > 0) { u = v[i][3]; t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); }
-    return { t: sign(u), n: n }; },
+    if (i > 0) { u = v[i][3]; if (!q.adm) t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); }
+    return { t: q.adm ? asign(u) : sign(u), n: n }; },
   like(q) { const w = who(q.t), t = tab('લાઈક'), v = t.getDataRange().getValues();
     (q.v || []).slice(0, 50).forEach(x => { if (!/^[\w-]{11}$/.test(x.id)) return; const i = v.findIndex(r => r[5] === w.u && r[6] === x.id);
       if (q.on && i < 0) { const row = [now(), w.n, w.m, text(x.t, 150), 'https://youtu.be/' + x.id, w.u, x.id]; t.appendRow(row); v.push(row); }
       else if (!q.on && i > 0) { t.deleteRow(i + 1); v.splice(i, 1); } }); return {}; },
-  adm(q) { const w = who(q.t); if (w.m !== OWNER) throw 'owner';
+  // A message to every phone. It waits in MSG; the GitHub job (website/push.py) reads it with doGet?q=msgs and sends it once.
+  msg(q) { boss(q.t); const T = text(q.h, 60), B = text(q.b, 160), l = String(q.l || './').trim(), L = msgs(), d = now().slice(0, 10);
+    if (T.length < 3) throw 'title'; if (l !== './' && l !== './#vote' && !/^https:\/\/[^\s<>"']{4,300}$/.test(l)) throw 'link';
+    if (L.filter(x => x.d.indexOf(d) === 0).length >= 10) throw 'max'; if (L[0] && L[0].h === T && L[0].b === B && Date.now() - L[0].s < 6e5) throw 'dup';
+    const m = { id: hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 16), h: T, b: B, l: l, d: now(), s: Date.now() };
+    PR.setProperty('MSG', JSON.stringify([m].concat(L).slice(0, 12)));
+    try { const S = SpreadsheetApp.openById(PR.getProperty('SHEET')); let t = S.getSheetByName('સંદેશ'); if (!t) { t = S.insertSheet('સંદેશ'); t.appendRow(['ક્યારે', 'શીર્ષક', 'સંદેશ', 'લિંક', 'કોડ']); } t.appendRow([m.d, T, B, l, m.id]); } catch (e) { console.error(e); }
+    return { msgs: msgs() }; },
+  adm(q) { boss(q.t);
     const P = tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]), K = tab('લાઈક').getDataRange().getDisplayValues().slice(1).filter(x => x[6]), n = {}, v = {};
     K.forEach(x => { n[x[5]] = (n[x[5]] || 0) + 1; const o = v[x[6]] = v[x[6]] || { id: x[6], t: x[3], c: 0, w: [] }; o.c++; if (o.w.length < 100) o.w.push(x[1]); });
     const d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy');
-    return { people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
+    return { msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
       list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
   del(q) { const w = who(q.t); ['લાઈક', 'લોકો'].forEach(n => { const t = tab(n), v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
 };
@@ -63,4 +76,4 @@ function doPost(e) { let o; const L = LockService.getScriptLock();
   try { L.waitLock(20000); const q = JSON.parse(e.postData.contents); if (!Object.prototype.hasOwnProperty.call(A, q.a)) throw 'bad'; o = Object.assign({ ok: 1 }, A[q.a](q)); }
   catch (x) { if (typeof x !== 'string') console.error(x); o = { ok: 0, e: typeof x === 'string' ? x : 'err' }; } finally { L.releaseLock(); }
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function doGet() { return ContentService.createTextOutput('{"ok":1}').setMimeType(ContentService.MimeType.JSON); }
+function doGet(e) { return ContentService.createTextOutput(e && e.parameter && e.parameter.q === 'msgs' ? JSON.stringify(msgs().filter(x => Date.now() - x.s < 1296e5)) : '{"ok":1}').setMimeType(ContentService.MimeType.JSON); }
