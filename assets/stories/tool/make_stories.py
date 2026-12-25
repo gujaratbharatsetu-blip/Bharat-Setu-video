@@ -31,16 +31,17 @@ def page(bg,pos,kick,title,body,src):
     return f"""<meta charset=utf-8><style>:root{{{th}}}{CSS}{X.get(bg,'')}</style><div class=bl style="background-image:url({im})"></div><div class=ti></div><div class=ph style="background-image:url({im});background-position:{pos}"></div><div class=sh></div>
 <div class=hd><div class=kr><div class=k>{kick}</div></div><h1>{title}</h1></div><img class=lg src="{u('assets/brand/bharat_setu_logo.png')}">
 <div class=bd>{body}</div><div class=src>{src}</div><div class=ft><span>ફોલો કરો ભારત સેતુ ન્યૂઝ</span><span style='font-size:32px'>{d['date']}, {d['weekday']}</span></div>"""
-m,f,k=d['morning'],d['fuel'],d['market']
+m,f,k=d['morning'],d['fuel'],d.get('market')
 cell="style='flex:1;background:var(--t);border-radius:22px;padding:24px 30px 16px'"
 lab="style='font-size:36px;color:color-mix(in srgb,var(--ink) 68%,white);line-height:1.3'"
 sp=f"<div style='background:var(--a);border-radius:18px;padding:20px 30px 10px;font-size:46px;line-height:1.35;text-align:center'>{m['special']}</div>" if m.get('special') else ''
 P={}
-c4=''.join(f"<div style='background:var(--t);border-radius:22px;padding:22px 6px 14px'><div style='font-size:31px;line-height:1.3;opacity:.72'>{x}</div><div class='num{' red' if i>1 else ''}' style='font-size:54px;line-height:1.25'>{y}</div></div>" for i,(x,y) in enumerate([('સૂર્યોદય',m['sunrise']),('સૂર્યાસ્ત',m['sunset']),('મહત્તમ',m['tmax']+'°'),('લઘુત્તમ',m['tmin']+'°')]))
+c4=''.join(f"<div style='background:var(--t);border-radius:22px;padding:22px 6px 14px'><div style='font-size:31px;line-height:1.3;opacity:.72'>{x}</div><div class='num{' red' if i>1 else ''}' style='font-size:54px;line-height:1.25'>{y}</div></div>" for i,(x,y) in enumerate([c for c in [('સૂર્યોદય',m['sunrise']),('સૂર્યાસ્ત',m['sunset']),('મહત્તમ',m['tmax']+'°' if m.get('tmax') else ''),('લઘુત્તમ',m['tmin']+'°' if m.get('tmin') else '')] if c[1]]))
+nc4=c4.count('border-radius:22px')
 P['1_suprabhat']=page('morning.jpg','50% 60%','સુપ્રભાત','શુભ સવાર, <b>સુરત</b>',f"""
 <div style='display:flex;align-items:center;gap:34px'><div class=num style='font-size:210px;line-height:1;color:var(--r);height:190px'>{d['day']}</div><div style='font-size:62px;line-height:1.3'>{d['month']}<br><span class=red>{d['weekday']}</span></div></div>
 <div style='margin:16px 0 22px;border-left:12px solid var(--r);padding-left:28px'><div style='font-family:N;font-weight:400;font-size:72px;line-height:1.35'>{m['tithi']}</div><div style='font-size:36px;color:color-mix(in srgb,var(--ink) 68%,white);line-height:1.3'>{m['tithi_note']}</div></div>
-<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;text-align:center'>{c4}</div>
+<div style='display:grid;grid-template-columns:repeat({nc4},1fr);gap:14px;margin-bottom:22px;text-align:center'>{c4}</div>
 <div style='display:flex;justify-content:space-between;font-size:42px;margin-bottom:18px'><span>વિક્રમ સંવત {m['samvat']}</span><span>ચંદ્ર રાશિ: <span class=red>{m['rashi']}</span></span></div>{sp}""",m['source'])
 tag=lambda t:f"<div style='background:var(--m);color:#fff;border-radius:18px;padding:20px 26px 10px;font-size:42px;line-height:1.35;text-align:center'>{t}</div>"
 G="display:grid;grid-template-columns:1.75fr 1.1fr .85fr"
@@ -55,7 +56,7 @@ def chg(v):
 def block(r):
     c=lambda x,l:f"<div style='background:var(--t);text-align:center;border-left:{l}'><div style='background:var(--m);color:var(--a);font-size:42px;line-height:1.3;padding:15px 0 7px'>{x[0]}</div><div class=num style='font-size:55px;line-height:1.2;padding-top:20px'>{x[1]}</div>{chg(x[2])}"+(f"<div style='font-size:27px;line-height:1.3;opacity:.75'>{x[3]}</div>" if x[3] else '')+"<div style='height:16px'></div></div>"
     return f"<div style='display:grid;grid-template-columns:230px 1fr 1fr;border-radius:24px;overflow:hidden;margin-bottom:26px'><div style='background:var(--d);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:40px;line-height:1.3;padding:8px'>{r[0]}<span style='font-size:30px;color:var(--a)'>{r[1]}</span></div>{c(r[2],'0')}{c(r[3],'4px solid #fff')}</div>"
-P['3_bajar']=page('gold.jpg','50% 50%',k['asof'],'સુરત બજાર<br><b>સોનું-ચાંદી</b>',''.join(block(k[x]) for x in ('idx','metal','fx') if k.get(x)),k['source'])
+if k: P['3_bajar']=page('gold.jpg','50% 50%',k['asof'],'સુરત બજાર<br><b>સોનું-ચાંદી</b>',''.join(block(k[x]) for x in ('idx','metal','fx') if k.get(x)),k['source'])
 # choghadiya: 8 equal parts from sunrise to sunset, first one fixed by weekday (0=Monday)
 import datetime
 CY=['ઉદ્વેગ','ચલ','લાભ','અમૃત','કાળ','શુભ','રોગ']; GOOD={'ચલ','લાભ','અમૃત','શુભ'}
