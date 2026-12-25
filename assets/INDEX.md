@@ -353,3 +353,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/ajidem_settlement/`: builder (`build.py st|snd|p1|p2`, `short.py`, `thumb.py`): split screen for portrait clips, "settlement store" shop, receipt, ₹ counter, balance scale, zero-tolerance bus, commissioner checklist
 
 - `assets/thumbnails/dhoraji_putlu_*`, `assets/posters/dhoraji_putlu_whatsapp_plate.jpg`, `assets/people/jayesh_chaudhary_dhoraji_cutout.png` (community leader, Dhoraji), `videos/2026-12-25-dhoraji-putlu/`; reporter Indrajit Sayriya; `tools/dhoraji_putlu/`: builder (year calendar running back, file going round a circle)
+
+## Jafrabad lok dayro (Koli Samaj Sankul, Rajula), 25 Dec 2026
+- `assets/music/lokdayro_instrumental_90s.mp3`: dayro music bed (harmonium, tabla, dholak, no singing), 90 s, made with ElevenLabs; reuse for any dayro, fair or festive story, do not regenerate
+- `assets/thumbnails/jafrabad_lokdayro_*`, `assets/posters/jafrabad_lokdayro_whatsapp_plate.jpg`; reporter Rasid Sumra (Amreli district reporter)
+- `tools/jafrabad_lokdayro/`: builder (`build.py 169`, `short10.py yt`, `thumb.py`): three-clip split for tall footage, RBI note with ban ring, 84 lamps, building rising floor by floor
