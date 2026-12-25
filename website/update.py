@@ -164,6 +164,7 @@ def pages(site):
 <footer><div class="w"><p>ભારત સેતુ ન્યૂઝ, હેડ ઓફિસ સુરત. WhatsApp: 93263 58974</p></div></footer><script src="../stats.js"></script><script>statPage("{s}/","{d} જિલ્લો")</script></body></html>''')
     # one small page per reporter, so a shared link shows the name and photo in WhatsApp; it opens the reporter's page on the site
     for n,ro,f,sl,d in re.findall(r"\['([^']+)','([^']+)','([^']*)','(\w+)','([^']+)'\]",src):
+        if sl not in REP: continue
         os.makedirs(f'{site}/patrakar/{sl}',exist_ok=True); im=BASE+(f'team/{f}' if f else 'share.jpg')
         open(f'{site}/patrakar/{sl}/index.html','w',encoding='utf-8').write(f'<!DOCTYPE html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{X(n)} | ભારત સેતુ ન્યૂઝ</title><meta property="og:title" content="{X(n)}, {X(d)} | ભારત સેતુ ન્યૂઝ"><meta property="og:description" content="{X(ro)}. મારા અહેવાલો અહીં જુઓ."><meta property="og:image" content="{im}"><script>location.replace("../../#r-{sl}")</script></head><body><a href="../../#r-{sl}">{X(n)}ના અહેવાલો જુઓ</a></body></html>')
     os.makedirs(site+'/app',exist_ok=True)
