@@ -49,7 +49,10 @@ main{padding-block:18px 40px;min-height:70vh}h2{font-size:24px;font-weight:800;l
 details{margin:8px 0 18px}summary{cursor:pointer;font-weight:700;padding:8px 0}details p{color:var(--dim)}
 .dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;align-items:start}.dth{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--red)}.dth h3{font-size:18px;font-weight:800}.dth small{font-size:14px;font-weight:600;color:var(--dim)}.dth button{color:var(--red);font-weight:700;font-size:15px;padding:9px 0;white-space:nowrap}
 .ps{display:grid;gap:12px;margin-top:12px}.pc{display:flex;gap:14px;align-items:center}.pc b{display:block;font-size:17px;font-weight:700;line-height:1.4}.pc div span{color:var(--dim);font-size:14px}
-#form iframe{width:100%;height:2000px;border:0;margin-top:14px}
+.jw{max-width:640px;margin:auto}.jw h2{margin:0}.jw .in{color:var(--dim);margin-bottom:22px}.jf{display:grid;gap:22px}.jf label,.jf legend{font-weight:700;padding:0}.fd>label:not(.ck){display:block;margin-bottom:6px}
+.jf fieldset{border:0;margin:0;padding:0}.jf legend{margin-bottom:9px}.jf input:not([type=radio],[type=checkbox]),.jf select{width:100%;height:52px;border:1.5px solid #8c909c;border-radius:9px;padding:0 14px;background:#fff;font-size:17px}.jf ::placeholder{color:#6d717d}.jf [aria-invalid]{border-color:var(--red)!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pk{display:flex;flex-wrap:wrap;gap:9px}.pk label{position:relative;cursor:pointer}.pk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pk span{display:block;border:1.5px solid #8c909c;border-radius:9px;padding:9px 15px}.pk :checked+span{background:var(--navy);border-color:var(--navy);color:#fff}.pk :focus-visible+span{outline:3px solid #2d5be3;outline-offset:2px}
+.ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.ck input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--navy)}.er{color:var(--red);font-weight:700;font-size:15px}.er:not(:empty){margin-top:6px}.er.big:empty{display:none}.jf .b{width:100%;padding:14px;font-size:19px;text-align:center}.jf .b:disabled{opacity:.6}.nt{font-size:14px;color:var(--dim)}.ok{outline:0;padding-block:30px}.ok p{font-size:18px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:26px;font-size:15px;color:var(--dim)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px;font-weight:700;color:var(--ink)}footer nav a{padding:6px 0}
 #bar{position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}#bar button{flex:1;display:grid;justify-items:center;gap:1px;padding:8px 2px;font-size:14px;font-weight:700;color:#686c78}#bar [aria-current]{color:var(--red)}
 dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh;border-radius:12px;color:var(--ink)}dialog::backdrop{background:rgba(8,10,20,.86)}
@@ -58,6 +61,8 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
  .list{grid-template-columns:minmax(0,1fr);gap:0}.list .v{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}.list .v .pic{order:2;margin:0;align-self:start}.list .pic::after{width:30px;height:30px;right:5px;bottom:5px;background-size:20px}.list b{font-size:17px}.list .ws{right:144px;bottom:5px}
  .grid9{grid-template-columns:1fr 1fr}.sh{margin-inline:-16px;padding-inline:16px}.chips{margin-inline:-16px;padding-inline:16px}.band,.tm{grid-template-columns:minmax(0,1fr)}.tm{gap:16px}.dl{grid-template-columns:minmax(0,1fr)}.mpb{margin-inline:-16px;border-radius:0;padding:14px 6px}.lg{padding-inline:10px;display:grid}.mpb text{font-size:23px}.mpb text.w{font-size:25px}.face.r{width:60px}.face.r i{font-size:24px}.hqc{grid-template-columns:auto 1fr;gap:12px 14px;padding:16px}.hqc b{font-size:20px}.hqc .b{grid-column:1/-1;text-align:center}
  dialog{border-radius:0;margin:auto 0 0}}
+.jf{gap:20px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:385px){.top{gap:4px}.pin{font-size:14px;gap:3px;padding:0 9px 0 6px;height:38px}.pin svg{width:19px;height:19px}.sub{font-size:14px;padding:7px 9px}.ic{width:36px}.top img{height:50px}}
 @media(min-width:761px){#bar{position:static;border:0;padding:0;margin-right:6px}#bar button{padding:8px 14px;font-size:17px}#bar svg{display:none}body{padding-bottom:0}.lead{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}}
 </style>
@@ -80,7 +85,8 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
 // ---- Edit here: reporters by district, and the join form ----
 // [name, role, photo file in the team folder (leave out when there is none)]
 const HQ='સુરત',TEAM={'સુરત':[['આશિષ વઘાસિયા','ફાઉન્ડર']],'અમરેલી':[['રસીદ સુમરા','જિલ્લાના મુખ્ય પત્રકાર','rasid.webp']],'રાજકોટ':[['નયન રાવરાણી','જિલ્લાના મુખ્ય પત્રકાર'],['ઇન્દ્રજીત સાયરીયા','સહયોગી પત્રકાર']],'ગીર સોમનાથ':[['રજાક નાયા','જિલ્લાના મુખ્ય પત્રકાર','rajak.webp']]};
-const FORM='https://docs.google.com/forms/d/12jCkZCeAkw_UYQC2SEUiVLMJbcDGIfW8V_BOOw0VeaQ/viewform',WA='919326358974';
+// Applications go to this Google Form (its Sheet and email alerts). Question ids must match the form.
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSccXUDMjPfFhOqItY4SKnWriiTRTkYLow2OSwKv8GOFrGzYfA/formResponse',Q={name:1791139519,phone:1618275017,place:498074001,dist:1319749923,work:1463455977,exp:619971068,adult:1675240520,link:737164259},WA='919326358974';
 // --------------------------------------------------------------
 const $=i=>document.getElementById(i),E=(t,o,...k)=>{const e=Object.assign(document.createElement(t),o||{});e.append(...k.filter(x=>x!=null));return e},wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 let V=[],n=12;const ALL=MAP.map(m=>m[0]).sort((a,b)=>a.localeCompare(b,'gu'));let D=[];try{D=JSON.parse(localStorage.bsd||'[]').filter(d=>ALL.includes(d))}catch{}
@@ -120,8 +126,34 @@ const P={
    E('div',{},E('table',{className:'ct'},E('tbody',{},...ds.map(d=>E('tr',{},E('th',{scope:'row'},d),E('td',{},n(d)+' પત્રકાર'))),E('tr',{className:'sum'},E('th',{scope:'row'},'કુલ'),E('td',{},ds.reduce((a,d)=>a+n(d),0)+' પત્રકાર')))),
     E('details',{},E('summary',{},'બાકી '+rest.length+' જિલ્લાનાં નામ'),E('p',{},rest.join(', '))),E('button',{className:'b',onclick:()=>go('join')},'બાકી જિલ્લામાં પત્રકાર બનો'))),
   E('h2',{},'અમારા પત્રકારો'),E('div',{className:'dl'},...ds.map(d=>E('section',{className:'dt'},E('div',{className:'dth'},E('h3',{},d+' ',E('small',{},n(d)+' પત્રકાર')),E('button',{onclick:()=>{D=[d];save();go('district')}},'સમાચાર જુઓ')),E('div',{className:'ps'},...TEAM[d].map(m=>E('div',{className:'pc'},face(m),E('div',{},E('b',{},m[0]),E('span',{},m[1]))))))))]},
- join(){return[E('h2',{},'ભારત સેતુમાં જોડાઓ'),E('p',{},'પત્રકાર, કેમેરામેન, વીડિયો એડિટર કે માર્કેટિંગ. ફોર્મ ભરો, અમે જોઈને તમને સંપર્ક કરીશું.'),E('div',{className:'bs'},E('a',{className:'b',href:FORM,target:'_blank',rel:'noopener'},'ફોર્મ મોટા પાને ખોલો')),E('div',{id:'form'},E('iframe',{src:FORM+'?embedded=true',title:'જોડાવાનું ફોર્મ'}))]}
+ join(){return[JF]}
 };
+const JF=(()=>{
+ const f=E('form',{className:'jf',noValidate:true}),err={},box=(k,l,c,group)=>{const e=err[k]=E('p',{className:'er',id:'er-'+k});return group?E('fieldset',{},E('legend',{},l),c,e):E('div',{className:'fd'},E('label',{htmlFor:'f-'+k},l),c,e)};
+ const inp=(k,o)=>{const i=E('input',{id:'f-'+k,name:k,...o});i.setAttribute('aria-describedby','er-'+k);return i};
+ const pick=(k,a)=>E('div',{className:'pk'},...a.map(x=>E('label',{},E('input',{type:'radio',name:k,value:x}),E('span',{},x))));
+ const sel=E('select',{id:'f-dist',name:'dist'},E('option',{value:''},'જિલ્લો પસંદ કરો'),...ALL.map(d=>E('option',{value:d},d)));
+ const btn=E('button',{className:'b',type:'submit'},'અરજી મોકલો'),bad=E('p',{className:'er big',role:'alert'});
+ f.append(box('work','તમારે શું કામ કરવું છે?',pick('work',['પત્રકાર','કેમેરામેન','વીડિયો એડિટર','સોશિયલ મીડિયા','જાહેરાત અને માર્કેટિંગ']),1),
+  box('name','પૂરું નામ',inp('name',{autocomplete:'name',maxLength:80})),box('phone','WhatsApp નંબર',inp('phone',{type:'tel',inputMode:'numeric',autocomplete:'tel-national',placeholder:'10 આંકડાનો નંબર',maxLength:16})),
+  E('div',{className:'two'},box('dist','જિલ્લો',sel),box('place','તાલુકો અને ગામ',inp('place',{maxLength:100}))),
+  box('exp','કેટલો અનુભવ છે?',pick('exp',['નવો છું, શીખવું છે','1 વર્ષથી ઓછો','1 થી 3 વર્ષ','3 વર્ષથી વધારે']),1),
+  box('link','તમારા કામની લિંક (હોય તો)',inp('link',{inputMode:'url',placeholder:'YouTube કે Instagram ની લિંક',maxLength:300})),
+  E('div',{className:'fd'},E('label',{className:'ck'},E('input',{type:'checkbox',name:'adult',value:'હા'}),E('span',{},'મારી ઉંમર 18 વર્ષ કે વધારે છે અને આ વિગત સાચી છે')),err.adult=E('p',{className:'er'})),bad,btn,E('p',{className:'nt'},'આધાર નંબર, બેંકની વિગત કે OTP અહીં લખશો નહીં. તમારી વિગત ફક્ત ભારત સેતુની ટીમ જોશે.'));
+ const wrap=E('section',{className:'jw'},E('h2',{},'ભારત સેતુમાં જોડાઓ'),E('p',{className:'in'},'ફોર્મ ભરો, અમે જોઈને તમને ફોન કરીશું.'),f);
+ const digits=x=>x.replace(/[૦-૯]/g,c=>c.charCodeAt(0)-0xAE6).replace(/\D/g,'').replace(/^(?:0091|91|0)(?=\d{10}$)/,'');
+ f.addEventListener('input',e=>{const k=e.target.name;if(err[k]?.textContent){err[k].textContent='';e.target.removeAttribute('aria-invalid')}});
+ f.onsubmit=async e=>{e.preventDefault();if(btn.disabled)return;const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()])),ph=digits(v.phone||'');
+  const m={work:!v.work&&'એક કામ પસંદ કરો.',name:(v.name||'').length<3&&'તમારું પૂરું નામ લખો.',phone:!/^[6-9]\d{9}$/.test(ph)&&'10 આંકડાનો સાચો મોબાઇલ નંબર લખો.',dist:!v.dist&&'જિલ્લો પસંદ કરો.',place:!v.place&&'તાલુકો અને ગામ લખો.',exp:!v.exp&&'અનુભવ પસંદ કરો.',adult:!v.adult&&'જોડાવા માટે આ ટીક કરવું જરૂરી છે.'};
+  let first;for(const k in m){err[k].textContent=m[k]||'';const el=f.querySelector('[name='+k+']');m[k]?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid');if(m[k]&&!first)first=el}
+  bad.textContent='';if(first){first.focus({preventScroll:true});first.closest('fieldset,.fd').scrollIntoView({block:'center',behavior:'smooth'});return}
+  v.phone=ph;btn.disabled=true;btn.textContent='મોકલાઈ રહી છે...';const b=new URLSearchParams();for(const k in Q)if(v[k])b.append('entry.'+Q[k],v[k]);
+  try{await fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',body:b,signal:AbortSignal.timeout?.(20000)});
+   const ok=E('div',{className:'ok',tabIndex:-1},E('h2',{},'આભાર, '+v.name+'!'),E('p',{},'તમારી અરજી મોકલાઈ ગઈ. અમે '+ph+' પર સંપર્ક કરીશું.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:wa('નમસ્કાર, મેં ભારત સેતુમાં જોડાવા અરજી કરી છે.\nનામ: '+v.name+'\nકામ: '+v.work+'\nજિલ્લો: '+v.dist)},'WhatsApp પર પણ જણાવો'),E('button',{className:'b n',onclick:()=>go('home')},'સમાચાર જુઓ')));
+   f.reset();f.hidden=true;wrap.querySelector('h2').hidden=wrap.querySelector('.in').hidden=true;wrap.append(ok);ok.focus({preventScroll:true});scrollTo(0,0)}
+  catch{bad.textContent='અરજી મોકલાઈ નથી. ઇન્ટરનેટ જોઈને ફરી "અરજી મોકલો" દબાવો. લખેલી વિગત સચવાયેલી છે.'}
+  btn.disabled=false;btn.textContent='અરજી મોકલો'};
+ return wrap})();
 const page=()=>P[location.hash.slice(1)]?location.hash.slice(1):'home',go=p=>{if(page()===p&&!$('q').value){scrollTo({top:0});return}$('q').value='';location.hash===('#'+p)?draw():location.hash=p};
 function draw(keep){const p=page(),q=$('q').value.trim().toLowerCase();document.querySelectorAll('[data-go]').forEach(b=>!q&&b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  let k;if(q){const r=L().filter(v=>(v.t+' '+v.d.join(' ')).toLowerCase().includes(q));k=[E('h2',{},'“'+$('q').value.trim()+'” ના '+r.length+' વીડિયો'),...paged(r)]}
