@@ -304,3 +304,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/navagam_khataro_*`, `assets/posters/navagam_khataro_whatsapp_plate.jpg`; stills from own footage: `assets/stock/navagam_khataro_truck.png`, `navagam_khataro_sacks.png`; reporter Indrajit Sayriya, with his post on the card
 - `tools/navagam_khataro/`: builder with the animated Santa logo (25-30 Dec only), upright clip on a wide frame, accident counters
 - `videos/2026-12-25-navagam-khataro/`: 16:9 (84 s) and 10 s highlight 9:16. Long video: https://youtu.be/97vZpvB2mhI
+
+## Rajkot zoo leopard, 25 Dec 2026
+- `assets/stock/rajkot_zoo_dipdo/`: Gir leopard (kmh4321), Pradyuman Park deer and pond (Piyush Tripathi), park road (Prem.joshi6125), all Wikimedia Commons CC BY-SA 4.0: credit in the description, label "ફાઇલ તસવીર"; leopard cut-out from the Geoff Brooks photo
+- `assets/people/rakesh_hirpara_rajkot_zoo_cutout.png`: Dr Rakesh Hirpara, zoo superintendent, own footage; reporter Indrajit Sayriya
+- `tools/rajkot_zoo_dipdo/`: photo-story builder with night torch search, paw prints and cage counter; `assets/thumbnails/rajkot_zoo_dipdo_*`, `assets/posters/rajkot_zoo_dipdo_whatsapp_plate.jpg`
