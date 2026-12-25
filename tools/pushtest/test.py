@@ -14,11 +14,12 @@ try:
         log('chrome',c.browser.version if c.browser else '','permission',g.evaluate('Notification.permission'),'PON',g.evaluate('typeof PON'),'ask',g.locator('#ns').count())
         s=g.evaluate("(async()=>{const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();return s&&s.toJSON()})()")
         log('subscription by itself',bool(s))
-        if not s:
-            if g.locator('.bl .b').count():g.click('.bl .b')
-            g.wait_for_timeout(8000);log('message',g.evaluate("document.querySelector('.pn')?.textContent||''"))
-            s=g.evaluate("(async()=>{const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();return s&&s.toJSON()})()")
-        log('subscription',bool(s),s and s['endpoint'][:40])
+        for n in range(4):
+            if s:break
+            r=g.evaluate("(async()=>{try{const k=(await(await fetch('push.json')).json()).k;const r=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const a=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return (await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:a})).toJSON()}catch(e){return e.name+': '+e.message}})()")
+            if isinstance(r,dict):s=r
+            else:log('try',n+1,r);g.wait_for_timeout(10000)
+        log('subscription',bool(s))
         shown=lambda:g.evaluate("(async()=>(await (await navigator.serviceWorker.getRegistration()).getNotifications()).map(n=>n.title+' | '+n.tag+' | '+n.image))()")
         log('shown before',shown())
         for name,m in(('news',{'title':'TEST news','body':'x','url':'https://www.youtube.com/','image':'https://i.ytimg.com/vi/EPlKN3TZi6o/hqdefault.jpg','tag':'news'}),('wish',{'title':'મેરી ક્રિસમસ! 🎄','body':'x','url':'./','image':'xmas/wish-n.webp','tag':'wish2'})):
