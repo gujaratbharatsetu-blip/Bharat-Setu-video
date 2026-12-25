@@ -69,12 +69,14 @@ def phones(t):
         n=r.get('nextPageToken')
         if not n: return
 def send(t,k,m):
+    """Returns the phones (document ids) that took it."""
     from pywebpush import webpush,WebPushException
     from concurrent.futures import ThreadPoolExecutor
+    ok=[]
     def one(x):
         name,s=x
         try:
-            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'],'auth':s['a']}},json.dumps(m,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20); return 'sent'
+            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'],'auth':s['a']}},json.dumps(m,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20); ok.append(name.split('/')[-1]); return 'sent'
         except WebPushException as e:
             c=getattr(e.response,'status_code',0)
             if c in(404,410): call('https://firestore.googleapis.com/v1/'+name,t,'DELETE'); return 'gone'
@@ -84,7 +86,7 @@ def send(t,k,m):
     c={x:r.count(x) for x in sorted(set(r))} or 'no phones yet'; print('notification:',m['title'][:50],c)
     # the last 20 results can be read in Firestore: private/log
     old=(read(t,'private/log') or {}).get('log',''); write(t,'private/log',{'log':'\n'.join(([datetime.now(timezone.utc).strftime('%m-%dT%H:%MZ ')+m['title'][:40]+' '+str(c)]+old.split('\n'))[:20])})
-    return r.count('sent')
+    return ok
 def news(vs,last,now):
     """One message for the long videos published after "last" (never older than a day)."""
     since=max(last,(now-timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M'))
@@ -107,7 +109,7 @@ def poll(t,today):
 QUEUE='https://script.google.com/macros/s/AKfycbwc8KAAGCgcuYmaj3u0Ai0xvsLG1Z3s7RX9_EZUrMTby3VognkKV_6GKRuveEALPJ_gYg/exec?q=msgs'
 def queue():
     q=json.loads(urllib.request.urlopen(QUEUE,timeout=40).read()); return q if isinstance(q,list) else []
-def mark(t,i,o,new=0): call(f"{DB}/poll/m-{i}"+('?currentDocument.exists=false' if new else ''),t,'PATCH',{'fields':{k:{'integerValue':str(v)} for k,v in o.items()}})
+def mark(t,i,o,new=0): call(f"{DB}/poll/m-{i}"+('?currentDocument.exists=false' if new else ''),t,'PATCH',{'fields':{k:{'stringValue':v} if isinstance(v,str) else {'integerValue':str(v)} for k,v in o.items()}})
 def awake(): return 7<=(datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)).hour<22
 def ready(q): return [m for m in q if m.get('now') or awake()]
 def messages(t,k,q=None):
@@ -117,7 +119,7 @@ def messages(t,k,q=None):
         except urllib.error.HTTPError as e:
             if e.code in(400,409,412): continue
             raise
-        n=send(t,k,{'title':m['h'],'body':m['b'],'url':m['l'],'tag':'m-'+m['id']}); mark(t,m['id'],{'n':n})
+        ok=send(t,k,{'title':m['h'],'body':m['b'],'url':m['l'],'tag':'m-'+m['id']}); mark(t,m['id'],{'n':len(ok),'g':' '.join(hashlib.sha256((p+m['id']).encode()).hexdigest()[:12] for p in ok[:20000])})
 def main(vids):
     t=token('https://www.googleapis.com/auth/cloud-platform'); now=datetime.now(timezone.utc); ist=now+timedelta(hours=5,minutes=30)
     st=read(t,'private/state') or {'last':now.strftime('%Y-%m-%dT%H:%M'),'sent':'','rules':''}

@@ -73,7 +73,16 @@ const A = {
     K.forEach(x => { n[x[5]] = (n[x[5]] || 0) + 1; const o = v[x[6]] = v[x[6]] || { id: x[6], t: x[3], c: 0, w: [] }; o.c++; if (o.w.length < 100) o.w.push(x[1]); });
     const d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy');
     return { msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
-      list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
+      list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0, b: x[4] ? 1 : 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
+  // Links a phone's notifications (only the hash of its delivery address) to the person logged in on it, so that the owner can see whom a message reached
+  dev(q) { const w = who(q.t), p = String(q.p || ''); if (!/^[0-9a-f]{64}$/.test(p)) throw 'bad'; const t = tab('લોકો'), v = t.getDataRange().getValues(); if (!v[0][4]) t.getRange(1, 5).setValue('ફોન');
+    v.forEach((x, i) => { if (!i) return; const o = String(x[4] || '').split(' ').filter(Boolean), n = o.filter(y => y !== p); if (x[3] === w.u) n.unshift(p); if (n.join(' ') !== o.join(' ')) t.getRange(i + 1, 5).setValue(n.slice(0, 5).join(' ')); }); return {}; },
+  // Whom a message reached: website/push.py leaves short codes in poll/m-ID, made from phone and message, which only this script can turn into names
+  got(q) { boss(q.t); if (!/^[0-9a-f]{16}$/.test(q.id)) throw 'bad';
+    const r = UrlFetchApp.fetch('https://firestore.googleapis.com/v1/projects/bharat-setu-website/databases/(default)/documents/poll/m-' + q.id, { muteHttpExceptions: true }), f = r.getResponseCode() === 200 ? JSON.parse(r.getContentText()).fields : {};
+    if (!f.g) return { old: 1 }; const g = f.g.stringValue.split(' ').filter(Boolean), used = {}, yes = [], no = [];
+    tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]).forEach(x => { let k = 0; String(x[4] || '').split(' ').filter(Boolean).forEach(p => { const c = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, p + q.id)).slice(0, 12); if (g.indexOf(c) >= 0) { used[c] = 1; k++; } }); (k ? yes : no).push({ n: x[0], m: x[1] }); });
+    return { yes: yes, no: no, more: g.length - Object.keys(used).length }; },
   del(q) { const w = who(q.t); ['લાઈક', 'લોકો'].forEach(n => { const t = tab(n), v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
 };
 function doPost(e) { let o; const L = LockService.getScriptLock();
