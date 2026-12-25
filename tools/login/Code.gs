@@ -1,0 +1,59 @@
+/* ભારત સેતુ લૉગિન: runs as a Google Apps Script web app in the channel's own Google account.
+   Sends the login code by SMS (StartMessaging), and writes people and likes to the private sheet "ભારત સેતુ લોકો અને લાઈક".
+   The SMS key is kept only in Project Settings > Script properties, name SM_KEY. */
+const DAY_MAX = 100;   // at most this many SMS a day in all, so that nobody can empty the wallet
+const NUM_MAX = 4;     // and this many a day to one number
+const PR = PropertiesService.getScriptProperties();
+function setup() {
+  if (!PR.getProperty('SECRET')) PR.setProperty('SECRET', Utilities.getUuid() + Utilities.getUuid());
+  if (!PR.getProperty('SHEET')) {
+    const s = SpreadsheetApp.create('ભારત સેતુ લોકો અને લાઈક');
+    const a = s.getSheets()[0].setName('લોકો'), b = s.insertSheet('લાઈક'), c = s.insertSheet('વિડિયો પ્રમાણે');
+    a.appendRow(['નામ', 'મોબાઇલ', 'જોડાયા', 'કોડ']); b.appendRow(['ક્યારે', 'નામ', 'મોબાઇલ', 'સમાચાર', 'લિંક', 'કોડ', 'વિડિયો']);
+    a.getRange('B:B').setNumberFormat('@'); b.getRange('C:C').setNumberFormat('@'); b.getRange('G:G').setNumberFormat('@');
+    c.getRange('A1').setFormula('=IFERROR(QUERY(\'લાઈક\'!A2:G,"select D, count(G) where G is not null group by D order by count(G) desc label D \'સમાચાર\', count(G) \'કુલ લાઈક\'",0),"હજી કોઈ લાઈક નથી")');
+    [a, b, c].forEach(x => { x.setFrozenRows(1); x.getRange('1:1').setFontWeight('bold').setBackground('#10245e').setFontColor('#ffffff'); });
+    a.setColumnWidth(1, 200).setColumnWidth(3, 160); b.setColumnWidth(1, 160).setColumnWidth(4, 480).setColumnWidth(5, 320); c.setColumnWidth(1, 560);
+    PR.setProperty('SHEET', s.getId());
+  }
+  UrlFetchApp.fetch('https://api.startmessaging.com/', { muteHttpExceptions: true });
+  console.log('OK ' + SpreadsheetApp.openById(PR.getProperty('SHEET')).getUrl());
+}
+const tab = n => SpreadsheetApp.openById(PR.getProperty('SHEET')).getSheetByName(n);
+const hex = b => b.map(x => ('0' + (x & 255).toString(16)).slice(-2)).join('');
+const sign = u => u + '.' + hex(Utilities.computeHmacSha256Signature(u, PR.getProperty('SECRET')));
+const who = t => { const u = String(t || '').split('.')[0]; if (!/^[0-9a-f]{12}$/.test(u) || sign(u) !== t) throw 'login';
+  const r = tab('લોકો').getDataRange().getValues().find(x => x[3] === u); if (!r) throw 'login'; return { u: u, n: r[0], m: String(r[1]) }; };
+const now = () => Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy HH:mm');
+const text = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, n);
+const mob = m => { m = String(m || '').replace(/\D/g, '').slice(-10); if (!/^[6-9]\d{9}$/.test(m)) throw 'number'; return m; };
+const sms = (p, d) => { const k = PR.getProperty('SM_KEY'); if (!k) throw 'off';
+  const r = UrlFetchApp.fetch('https://api.startmessaging.com/otp/' + p, { method: 'post', contentType: 'application/json', headers: { 'X-API-Key': k }, payload: JSON.stringify(d), muteHttpExceptions: true });
+  let j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {} return { ok: r.getResponseCode() < 300, c: r.getResponseCode(), j: j, s: r.getContentText() }; };
+const A = {
+  otp(q) { const m = mob(q.m), C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+    const all = PR.getProperty('DAY') === d ? +PR.getProperty('DAYN') : 0, one = +C.get('n' + m) || 0;
+    if (all >= DAY_MAX) throw 'full'; if (one >= NUM_MAX) throw 'many';
+    const r = sms('send', { phoneNumber: '+91' + m, idempotencyKey: Utilities.getUuid() });
+    if (!r.ok) { console.error('send', r.c, r.s.slice(0, 300)); throw /RATE_LIMIT/.test(r.s) ? 'many' : 'sms'; }
+    PR.setProperties({ DAY: d, DAYN: String(all + 1) }); C.put('n' + m, String(one + 1), 21600);
+    const id = r.j.data && r.j.data.requestId || r.j.requestId; C.put('r' + id, m, 600); return { r: id }; },
+  ok(q) { const m = CacheService.getScriptCache().get('r' + q.r); if (!m) throw 'late'; const n = text(q.n, 40); if (n.length < 2) throw 'name';
+    if (!/^\d{4,6}$/.test(q.c)) throw 'code';
+    const r = sms('verify', { requestId: q.r, otpCode: q.c });
+    if (!r.ok || (r.j.data && r.j.data.verified === false)) { console.warn('verify', r.c, r.s.slice(0, 300)); throw /EXPIRED|EXCEEDED|ALREADY/.test(r.s) ? 'late' : 'code'; }
+    CacheService.getScriptCache().remove('r' + q.r);
+    const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u;
+    if (i > 0) { u = v[i][3]; t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); }
+    return { t: sign(u), n: n }; },
+  like(q) { const w = who(q.t), t = tab('લાઈક'), v = t.getDataRange().getValues();
+    (q.v || []).slice(0, 50).forEach(x => { if (!/^[\w-]{11}$/.test(x.id)) return; const i = v.findIndex(r => r[5] === w.u && r[6] === x.id);
+      if (q.on && i < 0) { const row = [now(), w.n, w.m, text(x.t, 150), 'https://youtu.be/' + x.id, w.u, x.id]; t.appendRow(row); v.push(row); }
+      else if (!q.on && i > 0) { t.deleteRow(i + 1); v.splice(i, 1); } }); return {}; },
+  del(q) { const w = who(q.t); ['લાઈક', 'લોકો'].forEach(n => { const t = tab(n), v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
+};
+function doPost(e) { let o; const L = LockService.getScriptLock();
+  try { L.waitLock(20000); const q = JSON.parse(e.postData.contents); if (!Object.prototype.hasOwnProperty.call(A, q.a)) throw 'bad'; o = Object.assign({ ok: 1 }, A[q.a](q)); }
+  catch (x) { if (typeof x !== 'string') console.error(x); o = { ok: 0, e: typeof x === 'string' ? x : 'err' }; } finally { L.releaseLock(); }
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function doGet() { return ContentService.createTextOutput('{"ok":1}').setMimeType(ContentService.MimeType.JSON); }
