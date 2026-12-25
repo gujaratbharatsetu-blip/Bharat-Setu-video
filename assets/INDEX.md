@@ -299,3 +299,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Videos: overlay `assets/brand/BharatSetu_SantaLogo_NoBackground.mov` (loop it, `-stream_loop -1`), 330 px wide, top-right. 9:16: x=738, y=112. 16:9: x=1560, y=24.
 - Photos, thumbnails, covers, plates: `assets/brand/BharatSetu_Logo_MerryChristmas_SantaHat.png`.
 - `assets/brand/BharatSetu_WhatsApp_DP_Christmas.jpg`: 1080x1080 profile photo with Santa and Christmas logo, safe for a round crop (25-30 Dec 2026)
+
+## Navagam (Rajkot) truck in drain, 25 Dec 2026
+- `assets/thumbnails/navagam_khataro_*`, `assets/posters/navagam_khataro_whatsapp_plate.jpg`; stills from own footage: `assets/stock/navagam_khataro_truck.png`, `navagam_khataro_sacks.png`; reporter Indrajit Sayriya, with his post on the card
+- `tools/navagam_khataro/`: builder with the animated Santa logo (25-30 Dec only), upright clip on a wide frame, accident counters
