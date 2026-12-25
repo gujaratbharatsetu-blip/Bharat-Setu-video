@@ -22,6 +22,15 @@ service cloud.firestore {
         && request.resource.data.a is string && request.resource.data.a.size() < 60;
       allow delete: if id.matches('^[0-9a-f]{64}$');
     }
+    // The vote on the home page: anybody may read the counts, and add exactly one vote to one choice while it is open.
+    match /poll/{id} {
+      allow get: if true;
+      allow update: if resource.data.open == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['a','b','c','d'])
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && request.resource.data.a + request.resource.data.b + request.resource.data.c + request.resource.data.d
+           == resource.data.a + resource.data.b + resource.data.c + resource.data.d + 1;
+    }
   }
 }
 '''
@@ -83,11 +92,28 @@ def news(vs,last,now):
     if not n: return None,last
     v=n[0]; more=f' સાથે બીજા {len(n)-1} નવા સમાચાર.' if len(n)>1 else ''
     return {'title':head(v['t'])[:110],'body':((v.get('x') or 'પૂરો અહેવાલ જુઓ.')+more)[:180],'url':url(v) if len(n)==1 else './','image':f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",'tag':'news'},v['p']
+def poll(t,today):
+    """Makes the counter for the vote in poll.json, and closes it after its last day."""
+    try: p=json.load(open(HERE+'/poll.json',encoding='utf-8'))
+    except FileNotFoundError: return
+    if not p.get('o'): return
+    u=f"{DB}/poll/{p['id']}"; op=today<=p['until']
+    try: f=call(u,t)['fields']
+    except urllib.error.HTTPError as e:
+        if e.code!=404: raise
+        call(u,t,'PATCH',{'fields':{**{k:{'integerValue':'0'} for k in 'abcd'},'open':{'booleanValue':op}}}); print('vote opened:',p['id']); return
+    print('votes:',{k:int(f[k]['integerValue']) for k in 'abcd'})
+    if f['open']['booleanValue']!=op: call(u+'?updateMask.fieldPaths=open',t,'PATCH',{'fields':{'open':{'booleanValue':op}}})
 def main(vids):
     t=token('https://www.googleapis.com/auth/cloud-platform'); now=datetime.now(timezone.utc); ist=now+timedelta(hours=5,minutes=30)
     st=read(t,'private/state') or {'last':now.strftime('%Y-%m-%dT%H:%M'),'sent':'','rules':''}
     h=hashlib.sha1(RULES.encode()).hexdigest()
-    if st.get('rules')!=h: rules(t); st['rules']=h; write(t,'private/state',st); print('access rules updated')
+    if st.get('rules')!=h:
+        # needs the "Firebase Rules Admin" role, which is given only while the rules change; until then the old rules stay
+        try: rules(t); st['rules']=h; write(t,'private/state',st); print('access rules updated')
+        except Exception as e: print('access rules not updated yet:',e)
+    try: poll(t,ist.strftime('%Y-%m-%d'))
+    except Exception as e: print('vote:',type(e).__name__,e)
     k=key(t)
     if '--key' in sys.argv: json.dump({'k':k['pub']},open(sys.argv[-1],'w')); return
     if not 7<=ist.hour<22: print('quiet hours'); return
