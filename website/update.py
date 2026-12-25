@@ -37,9 +37,24 @@ def tease(i,t):
         if re.search(k,t,re.I): return l
     return 'આખી વાત શું છે? પૂરો અહેવાલ વીડિયોમાં જુઓ.'
 def row(i,s,t,p): return {'id':i,'s':s,'t':t.strip(),'p':p[:16],'d':places(t),**({} if s else {'x':tease(i,t.strip())})}
+def get(q,tries=3):
+    import time
+    u='https://www.youtube.com/feeds/videos.xml?'+q
+    for k in range(tries):
+        try: return T.fromstring(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BharatSetuSite/1.0'}),timeout=30).read())
+        except Exception as e:
+            print('feed',q[:22],'try',k+1,e)
+            if k==tries-1: raise
+            time.sleep(8*(k+1))
+def both():
+    """The channel's own feed: long videos and Shorts together, told apart by their link."""
+    n={'a':'http://www.w3.org/2005/Atom','y':'http://www.youtube.com/xml/schemas/2015'}
+    o={0:[],1:[]}
+    for e in get('channel_id='+CH).findall('a:entry',n):
+        o[int('/shorts/' in e.find('a:link',n).get('href',''))].append((e.find('y:videoId',n).text,e.find('a:title',n).text,e.find('a:published',n).text))
+    return o
 def feed(kind):
-    u='https://www.youtube.com/feeds/videos.xml?playlist_id='+kind+CH[2:]
-    r=T.fromstring(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())
+    r=get('playlist_id='+kind+CH[2:])
     n={'a':'http://www.w3.org/2005/Atom','y':'http://www.youtube.com/xml/schemas/2015'}
     return [(e.find('y:videoId',n).text,e.find('a:title',n).text,e.find('a:published',n).text) for e in r.findall('a:entry',n)]
 def merge(old,s,entries):
@@ -107,7 +122,11 @@ elif __name__=='__main__':
     for s,k in((0,'UULF'),(1,'UUSH')):
         try: new=merge(new,s,feed(k)); ok+=1
         except Exception as e: print('feed',k,e)
-    if not ok: sys.exit('No feed could be read')
+    if ok<2:
+        try:
+            for s,e in both().items(): new=merge(new,s,e)
+            print('channel feed used')
+        except Exception as e: print('No feed could be read; keeping the list as it is',e)
     new=[row(v['id'],v['s'],v['t'],v['p']) for v in new]
     new.sort(key=lambda v:v['p'],reverse=True)
     json.dump(new,open(out,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
