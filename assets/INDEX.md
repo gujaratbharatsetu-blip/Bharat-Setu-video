@@ -358,3 +358,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/music/lokdayro_instrumental_90s.mp3`: dayro music bed (harmonium, tabla, dholak, no singing), 90 s, made with ElevenLabs; reuse for any dayro, fair or festive story, do not regenerate
 - `assets/thumbnails/jafrabad_lokdayro_*`, `assets/posters/jafrabad_lokdayro_whatsapp_plate.jpg`; reporter Rasid Sumra (Amreli district reporter)
 - `tools/jafrabad_lokdayro/`: builder (`build.py 169`, `short10.py yt`, `thumb.py`): three-clip split for tall footage, RBI note with ban ring, 84 lamps, building rising floor by floor. Long video: https://youtu.be/isSbO495qg8
+- **CHANNEL TUNE (chosen by the owner, 26 Dec 2026):** `assets/brand/BharatSetu_Dhun_Vansali.mp3` (flute, 3.4 s). Used in the app with notifications; made by `tools/tune/tunes.py` (number 7).
