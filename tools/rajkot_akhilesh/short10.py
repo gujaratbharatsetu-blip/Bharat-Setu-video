@@ -10,6 +10,8 @@ def plate():
     im=shadowed(w,h,30,24);d=ImageDraw.Draw(im);d.rounded_rectangle((30,30,30+w,30+h),24,fill="white");d.rounded_rectangle((30,30,48,30+h),9,fill=RED)
     d.text((30+w/2+6,30+118),a,font=f,fill=RED,anchor="mm");d.text((30+w/2+6,30+242),b,font=g,fill=DK,anchor="mm");return np.array(im)
 PT=plate()
+from repcard import rep
+RP=np.array(rep('ઇન્દ્રજીત સાયરીયા',1.0))
 def mk():
     im=Image.new("RGBA",(W,H));d=ImageDraw.Draw(im)
     f=F(100);d.text((W/2,565),"રાજકોટનો પૂરો વીડિયો જુઓ",font=F(82),fill=RED,anchor="mm",stroke_width=12,stroke_fill="white")
@@ -35,6 +37,7 @@ def endf(t):
     j=ease((t-.3)/.3);T.blit(fr,PL,(W-PL.shape[1])//2,1305+(1-j)*60,j)
     if t>.6:
         for n in(0,1): T.blit(fr,CH,(W-150)//2,1475+n*58+14*np.sin(t*2*np.pi*1.4),ease((t-.6)/.2)*(.55+.45*np.sin(t*2*np.pi*1.4-n*1.1)))
+    T.blit(fr,RP,(W-RP.shape[1])//2,1625,ease((t-.45)/.3))
     return fr
 def draw(fr,part,t):
     T.blit(fr,T.ov,0,0);T.blit(fr,PT,10,195);T.watermark(fr,t);T.cards(fr,CD,t)
