@@ -284,3 +284,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/generated/2026-12-25-christmas/`: `1_star.jpg` Bethlehem star, `2_nativity.jpg` baby Jesus with Mary and Joseph, `3_church.jpg` candle prayer in church, `4_santa.jpg` Santa with lantern and gift, `5_tree.jpg` family at Christmas tree and church (all 1152x2048)
 - `assets/audio/bharatsetu_christmas_theme_2026.mp3`: own instrumental theme, 36 s
 - `assets/posters/4_WhatsApp_Plate_Natal.jpg`: WhatsApp status plate; renderer in `tools/christmas_2026/`
+- `assets/brand/BharatSetu_Logo_MerryChristmas_SantaHat.png`: Christmas-only logo (transparent, Santa hat on mic, strip says "મેરી ક્રિસમસ"); use only at Christmas, the original logo stays `bharat_setu_logo.png`
+- `assets/generated/2026-12-25-christmas/santa_hat_real.png`: photoreal Santa hat, transparent background
