@@ -88,8 +88,8 @@ const HQ='સુરત',TEAM={'સુરત':[['આશિષ વઘાસિય�
 const WA='919326358974';
 // --------------------------------------------------------------
 const $=i=>document.getElementById(i),E=(t,o,...k)=>{const e=Object.assign(document.createElement(t),o||{});e.append(...k.filter(x=>x!=null));return e},wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-let V=[],n=12;const ALL=MAP.map(m=>m[0]).sort((a,b)=>a.localeCompare(b,'gu'));let D=[];try{D=JSON.parse(localStorage.bsd||'[]').filter(d=>ALL.includes(d))}catch{}
-const head=t=>{t=t.replace(/#\S+/g,'').split('|').map(x=>x.trim()).filter(Boolean)[0]||t;t=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
+let V=[],n=12;const ALL=MAP.map(m=>m[0]).sort((a,b)=>a.localeCompare(b,'gu'));let VIEW='',D=[];try{D=JSON.parse(localStorage.bsd||'[]').filter(d=>ALL.includes(d))}catch{}
+const head=t=>{t=t.replace(/#\S+/g,'').split('|').map(x=>x.trim()).filter(Boolean)[0]||t;t=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/([!?])(?=[\u0A80-\u0AFF])/g,'$1 ').replace(/\s+/g,' ').trim();
  // Mixed titles: drop the English tail after the Gujarati sentence
  return /[\u0A80-\u0AFF]/.test(t)?t.replace(/([!?])\s+[A-Za-z][\x20-\x7E]*$/,'$1').replace(/([\u0A80-\u0AFF])\s+[A-Za-z][A-Za-z ,&'-]*$/,'$1').trim():t};
 const two=t=>{const m=t.match(/^(.{6,60}?[!?:])\s+(.+)$/);return m?[E('em',{},m[1]+' '),m[2]]:[t]};
@@ -107,10 +107,10 @@ const P={
   E('section',{className:'band'},E('div',{},E('h3',{},'તમારા ગામના સમાચાર મોકલો'),E('p',{},'ફોટો, વીડિયો અને ટૂંકી વિગત WhatsApp કરો.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:wa('નમસ્કાર, મારે સમાચાર મોકલવા છે.\nગામ અને જિલ્લો: \nવિગત: ')},'સમાચાર મોકલો'))),E('div',{},E('h3',{},'ભારત સેતુ પર જાહેરાત આપો'),E('p',{},'તમારા ધંધાની વાત ગુજરાતના દર્શકો સુધી પહોંચાડો.'),E('div',{className:'bs'},E('a',{className:'b n',target:'_blank',rel:'noopener',href:wa('નમસ્કાર, મારે ભારત સેતુ પર જાહેરાત આપવી છે.\nધંધો: \nગામ/શહેર: ')},'જાહેરાત માટે પૂછો'))))]},
  videos(){return[E('h2',{},'બધા વીડિયો'),...paged(L())]},
  shorts(){return[E('h2',{},'શોર્ટ્સ'),...paged(S(),'grid9')]},
- district(){const c={};L().forEach(v=>v.d.forEach(d=>c[d]=(c[d]||0)+1));const ds=[...new Set([...D,...Object.keys(c).sort((a,b)=>c[b]-c[a])])],miss=D.filter(d=>!c[d]);
-  return[E('div',{className:'dh'},E('h2',{},D.length>2?D.length+' જિલ્લાના સમાચાર':D.length?D.join(', ')+'ના સમાચાર':'તમારા જિલ્લાના સમાચાર'),E('button',{className:'ch',onclick:openMap},D.length?'બદલો':'નકશો ખોલો')),
-  E('div',{className:'chips'},...ds.map(d=>{const b=E('button',{onclick:()=>{tog(d);n=12;draw(1)}},d);b.setAttribute('aria-pressed',D.includes(d));return b})),
-  miss.length&&miss.length<D.length?E('p',{style:'color:var(--dim);margin-bottom:12px'},miss.join(', ')+': હજી કોઈ વીડિયો નથી.'):null,...(D.length?paged(L().filter(v=>v.d.some(d=>D.includes(d)))):[E('p',{className:'none'},'ઉપરથી એક કે વધારે જિલ્લા પસંદ કરો, એટલે ત્યાંના સમાચાર અહીં દેખાશે.')])].filter(Boolean)},
+ district(){const S1=VIEW?[VIEW]:D;const c={};L().forEach(v=>v.d.forEach(d=>c[d]=(c[d]||0)+1));const ds=[...new Set([...S1,...Object.keys(c).sort((a,b)=>c[b]-c[a])])],miss=S1.filter(d=>!c[d]);
+  return[E('div',{className:'dh'},E('h2',{},S1.length>2?S1.length+' જિલ્લાના સમાચાર':S1.length?S1.join(', ')+'ના સમાચાર':'તમારા જિલ્લાના સમાચાર'),E('button',{className:'ch',onclick:openMap},S1.length?'બદલો':'નકશો ખોલો')),
+  E('div',{className:'chips'},...ds.map(d=>{const b=E('button',{onclick:()=>{if(VIEW){VIEW='';if(!D.includes(d))tog(d)}else tog(d);n=12;draw(1)}},d);b.setAttribute('aria-pressed',S1.includes(d));return b})),
+  miss.length&&miss.length<S1.length?E('p',{style:'color:var(--dim);margin-bottom:12px'},miss.join(', ')+': હજી કોઈ વીડિયો નથી.'):null,...(S1.length?paged(L().filter(v=>v.d.some(d=>S1.includes(d)))):[E('p',{className:'none'},'ઉપરથી એક કે વધારે જિલ્લા પસંદ કરો, એટલે ત્યાંના સમાચાર અહીં દેખાશે.')])].filter(Boolean)},
  team(){const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('viewBox','0 0 1000 780');s.setAttribute('role','img');s.setAttribute('aria-label','ગુજરાતનો નકશો: '+Object.keys(TEAM).join(', '));const tx=[];
   const n=d=>d===HQ?0:(TEAM[d]||[]).length,say=d=>d===HQ?d+': હેડ ઓફિસ':n(d)?d+': '+n(d)+' પત્રકાર':d+': પત્રકાર બાકી',st=E('p',{className:'say',role:'status'},'જિલ્લા પર દબાવો, ત્યાંની માહિતી અહીં દેખાશે.');
   const SH={'દેવભૂમિ દ્વારકા':'દ્વારકા'},BD={'રાજકોટ':[-2,-32],'અમરેલી':[2,-42],'ગીર સોમનાથ':[0,-24]},NG={'ગીર સોમનાથ':[0,12],'સાબરકાંઠા':[4,-6],'મહેસાણા':[-4,6],'નવસારી':[-8,4],'તાપી':[8,0]};
@@ -124,8 +124,8 @@ const P={
    E('ul',{className:'lg'},E('li',{className:'a'},'લાલ: પત્રકાર નિમાઈ ગયા, '+ds.length+' જિલ્લા (ગોળમાં સંખ્યા)'),E('li',{className:'z'},'રાખોડી: હજી બાકી, '+rest.length+' જિલ્લા'),E('li',{className:'h'},'વાદળી: હેડ ઓફિસ, '+HQ)),s,st),
    E('div',{},E('table',{className:'ct'},E('tbody',{},...ds.map(d=>E('tr',{},E('th',{scope:'row'},d),E('td',{},n(d)+' પત્રકાર'))),E('tr',{className:'sum'},E('th',{scope:'row'},'કુલ'),E('td',{},ds.reduce((a,d)=>a+n(d),0)+' પત્રકાર')))),
     E('details',{},E('summary',{},'બાકી '+rest.length+' જિલ્લાનાં નામ'),E('p',{},rest.join(', '))),E('button',{className:'b',onclick:()=>go('join')},'બાકી જિલ્લામાં પત્રકાર બનો'))),
-  E('h2',{},'અમારા પત્રકારો'),E('div',{className:'dl'},...ds.map(d=>E('section',{className:'dt'},E('div',{className:'dth'},E('h3',{},d+' ',E('small',{},n(d)+' પત્રકાર')),E('button',{onclick:()=>{D=[d];save();go('district')}},'સમાચાર જુઓ')),E('div',{className:'ps'},...TEAM[d].map(m=>E('div',{className:'pc'},face(m),E('div',{},E('b',{},m[0]),E('span',{},m[1]))))))))]},
- join(){return[JF]}
+  E('h2',{},'અમારા પત્રકારો'),E('div',{className:'dl'},...ds.map(d=>E('section',{className:'dt'},E('div',{className:'dth'},E('h3',{},d+' ',E('small',{},n(d)+' પત્રકાર')),E('button',{onclick:()=>{VIEW=d;go('district')}},'સમાચાર જુઓ')),E('div',{className:'ps'},...TEAM[d].map(m=>E('div',{className:'pc'},face(m),E('div',{},E('b',{},m[0]),E('span',{},m[1]))))))))]},
+ join(){JF.fresh();return[JF]}
 };
 const JF=(()=>{
  const f=E('form',{className:'jf',noValidate:true}),err={},box=(k,l,c,group)=>{const e=err[k]=E('p',{className:'er',id:'er-'+k});return group?E('fieldset',{},E('legend',{},l),c,e):E('div',{className:'fd'},E('label',{htmlFor:'f-'+k},l),c,e)};
@@ -151,10 +151,12 @@ const JF=(()=>{
   if(!open(full,'_blank'))setTimeout(()=>location.href=full,600);
 const ok=E('div',{className:'ok',tabIndex:-1},E('h2',{},'આભાર, '+v.name+'!'),E('p',{},'WhatsApp ખૂલે ત્યારે લીલું Send બટન દબાવજો, તો જ અરજી અમને પહોંચશે.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:full},'WhatsApp ફરી ખોલો'),E('button',{className:'b n',onclick:()=>go('home')},'સમાચાર જુઓ')));
    f.reset();f.hidden=true;wrap.querySelector('h2').hidden=wrap.querySelector('.in').hidden=true;wrap.append(ok);ok.focus({preventScroll:true});scrollTo(0,0);wb.disabled=false};
+ wrap.fresh=()=>{wrap.querySelector('.ok')?.remove();f.hidden=wrap.querySelector('h2').hidden=wrap.querySelector('.in').hidden=false};
  return wrap})();
+const EN={'અમરેલી':'amreli','રાજકોટ':'rajkot','ગીર સોમનાથ':'gir somnath','જૂનાગઢ':'junagadh','સુરત':'surat','અમદાવાદ':'ahmedabad amdavad','ભાવનગર':'bhavnagar','જામનગર':'jamnagar','દેવભૂમિ દ્વારકા':'dwarka','પોરબંદર':'porbandar','મોરબી':'morbi','સુરેન્દ્રનગર':'surendranagar','બોટાદ':'botad','કચ્છ':'kutch kachchh','ગાંધીનગર':'gandhinagar','વડોદરા':'vadodara baroda','મહેસાણા':'mehsana','બનાસકાંઠા':'banaskantha'};
 const page=()=>P[location.hash.slice(1)]?location.hash.slice(1):'home',go=p=>{if(page()===p&&!$('q').value){scrollTo({top:0});return}$('q').value='';location.hash===('#'+p)?draw():location.hash=p};
 function draw(keep){const p=page(),q=$('q').value.trim().toLowerCase();document.querySelectorAll('[data-go]').forEach(b=>!q&&b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- let k;if(q){const r=L().filter(v=>(v.t+' '+v.d.join(' ')).toLowerCase().includes(q));k=[E('h2',{},'“'+$('q').value.trim()+'” ના '+r.length+' વીડિયો'),...paged(r)]}
+ let k;if(q){const w=q.split(/\s+/),r=[...L(),...S()].filter(v=>{const t=(v.t+' '+v.d.map(d=>d+' '+(EN[d]||'')).join(' ')).toLowerCase();return w.every(x=>t.includes(x))});k=[E('h2',{},'“'+$('q').value.trim()+'” ના '+r.length+' વીડિયો'),...paged(r)]}
  else if(!V.length&&p!=='team'&&p!=='join')k=[E('p',{className:'none'},'સમાચાર ખૂલી શક્યા નથી. ઇન્ટરનેટ જોઈને પાનું ફરી ખોલો.')];else k=P[p]();
  $('m').replaceChildren(...k);if(!keep)scrollTo(0,0)}
 const save=()=>{try{localStorage.bsd=JSON.stringify(D)}catch{}$('pl').textContent=D.length>1?D.length+' જિલ્લા':D[0]||'જિલ્લો';$('pb').className='pin'+(D.length?' set':'');$('pb').setAttribute('aria-label',D.length?'પસંદ કરેલા જિલ્લા: '+D.join(', '):'જિલ્લો પસંદ કરો')};
@@ -162,11 +164,11 @@ const tog=d=>{D=D.includes(d)?D.filter(x=>x!==d):[...D,d];save();sync()};
 const NS='http://www.w3.org/2000/svg',mk=[];MAP.forEach(([d,x,y,p])=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',p);e.setAttribute('role','button');e.setAttribute('tabindex',0);e.setAttribute('aria-label',d);e.onclick=()=>tog(d);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();tog(d)}};const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y+7);t.textContent=d;mk.push([d,e,t])});$('mp').append(...mk.map(m=>m[1]),...mk.map(m=>m[2]));
 const nb=ALL.map(d=>{const b=E('button',{type:'button',onclick:()=>tog(d)},d);$('mn').append(b);return[d,b]});
 const sync=()=>{mk.forEach(([d,e,t])=>{const o=D.includes(d);e.setAttribute('aria-pressed',o);t.setAttribute('class',o?'on':'');if(o)$('mp').append(t)});nb.forEach(([d,b])=>b.setAttribute('aria-pressed',D.includes(d)));$('ok').textContent=D.length?D.length+' જિલ્લાના સમાચાર જુઓ':'જિલ્લો પસંદ કરો';$('ok').disabled=$('mc').disabled=!D.length;$('ok').style.opacity=D.length?1:.5};
-const md=$('md'),openMap=()=>{sync();md.showModal();md.querySelector('.mb').scrollTop=0;$('mx').blur()};$('pb').onclick=openMap;$('mx').onclick=()=>md.close();md.onclick=e=>{if(e.target===md)md.close()};$('mc').onclick=()=>{D=[];save();sync()};$('ok').onclick=()=>{md.close();n=12;$('q').value='';page()==='district'?draw():location.hash='district'};md.onclose=()=>{if(page()==='district'&&!$('q').value){n=12;draw()}};save();
+const md=$('md'),openMap=()=>{sync();md.showModal();md.querySelector('.mb').scrollTop=0;$('mx').blur()};$('pb').onclick=openMap;$('mx').onclick=()=>md.close();md.onclick=e=>{if(e.target===md)md.close()};$('mc').onclick=()=>{D=[];save();sync()};$('ok').onclick=()=>{VIEW='';md.close();n=12;$('q').value='';page()==='district'?draw():location.hash='district'};md.onclose=()=>{if(page()==='district'&&!$('q').value){n=12;draw()}};save();
 // Phones: open the YouTube app itself. In-app browsers (WhatsApp, Instagram) cannot use intent links, so they get the plain link.
 const UA=navigator.userAgent,AND=/Android/.test(UA),WV=/; wv\)|FBAN|FBAV|Instagram/.test(UA),MOB=AND||/iPhone|iPad/.test(UA);
 if(MOB)document.addEventListener('click',e=>{const a=e.target.closest('a[href*="www.youtube.com/"]');if(!a)return;e.preventDefault();const u=a.href;location.href=AND&&!WV?'intent://'+u.replace('https://','')+'#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url='+encodeURIComponent(u)+';end':u});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{n=12;go(b.dataset.go)});addEventListener('hashchange',()=>{n=12;$('q').value='';draw()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{n=12;const w=VIEW;VIEW='';w&&b.dataset.go==='district'&&page()==='district'?draw():go(b.dataset.go)});addEventListener('hashchange',()=>{n=12;if(page()!=='district')VIEW='';$('q').value='';draw()});
 $('sb').onclick=()=>{const h=$('q').hidden=!$('q').hidden;$('sb').setAttribute('aria-expanded',!h);if(h){if($('q').value){$('q').value='';draw()}}else $('q').focus()};$('q').oninput=()=>{n=12;draw()};
 if(innerWidth>760)document.querySelector('.top').insertBefore($('bar'),$('sb'));
 const load=()=>fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{const c=V[0]?.id;if(v[0].id!==c||v.length!==V.length){V=v;return 1}});
