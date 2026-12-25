@@ -125,8 +125,13 @@ elif __name__=='__main__':
     if ok<2:
         try:
             for s,e in both().items(): new=merge(new,s,e)
-            print('channel feed used')
+            ok=2; print('channel feed used')
         except Exception as e: print('No feed could be read; keeping the list as it is',e)
+    if not ok: # YouTube's feed is down: use the videos listed by hand in extra.json
+        try:
+            have={v['id'] for v in new}
+            new=new+[v for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra.json'),encoding='utf-8')) if v['id'] not in have]
+        except Exception as e: print('extra.json',e)
     new=[row(v['id'],v['s'],v['t'],v['p']) for v in new]
     new.sort(key=lambda v:v['p'],reverse=True)
     json.dump(new,open(out,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
