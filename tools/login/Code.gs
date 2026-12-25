@@ -60,10 +60,12 @@ const A = {
   msg(q) { boss(q.t); const T = text(q.h, 60), B = text(q.b, 160), l = String(q.l || './').trim(), L = msgs(), d = now().slice(0, 10);
     if (T.length < 3) throw 'title'; if (l !== './' && l !== './#vote' && !/^https:\/\/[^\s<>"']{4,300}$/.test(l)) throw 'link';
     if (L.filter(x => x.d.indexOf(d) === 0).length >= 10) throw 'max'; if (L[0] && L[0].h === T && L[0].b === B && Date.now() - L[0].s < 6e5) throw 'dup';
-    const m = { id: hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 16), h: T, b: B, l: l, d: now(), s: Date.now() };
+    const m = { id: hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 16), h: T, b: B, l: l, d: now(), s: Date.now(), now: q.now ? 1 : 0 };
     PR.setProperty('MSG', JSON.stringify([m].concat(L).slice(0, 12)));
     try { const S = SpreadsheetApp.openById(PR.getProperty('SHEET')); let t = S.getSheetByName('સંદેશ'); if (!t) { t = S.insertSheet('સંદેશ'); t.appendRow(['ક્યારે', 'શીર્ષક', 'સંદેશ', 'લિંક', 'કોડ']); } t.appendRow([m.d, T, B, l, m.id]); } catch (e) { console.error(e); }
     return { msgs: msgs() }; },
+  // At night a message waits for 7:00 unless the owner says "now"
+  nowmsg(q) { boss(q.t); PR.setProperty('MSG', JSON.stringify(msgs().map(x => { if (x.id === q.id) x.now = 1; return x; }))); return { msgs: msgs() }; },
   // Takes back a message that has not gone out yet
   unmsg(q) { boss(q.t); PR.setProperty('MSG', JSON.stringify(msgs().filter(x => x.id !== q.id))); return { msgs: msgs() }; },
   adm(q) { boss(q.t);

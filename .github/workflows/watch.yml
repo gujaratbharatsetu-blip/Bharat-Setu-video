@@ -1,4 +1,4 @@
-# Watches the YouTube channel (7:00 to 23:00 Indian time) so that a new video reaches the site within minutes. GitHub's own timer is often 45 minutes late.
+# Watches the YouTube channel (7:00 to 23:00 Indian time) so that a new video reaches the site within minutes, and sends the owner's messages from the admin app at any hour. GitHub's own timer is often 45 minutes late.
 name: Watch YouTube
 on:
   schedule: [{cron: '3,18,33,48 * * * *'}]
