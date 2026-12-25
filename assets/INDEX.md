@@ -346,3 +346,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/bagdana_rasta_*`, `assets/posters/bagdana_rasta_whatsapp_plate.jpg`; `assets/people/kanaksinh_gohil_monpar_cutout.png`, `raghavbhai_shiyal_cutout.png` (cropped above the mic logos); reporter Abbas Ravjani, Bagdana
 - `tools/bagdana_rasta/`: builder with original logo (saint's place), `mic_blur.py` tracking blur for mic logos, `track.py` ring that follows a pothole, 250-people counter, two-road graphic with potholes, days-left calendars, ready/not-ready checklist
 - `videos/2026-12-25-bagdana-rasta/`: 16:9 (125 s) and 11 s highlight 9:16. Long video: https://youtu.be/ttNTQFU8pdg
+
+## Rajkot Aji Dam police station, viral settlement allegation, 25 Dec 2026
+- `videos/2026-12-25-ajidem-settlement/`: 16:9 (133 s) and 10 s highlight 9:16; reporter Nayan Ravrani. Long video: https://youtu.be/1JVL2GwSrKY
+- `assets/thumbnails/ajidem_settlement_*`, `assets/posters/ajidem_settlement_whatsapp_plate.jpg`. Allegations are unverified: do not reuse the youth's picture for other stories
+- `tools/ajidem_settlement/`: builder (`build.py st|snd|p1|p2`, `short.py`, `thumb.py`): split screen for portrait clips, "settlement store" shop, receipt, ₹ counter, balance scale, zero-tolerance bus, commissioner checklist
