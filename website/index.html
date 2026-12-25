@@ -85,8 +85,7 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
 // ---- Edit here: reporters by district, and the join form ----
 // [name, role, photo file in the team folder (leave out when there is none)]
 const HQ='સુરત',TEAM={'સુરત':[['આશિષ વઘાસિયા','ફાઉન્ડર']],'અમરેલી':[['રસીદ સુમરા','જિલ્લાના મુખ્ય પત્રકાર','rasid.webp']],'રાજકોટ':[['નયન રાવરાણી','જિલ્લાના મુખ્ય પત્રકાર'],['ઇન્દ્રજીત સાયરીયા','સહયોગી પત્રકાર','indrajit.webp']],'ગીર સોમનાથ':[['રજાક નાયા','જિલ્લાના મુખ્ય પત્રકાર','rajak.webp']]};
-// Applications go to this Google Form (its Sheet and email alerts). Question ids must match the form.
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSccXUDMjPfFhOqItY4SKnWriiTRTkYLow2OSwKv8GOFrGzYfA/formResponse',Q={name:1791139519,phone:1618275017,place:498074001,dist:1319749923,work:1463455977,exp:619971068,adult:1675240520,link:737164259},WA='919326358974';
+const WA='919326358974';
 // --------------------------------------------------------------
 const $=i=>document.getElementById(i),E=(t,o,...k)=>{const e=Object.assign(document.createElement(t),o||{});e.append(...k.filter(x=>x!=null));return e},wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 let V=[],n=12;const ALL=MAP.map(m=>m[0]).sort((a,b)=>a.localeCompare(b,'gu'));let D=[];try{D=JSON.parse(localStorage.bsd||'[]').filter(d=>ALL.includes(d))}catch{}
@@ -139,7 +138,7 @@ const JF=(()=>{
   E('div',{className:'two'},box('dist','જિલ્લો',sel),box('place','તાલુકો અને ગામ',inp('place',{maxLength:100}))),
   box('exp','કેટલો અનુભવ છે?',pick('exp',['નવો છું, શીખવું છે','1 વર્ષથી ઓછો','1 થી 3 વર્ષ','3 વર્ષથી વધારે']),1),
   box('link','તમારા કામની લિંક (હોય તો)',inp('link',{inputMode:'url',placeholder:'YouTube કે Instagram ની લિંક',maxLength:300})),
-  E('div',{className:'fd'},E('label',{className:'ck'},E('input',{type:'checkbox',name:'adult',value:'હા'}),E('span',{},'મારી ઉંમર 18 વર્ષ કે વધારે છે અને આ વિગત સાચી છે')),err.adult=E('p',{className:'er'})),wb,E('p',{className:'nt'},'અરજી અમારી યાદીમાં પણ નોંધાશે. આધાર નંબર, બેંકની વિગત કે OTP અહીં લખશો નહીં. તમારી વિગત ફક્ત ભારત સેતુની ટીમ જોશે.'));
+  E('div',{className:'fd'},E('label',{className:'ck'},E('input',{type:'checkbox',name:'adult',value:'હા'}),E('span',{},'મારી ઉંમર 18 વર્ષ કે વધારે છે અને આ વિગત સાચી છે')),err.adult=E('p',{className:'er'})),wb,E('p',{className:'nt'},'આધાર નંબર, બેંકની વિગત કે OTP અહીં લખશો નહીં. તમારી વિગત ફક્ત ભારત સેતુની ટીમ જોશે.'));
  const wrap=E('section',{className:'jw'},E('h2',{},'ભારત સેતુમાં જોડાઓ'),E('p',{className:'in'},'ફોર્મ ભરીને WhatsApp પર મોકલો, અમે જોઈને તમને ફોન કરીશું.'),f);
  const digits=x=>x.replace(/[૦-૯]/g,c=>c.charCodeAt(0)-0xAE6).replace(/\D/g,'').replace(/^(?:0091|91|0)(?=\d{10}$)/,'');
  f.addEventListener('input',e=>{const k=e.target.name;if(err[k]?.textContent){err[k].textContent='';e.target.removeAttribute('aria-invalid')}});
@@ -148,11 +147,9 @@ const JF=(()=>{
   let first;for(const k in m){err[k].textContent=m[k]||'';const el=f.querySelector('[name='+k+']');m[k]?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid');if(m[k]&&!first)first=el}
   if(first){first.focus({preventScroll:true});first.closest('fieldset,.fd').scrollIntoView({block:'center',behavior:'smooth'});return}
   v.phone=ph;const full=wa('*ભારત સેતુમાં જોડાવાની અરજી*\n\nકામ: '+v.work+'\nનામ: '+v.name+'\nમોબાઇલ: '+ph+'\nજિલ્લો: '+v.dist+'\nતાલુકો અને ગામ: '+v.place+'\nઅનુભવ: '+v.exp+(v.link?'\nકામની લિંક: '+v.link:'')+'\nઉંમર 18 વર્ષ કે વધારે: હા');
-  wb.disabled=true;const b=new URLSearchParams();for(const k in Q)if(v[k])b.append('entry.'+Q[k],v[k]);
+  wb.disabled=true;
   if(!open(full,'_blank'))setTimeout(()=>location.href=full,600);
-  // Copy for our own list; WhatsApp is the main route, so a failure here does not stop the applicant.
-  fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:b}).catch(()=>{});
-   const ok=E('div',{className:'ok',tabIndex:-1},E('h2',{},'આભાર, '+v.name+'!'),E('p',{},'WhatsApp ખૂલે ત્યારે લીલું Send બટન દબાવજો, તો જ અરજી અમને પહોંચશે.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:full},'WhatsApp ફરી ખોલો'),E('button',{className:'b n',onclick:()=>go('home')},'સમાચાર જુઓ')));
+const ok=E('div',{className:'ok',tabIndex:-1},E('h2',{},'આભાર, '+v.name+'!'),E('p',{},'WhatsApp ખૂલે ત્યારે લીલું Send બટન દબાવજો, તો જ અરજી અમને પહોંચશે.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:full},'WhatsApp ફરી ખોલો'),E('button',{className:'b n',onclick:()=>go('home')},'સમાચાર જુઓ')));
    f.reset();f.hidden=true;wrap.querySelector('h2').hidden=wrap.querySelector('.in').hidden=true;wrap.append(ok);ok.focus({preventScroll:true});scrollTo(0,0);wb.disabled=false};
  return wrap})();
 const page=()=>P[location.hash.slice(1)]?location.hash.slice(1):'home',go=p=>{if(page()===p&&!$('q').value){scrollTo({top:0});return}$('q').value='';location.hash===('#'+p)?draw():location.hash=p};
