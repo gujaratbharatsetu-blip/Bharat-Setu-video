@@ -340,3 +340,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Jaliya (Gariadhar, Bhavnagar) pond soil dispute, 25 Dec 2026
 - `assets/thumbnails/jaliya_talav_thumbnail_16x9.jpg`; `assets/people/rameshchandra_parmar_jaliya_cutout.png`: Rameshchandrabhai Parmar, panchayat member, complainant, background removed (use only for this story); credit "ભારત સેતુ ન્યૂઝ ડેસ્ક"
 - `tools/jaliya_talav/`: builder with original logo; `dig.py` = reusable animated night scene of a backhoe loading a tractor trolley in a pond (label "ગ્રાફિક્સ")
+
+## Bagdana broken roads (Mahuva, Bhavnagar), 25 Dec 2026
+- `assets/thumbnails/bagdana_rasta_*`, `assets/posters/bagdana_rasta_whatsapp_plate.jpg`; `assets/people/kanaksinh_gohil_monpar_cutout.png`, `raghavbhai_shiyal_cutout.png` (cropped above the mic logos); reporter Abbas Ravjani, Bagdana
+- `tools/bagdana_rasta/`: builder with original logo (saint's place), `mic_blur.py` tracking blur for mic logos, `track.py` ring that follows a pothole, 250-people counter, two-road graphic with potholes, days-left calendars, ready/not-ready checklist
+- `videos/2026-12-25-bagdana-rasta/`: 16:9 (125 s) and 11 s highlight 9:16. Long video: https://youtu.be/ttNTQFU8pdg
