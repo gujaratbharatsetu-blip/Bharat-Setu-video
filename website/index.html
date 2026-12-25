@@ -38,6 +38,7 @@ main{padding-block:18px 40px;min-height:70vh}h2{font-size:24px;font-weight:800;l
 .v{text-decoration:none}.c{position:relative}.c .v small{padding-right:40px}.ws{position:absolute;right:-6px;bottom:-9px;width:42px;height:42px;display:grid;place-items:center;color:#0b7a3e}.ws svg{width:22px;height:22px}.cl .v small{padding:0}.cl .ws{position:static;width:auto;display:inline-flex;gap:8px;font-weight:700;text-decoration:none;margin-top:6px}.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;align-items:start}.list .v .pic{margin-bottom:9px}.list b{font-size:18px}
 .sh{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.sh .c{flex:0 0 168px;scroll-snap-align:start}.sh{padding-bottom:12px}.sh .pic,.grid9 .pic{aspect-ratio:9/16;margin-bottom:8px}.sh b,.grid9 b{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .grid9{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 14px;align-items:start}
+.ad{margin-top:22px}.list+.ad,.grid9+.ad{margin-block:22px}.ad small{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}.ad a{display:block}.ad img{height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.adx{display:flex;width:100%;min-height:112px;align-items:center;justify-content:space-between;gap:14px;border:2px dashed #a9adba;border-radius:10px;padding:14px 16px;background:var(--soft);line-height:1.5}.adx b{display:block;font-weight:800;font-size:18px;color:var(--navy)}.adx i{flex:none;font-style:normal;font-weight:700;color:#fff;background:var(--navy);border-radius:7px;padding:8px 14px}
 .strip{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;background:#fdeeee;border:1.5px solid #e9b5b9;border-radius:10px;padding:12px 16px}.strip b{display:block;font-weight:800;font-size:18px}.strip i{flex:none;font-style:normal;font-weight:700;color:#fff;background:var(--red);border-radius:7px;padding:8px 14px}
 .jf textarea{display:block;width:100%;border:1.5px solid #8c909c;border-radius:9px;padding:12px 14px;font:inherit;font-size:17px;resize:vertical}.ab h3{font-size:20px;font-weight:800;margin:32px 0 6px}.ab p{margin-top:8px}footer nav button{font-weight:700;padding:6px 0;text-decoration:underline}.st{color:inherit}
 .chips{display:flex;gap:9px;overflow-x:auto;padding-block:2px 16px}.chips button{flex:none;border:1.5px solid #c9cad0;border-radius:99px;padding:6px 16px;font-weight:700}.chips [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -65,7 +66,8 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
  .grid9{grid-template-columns:1fr 1fr}.sh{margin-inline:-16px;padding-inline:16px}.chips{margin-inline:-16px;padding-inline:16px}.band,.tm{grid-template-columns:minmax(0,1fr)}.tm{gap:16px}.dl{grid-template-columns:minmax(0,1fr)}.mpb{margin-inline:-16px;border-radius:0;padding:14px 6px}.lg{padding-inline:10px;display:grid}.mpb text{font-size:23px}.mpb text.w{font-size:25px}.face.r{width:60px}.face.r i{font-size:24px}.hqc{grid-template-columns:auto 1fr;gap:12px 14px;padding:16px}.hqc b{font-size:20px}.hqc .b{grid-column:1/-1;text-align:center}
  dialog{border-radius:0;margin:auto 0 0}}
 .jf{gap:20px}
-@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
+.tabs{overflow-x:auto;scrollbar-width:none}
+@media(max-width:480px){.tabs{justify-content:space-between;gap:0}.tabs button{font-size:16px;padding-inline:6px}.two{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:385px){.top{gap:4px}.pin{font-size:14px;gap:3px;padding:0 9px 0 6px;height:38px}.pin svg{width:19px;height:19px}.sub{font-size:14px;padding:7px 9px}.ic{width:36px}.top img{height:58px}.top{height:68px}}
 @media(min-width:761px){#bar{position:static;border:0;padding:0;margin-right:6px}#bar button{padding:8px 14px;font-size:17px}#bar button{white-space:nowrap;flex:none}#bar svg,#bar .snd svg{display:none}body{padding-bottom:0}.lead{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}}
 </style>
@@ -77,7 +79,7 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
 <button class="ic" id="sb" aria-label="સમાચાર શોધો" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 <a class="sub" href="https://www.youtube.com/@GujaratBharatSetu?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></div>
 <input id="q" type="search" placeholder="ગામ, શહેર કે સમાચાર લખો" aria-label="સમાચાર શોધો" hidden>
-<nav class="tabs" id="tabs" aria-label="સમાચાર"><button data-go="home">તાજા સમાચાર</button><button data-go="district">મારો જિલ્લો</button><button data-go="shorts">શોર્ટ્સ</button></nav>
+<nav class="tabs" id="tabs" aria-label="સમાચાર"><button data-go="home">તાજા સમાચાર</button><button data-go="district">મારો જિલ્લો</button><button data-go="shorts">શોર્ટ્સ</button><button data-go="ads">જાહેરાત</button></nav>
 </div></header>
 <main class="w" id="m" tabindex="-1" style="outline:0"><!--LIST--><p class="none">સમાચાર આવી રહ્યા છે...</p><!--/LIST--></main>
 <script>if(location.hash.length>1&&location.hash!=="#home")document.getElementById("m").textContent=""</script>
@@ -103,18 +105,22 @@ const pic=(v,big)=>{const b='https://i.ytimg.com/vi/'+v.id+'/',src=v.s?['oardefa
 const url=v=>v.s?'https://www.youtube.com/shorts/'+v.id:'https://www.youtube.com/watch?v='+v.id;
 const card=(v,big)=>{const h=head(v.t),t=E('span',{},E('b',{},...two(h)),E('small',{},[v.d.join(', '),ago(v.p)].filter(Boolean).join(' · ')));t.style.display='block';const a=E('a',{className:'v'+(big?' lead':''),href:url(v),target:'_blank',rel:'noopener'});if(big)a.append(t,pic(v,1));else a.append(pic(v),t);
  const w=E('a',{className:'ws',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent('*'+h+'*\nપૂરો અહેવાલ જુઓ ભારત સેતુ પર 👉 '+url(v))});w.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4.500C8 14.500 5 16.500 3 20c0-6 4-10.500 11-11z"/></svg>';if(big)w.append('WhatsApp પર મોકલો');else w.setAttribute('aria-label','WhatsApp પર મોકલો: '+h);return E('div',{className:'c'+(big?' cl':'')},a,w)};
+// ---- Ads. Paid ads live in ads.json: [{"img":"ads/x.jpg","alt":"દુકાનનું નામ","link":"https://...","until":"2027-01-31","d":["રાજકોટ"]}]
+// img is 1200x400. "until" = last day shown. "d" = only on those districts' news (leave out for everywhere). With no ad to show, the slot invites one.
+let ADS=[];const ad=(ds,k=0)=>{const t=new Date().toLocaleDateString('en-CA'),a=ADS.filter(x=>(!x.until||x.until>=t)&&(!x.d||(ds||[]).some(d=>x.d.includes(d)))),x=a.length&&a[(AD0+k)%a.length];
+ return x?E('aside',{className:'ad',ariaLabel:'જાહેરાત'},E('small',{},'જાહેરાત'),E('a',{href:x.link,target:'_blank',rel:'sponsored noopener'},E('img',{src:x.img,alt:x.alt,width:1200,height:400,loading:'lazy'}))):E('aside',{className:'ad'},E('small',{},'જાહેરાત માટેની જગ્યા'),E('button',{className:'adx',onclick:()=>go('ads')},E('span',{},E('b',{},'તમારી જાહેરાત અહીં મૂકો'),'દુકાન, શાળા, હોસ્પિટલ કે કોઈ પણ ધંધો'),E('i',{},'વિગત મોકલો')))},AD0=Math.floor(Math.random()*997);
 const list=(a,c='list')=>E('div',{className:c},...a.map(v=>card(v)));
-const paged=(a,c)=>{const o=[list(a.slice(0,n),c)];if(a.length>n)o.push(E('button',{className:'more',onclick:()=>{const y=scrollY;n+=12;draw(1);scrollTo(0,y)}},'વધુ સમાચાર જુઓ'));return a.length?o:[E('p',{className:'none'},'અહીં હજી કોઈ વીડિયો નથી.')]};
+const paged=(a,c,ds)=>{const k=c?4:6,o=a.length>k?[list(a.slice(0,k),c),ad(ds),list(a.slice(k,n),c)]:[list(a.slice(0,n),c),...(a.length?[ad(ds)]:[])];if(a.length>n)o.push(E('button',{className:'more',onclick:()=>{const y=scrollY;n+=12;draw(1);scrollTo(0,y)}},'વધુ સમાચાર જુઓ'));return a.length?o:[E('p',{className:'none'},'અહીં હજી કોઈ વીડિયો નથી.')]};
 const L=()=>V.filter(v=>!v.s),S=()=>V.filter(v=>v.s);
 const P={
- home(){const l=L();return[card(l[0],1),E('button',{className:'strip',onclick:()=>go('send')},E('span',{},E('b',{},'તમારા ગામમાં કંઈ થયું?'),' ફોટો, વીડિયો કે વિગત મોકલો'),E('i',{},'સમાચાર મોકલો')),E('h2',{},'તાજા સમાચાર'),list(l.slice(1,10)),E('h2',{},'શોર્ટ્સ'),list(S().slice(0,8),'sh'),E('h2',{},'વધુ સમાચાર'),list(l.slice(10,19)),E('button',{className:'more',onclick:()=>go('videos')},'બધા વીડિયો જુઓ'),
+ home(){const l=L();return[card(l[0],1),E('button',{className:'strip',onclick:()=>go('send')},E('span',{},E('b',{},'તમારા ગામમાં કંઈ થયું?'),' ફોટો, વીડિયો કે વિગત મોકલો'),E('i',{},'સમાચાર મોકલો')),ad(D),E('h2',{},'તાજા સમાચાર'),list(l.slice(1,10)),E('h2',{},'શોર્ટ્સ'),list(S().slice(0,8),'sh'),ad(D,1),E('h2',{},'વધુ સમાચાર'),list(l.slice(10,19)),E('button',{className:'more',onclick:()=>go('videos')},'બધા વીડિયો જુઓ'),
   E('section',{className:'band'},E('div',{},E('h3',{},'તમારા ગામના સમાચાર મોકલો'),E('p',{},'ટૂંકી વિગત લખો, ફોટો અને વીડિયો WhatsApp પર મોકલો.'),E('div',{className:'bs'},E('button',{className:'b',onclick:()=>go('send')},'સમાચાર મોકલો'))),E('div',{},E('h3',{},'ભારત સેતુ પર જાહેરાત આપો'),E('p',{},'તમારા ધંધાની વાત ગુજરાતના દર્શકો સુધી પહોંચાડો.'),E('div',{className:'bs'},E('button',{className:'b n',onclick:()=>go('ads')},'જાહેરાત માટે પૂછો'))))]},
  videos(){return[E('h2',{},'બધા વીડિયો'),...paged(L())]},
  shorts(){return[E('h2',{},'શોર્ટ્સ'),...paged(S(),'grid9')]},
  district(){const S1=VIEW?[VIEW]:D;const c={};L().forEach(v=>v.d.forEach(d=>c[d]=(c[d]||0)+1));const ds=[...new Set([...S1,...Object.keys(c).sort((a,b)=>c[b]-c[a])])],miss=S1.filter(d=>!c[d]);
   return[E('div',{className:'dh'},E('h2',{},S1.length>2?S1.length+' જિલ્લાના સમાચાર':S1.length?S1.join(', ')+'ના સમાચાર':'તમારા જિલ્લાના સમાચાર'),E('button',{className:'ch',onclick:openMap},S1.length?'બદલો':'નકશો ખોલો')),
   E('div',{className:'chips'},...ds.map(d=>{const b=E('button',{onclick:()=>{if(VIEW){VIEW='';if(!D.includes(d))tog(d)}else tog(d);n=12;draw(1)}},d);b.setAttribute('aria-pressed',S1.includes(d));return b})),
-  miss.length&&miss.length<S1.length?E('p',{style:'color:var(--dim);margin-bottom:12px'},miss.join(', ')+': હજી કોઈ વીડિયો નથી.'):null,...(S1.length?paged(L().filter(v=>v.d.some(d=>S1.includes(d)))):[E('p',{className:'none'},'ઉપરથી એક કે વધારે જિલ્લા પસંદ કરો, એટલે ત્યાંના સમાચાર અહીં દેખાશે.')])].filter(Boolean)},
+  miss.length&&miss.length<S1.length?E('p',{style:'color:var(--dim);margin-bottom:12px'},miss.join(', ')+': હજી કોઈ વીડિયો નથી.'):null,...(S1.length?paged(L().filter(v=>v.d.some(d=>S1.includes(d))),undefined,S1):[E('p',{className:'none'},'ઉપરથી એક કે વધારે જિલ્લા પસંદ કરો, એટલે ત્યાંના સમાચાર અહીં દેખાશે.')])].filter(Boolean)},
  team(){const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('viewBox','0 0 1000 780');s.setAttribute('role','img');s.setAttribute('aria-label','ગુજરાતનો નકશો: '+Object.keys(TEAM).join(', '));const tx=[];
   const n=d=>d===HQ?0:(TEAM[d]||[]).length,say=d=>d===HQ?d+': હેડ ઓફિસ':n(d)?d+': '+n(d)+' પત્રકાર':d+': પત્રકાર બાકી',st=E('p',{className:'say',role:'status'},'જિલ્લા પર દબાવો, ત્યાંની માહિતી અહીં દેખાશે.');
   const SH={'દેવભૂમિ દ્વારકા':'દ્વારકા'},BD={'રાજકોટ':[-2,-32],'અમરેલી':[2,-42],'ગીર સોમનાથ':[0,-24]},NG={'ગીર સોમનાથ':[0,12],'સાબરકાંઠા':[4,-6],'મહેસાણા':[-4,6],'નવસારી':[-8,4],'તાપી':[8,0]};
@@ -186,13 +192,13 @@ const SF=waForm('સમાચાર મોકલો','તમારા ગામ 
  ['what','શું થયું?','area','ક્યારે, ક્યાં અને શું થયું એ લખો','શું થયું એ લખો.'],['dist','જિલ્લો','dist',0,'જિલ્લો પસંદ કરો.'],['place','તાલુકો અને ગામ','text','','ગામ કે શહેરનું નામ લખો.'],['name','તમારું નામ (લખવું હોય તો)','text',''],['hide','મારું નામ સમાચારમાં ન આપશો','check']],
  'WhatsApp પર સમાચાર મોકલો',v=>'*ભારત સેતુ માટે સમાચાર*\n\nવિષય: '+v.kind+'\nજિલ્લો: '+v.dist+'\nગામ: '+v.place+'\n\n'+v.what+'\n'+(v.name?'\nનામ: '+v.name:'')+(v.hide?'\n*નામ સમાચારમાં ન આપશો*':''),
  ['WhatsApp પર મોકલો એટલે તમારો નંબર અમને દેખાશે. કોઈ જોખમમાં હોય તો પહેલાં 112 પર ફોન કરો.']);
-const AF=waForm('ભારત સેતુ પર જાહેરાત આપો','તમારા ધંધાની વિગત મોકલો, અમે તમારી સાથે વાત કરીને જાહેરાત નક્કી કરીશું.',[
+const AF=waForm('ભારત સેતુ પર જાહેરાત આપો','તમારા ધંધાની વિગત મોકલો, અમે તમારી સાથે વાત કરીને જાહેરાત નક્કી કરીશું. જાહેરાત આખા ગુજરાતમાં કે ફક્ત તમારા જિલ્લાના સમાચારમાં બતાવી શકાય.',[
  ['biz','ધંધા કે સંસ્થાનું નામ','text','','ધંધાનું નામ લખો.'],['type','શું કામ છે?','text','દુકાન, શાળા, હોસ્પિટલ, સેવા...','શું કામ છે એ લખો.'],['dist','જિલ્લો','dist',0,'જિલ્લો પસંદ કરો.'],['place','ગામ કે શહેર','text','','ગામ કે શહેરનું નામ લખો.'],['what','શાનો પ્રચાર કરવો છે? (લખવું હોય તો)','area','ઑફર, ઉદ્ઘાટન, પ્રવેશ, નવી સેવા...']],
  'WhatsApp પર મોકલો',v=>'*ભારત સેતુ પર જાહેરાત આપવી છે*\n\nધંધો: '+v.biz+'\nકામ: '+v.type+'\nસ્થળ: '+v.place+', '+v.dist+(v.what?'\nપ્રચાર: '+v.what:''),
  ['ભારત સેતુ YouTube, Instagram, Facebook અને આ વેબસાઇટ પર છે. ભાવ અને પ્રકાર વાત કરીને નક્કી થશે.']);
 const EN={'અમરેલી':'amreli','રાજકોટ':'rajkot','ગીર સોમનાથ':'gir somnath','જૂનાગઢ':'junagadh','સુરત':'surat','અમદાવાદ':'ahmedabad amdavad','ભાવનગર':'bhavnagar','જામનગર':'jamnagar','દેવભૂમિ દ્વારકા':'dwarka','પોરબંદર':'porbandar','મોરબી':'morbi','સુરેન્દ્રનગર':'surendranagar','બોટાદ':'botad','કચ્છ':'kutch kachchh','ગાંધીનગર':'gandhinagar','વડોદરા':'vadodara baroda','મહેસાણા':'mehsana','બનાસકાંઠા':'banaskantha'};
 const page=()=>P[location.hash.slice(1)]?location.hash.slice(1):'home',go=p=>{if(page()===p&&!$('q').value){scrollTo({top:0});return}$('q').value='';location.hash===('#'+p)?draw():location.hash=p};
-function draw(keep){const p=page(),q=$('q').value.trim().toLowerCase();$('tabs').hidden=!q&&!['home','district','shorts','videos'].includes(p);document.querySelectorAll('[data-go]').forEach(b=>!q&&b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+function draw(keep){const p=page(),q=$('q').value.trim().toLowerCase();$('tabs').hidden=!q&&!['home','district','shorts','videos','ads'].includes(p);document.querySelectorAll('[data-go]').forEach(b=>!q&&b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  let k;if(q){const w=q.split(/\s+/),r=[...L(),...S()].filter(v=>{const t=(v.t+' '+v.d.map(d=>d+' '+(EN[d]||'')).join(' ')).toLowerCase();return w.every(x=>t.includes(x))});k=[E('h2',{},'“'+$('q').value.trim()+'” ના '+r.length+' વીડિયો'),...paged(r)]}
  else if(!V.length&&!['team','join','send','ads','about'].includes(p))k=[E('p',{className:'none'},'સમાચાર ખૂલી શક્યા નથી. ઇન્ટરનેટ જોઈને પાનું ફરી ખોલો.')];else k=P[p]();
  $('m').replaceChildren(...k);if(!keep)scrollTo(0,0)}
@@ -210,7 +216,7 @@ $('sb').onclick=()=>{const h=$('q').hidden=!$('q').hidden;$('sb').setAttribute('
 if(innerWidth>760)document.querySelector('.top').insertBefore($('bar'),$('sb'));
 let IP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('ins').hidden=false});$('ins').onclick=async()=>{IP.prompt();await IP.userChoice;$('ins').hidden=true};
 const load=()=>fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{const c=V[0]?.id;if(v[0].id!==c||v.length!==V.length){V=v;return 1}});
-load().catch(()=>{}).then(()=>draw());addEventListener('visibilitychange',()=>{if(!document.hidden)load().then(x=>x&&!md.open&&draw(1)).catch(()=>{})});
+Promise.all([load().catch(()=>{}),fetch('ads.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>ADS=a).catch(()=>{})]).then(()=>draw());addEventListener('visibilitychange',()=>{if(!document.hidden)load().then(x=>x&&!md.open&&draw(1)).catch(()=>{})});
 }</script>
 </body>
 </html>
