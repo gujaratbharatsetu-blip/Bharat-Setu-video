@@ -259,7 +259,12 @@ $('sb').onclick=()=>{const h=$('q').hidden=!$('q').hidden;$('sb').setAttribute('
 if(innerWidth>760)document.querySelector('.top').insertBefore($('bar'),$('sb'));
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;if(page()==='app')draw()});addEventListener('appinstalled',()=>{IP=null;DONE=1;if(page()==='app')draw()});$('ins').onclick=()=>go('app');$('ins').hidden=ALONE;
 const load=()=>fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{if(JSON.stringify(v)!==JSON.stringify(V)){V=v;return 1}});
-Promise.all([load().catch(()=>{}),fetch('ads.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>ADS=a).catch(()=>{})]).then(()=>draw());addEventListener('visibilitychange',()=>{if(!document.hidden)load().then(x=>x&&!md.open&&draw(1)).catch(()=>{})});
+Promise.all([load().catch(()=>{}),fetch('ads.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>ADS=a).catch(()=>{})]).then(()=>draw());
+// Updates by itself: new videos and a new version of the site are looked for on opening, on coming back, and every 5 minutes. Never while a form, the search or the map is in use.
+const busy=()=>md.open||$('q').value||['join','send','ads'].includes(page()),VER=document.documentElement.dataset.v;
+const fresh=()=>{if(document.hidden)return;load().then(x=>x&&!busy()&&draw(1)).catch(()=>{});
+ if(VER)fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(({v})=>{if(v===VER||busy())return;let k='';try{k=sessionStorage.bsv||'';if(k.startsWith(v+' ')&&Date.now()-k.split(' ')[1]<6e5)return;sessionStorage.bsv=v+' '+Date.now()}catch{return}location.reload()}).catch(()=>{})};
+addEventListener('visibilitychange',fresh);setInterval(fresh,3e5);setTimeout(fresh,4e3);
 }</script>
 </body>
 </html>
