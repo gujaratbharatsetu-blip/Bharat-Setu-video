@@ -57,6 +57,14 @@ def feed(kind):
     r=get('playlist_id='+kind+CH[2:])
     n={'a':'http://www.w3.org/2005/Atom','y':'http://www.youtube.com/xml/schemas/2015'}
     return [(e.find('y:videoId',n).text,e.find('a:title',n).text,e.find('a:published',n).text) for e in r.findall('a:entry',n)]
+def api(key):
+    """The official YouTube Data API: newest 50 of each list. The key only ever travels in a header and is never printed."""
+    o={}
+    for s,k in((0,'UULF'),(1,'UUSH')):
+        u='https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails,status&maxResults=50&playlistId='+k+CH[2:]
+        d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'X-Goog-Api-Key':key}),timeout=30))
+        o[s]=[(i['contentDetails']['videoId'],i['snippet']['title'],i['contentDetails']['videoPublishedAt']) for i in d['items'] if i['status']['privacyStatus']=='public' and 'videoPublishedAt' in i['contentDetails']]
+    return o
 def merge(old,s,entries):
     if not entries: return old
     ids={e[0] for e in entries}; since=min(e[2] for e in entries)[:16]
@@ -119,7 +127,13 @@ if __name__=='__main__' and sys.argv[1]=='--pages': pages(sys.argv[2])
 elif __name__=='__main__':
     out,src=sys.argv[1],sys.argv[-1]
     old=json.load(open(src,encoding='utf-8')); new=old; ok=0
-    for s,k in((0,'UULF'),(1,'UUSH')):
+    key=os.environ.get('YOUTUBE_API_KEY','').strip()
+    if key:
+        try:
+            for s,e in api(key).items(): new=merge(new,s,e)
+            ok=2; print('official API used')
+        except Exception as e: print('official API failed:',type(e).__name__,getattr(e,'code',''))
+    for s,k in(() if ok else ((0,'UULF'),(1,'UUSH'))):
         try: new=merge(new,s,feed(k)); ok+=1
         except Exception as e: print('feed',k,e)
     if ok<2:

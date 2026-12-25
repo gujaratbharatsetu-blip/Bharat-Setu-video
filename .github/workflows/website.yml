@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: website, filter: 'blob:none'}
-      - env: {EVENT: '${{ github.event_name }}'}
+      - env: {EVENT: '${{ github.event_name }}', YOUTUBE_API_KEY: '${{ secrets.YOUTUBE_API_KEY }}'}
         run: |
           set -e
           cp website/videos.json /tmp/old.json
