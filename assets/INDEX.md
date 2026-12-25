@@ -298,3 +298,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Every post from 25 Dec to 30 Dec 2026 (inclusive) uses the Christmas logo instead of `bharat_setu_logo.png`; from 31 Dec go back to the original.
 - Videos: overlay `assets/brand/BharatSetu_SantaLogo_NoBackground.mov` (loop it, `-stream_loop -1`), 330 px wide, top-right. 9:16: x=738, y=112. 16:9: x=1560, y=24.
 - Photos, thumbnails, covers, plates: `assets/brand/BharatSetu_Logo_MerryChristmas_SantaHat.png`.
+- `assets/brand/BharatSetu_WhatsApp_DP_Christmas.jpg`: 1080x1080 profile photo with Santa and Christmas logo, safe for a round crop (25-30 Dec 2026)
