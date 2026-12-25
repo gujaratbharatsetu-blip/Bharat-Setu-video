@@ -28,6 +28,12 @@ try:
                 g.wait_for_timeout(1000)
                 if any(m['title'] in x for x in shown()):log(name,'arrived after',i+1,'s');break
             else:log(name,'DID NOT ARRIVE',shown())
-        g.evaluate("poff()");g.wait_for_timeout(2500);log('off, subscription',g.evaluate("(async()=>!!(await (await navigator.serviceWorker.getRegistration()).pushManager.getSubscription()))()"));c.close()
+        g.goto(U+'#test');g.wait_for_timeout(500);g.reload();g.wait_for_timeout(4000);log('check page:',g.locator('main').inner_text().replace('\n',' / '))
+        c.close()
 except Exception as e:log('ERROR',type(e).__name__,str(e)[:600])
 log('done, phones in the list:',len(list(push.phones(t))))
+# the test browser must not stay in the list (this one and any earlier one)
+mine={s['endpoint'] if 's' in dir() and s else ''}
+for n,d in list(push.phones(t)):
+    if d['e'] in mine or '/fcm/send/doeL' in d['e']:push.call('https://firestore.googleapis.com/v1/'+n,t,'DELETE')
+log('after cleaning, phones:',[(n.split('/')[-1][:6]) for n,d in push.phones(t)])
