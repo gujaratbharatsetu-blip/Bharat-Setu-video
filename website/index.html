@@ -47,6 +47,7 @@ main{padding-block:18px 40px;min-height:70vh}h2{font-size:24px;font-weight:800;l
 .rp{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--soft);border-radius:12px;padding:18px;margin-bottom:24px}.rp h2{margin:0}.rp p{color:var(--dim)}.rp .rc{color:var(--red);font-weight:700}.pc{text-decoration:none}.pc .pl{display:block;color:var(--red)!important;font-weight:700;font-size:15px!important}
 #snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
 .xb{display:grid;grid-template-columns:42% 1fr;align-items:stretch;overflow:hidden;border-radius:12px;background:var(--red);color:#fff;margin-bottom:20px;position:relative}.xb::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:17px;background:radial-gradient(circle at 50% -7px,#fff 21px,transparent 22px) -6px 0/34px 17px repeat-x,radial-gradient(circle at 50% -9px,#fff 17px,transparent 18px) 9px 0/23px 17px repeat-x}.xb img{width:100%;height:100%;max-height:230px;object-fit:cover;object-position:50% 25%}.xb div{padding:24px 16px 12px;align-self:center}.xb b{display:block;font-size:clamp(23px,4vw,38px);font-weight:800;line-height:1.35;color:var(--y,#ffd21f)}.xb p{font-size:clamp(15px,1.8vw,19px);line-height:1.5}.xb button{color:#fff;font-size:14px;text-decoration:underline;padding:8px 0 2px}
+.ap img{display:block;width:96px;height:96px;border-radius:20px;border:1px solid var(--line);margin-bottom:14px}.ap .b{margin-top:18px}.ap .big{display:block;width:100%;text-align:center;font-size:20px;padding:15px 20px;max-width:420px}.ap h3{font-size:19px;font-weight:800;margin:26px 0 6px}.sp{padding-left:26px;margin:0}.sp li{padding:7px 0 7px 4px;font-size:17px;line-height:1.55}.sp li::marker{font-weight:800;color:var(--red)}
 .strip{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;background:#fdeeee;border:1.5px solid #e9b5b9;border-radius:10px;padding:12px 16px}.strip b{display:block;font-weight:800;font-size:18px}.strip i{flex:none;font-style:normal;font-weight:700;color:#fff;background:var(--red);border-radius:7px;padding:8px 14px}
 .jf textarea{display:block;width:100%;border:1.5px solid #8c909c;border-radius:9px;padding:12px 14px;font:inherit;font-size:17px;resize:vertical}.ab h3{font-size:20px;font-weight:800;margin:32px 0 6px}.ab p{margin-top:8px}footer nav button{font-weight:700;padding:6px 0;text-decoration:underline}.st{color:inherit}
 .chips{display:flex;gap:9px;overflow-x:auto;padding-block:2px 16px}.chips button{flex:none;border:1.5px solid #c9cad0;border-radius:99px;padding:6px 16px;font-weight:700}.chips [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -138,6 +139,13 @@ const ask=()=>E('section',{className:'ask'},E('b',{},'તમારો જિલ�
 const face=([x,,f],c='')=>E('span',{className:'face '+c},f?E('img',{src:'team/'+f,alt:x,loading:'lazy',width:480,height:640}):E('i',{ariaHidden:'true'},[...new Intl.Segmenter('gu').segment(x)][0].segment));
 const REPS=Object.values(TEAM).flat().filter(m=>m[3]),SITE='https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/';
 const day=p=>new Date(p?p+'Z':Date.now()).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+// ---- "Put the app on your phone" page. Shared as .../app/
+let IP=null,DONE=0;const ALONE=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),DROID=/Android/.test(navigator.userAgent);
+const APP=()=>{const st=(...a)=>E('ol',{className:'sp'},...a.map(x=>E('li',{},x))),done=ALONE||DONE;return E('article',{className:'jw ap'},E('img',{src:'icon-192.png',alt:'',width:96,height:96}),E('h2',{},done?'એપ તમારા ફોનમાં છે':'ભારત સેતુ એપ ફોનમાં નાખો'),
+ E('p',{},done?'હોમ સ્ક્રીન પર "ભારત સેતુ" દબાવો. નવા સમાચાર જાતે આવતા રહેશે.':'મફત છે, જગ્યા બહુ ઓછી લે છે અને નવા સમાચાર જાતે આવે છે. ફરી અપડેટ કરવાની જરૂર નથી.'),
+ done?E('button',{className:'b',onclick:()=>go('home')},'સમાચાર જુઓ'):IP?E('button',{className:'b big',onclick:async()=>{const p=IP;IP=null;p.prompt();const c=await p.userChoice;if(c.outcome==='accepted')DONE=1;draw()}},'એપ ફોનમાં નાખો'):
+ IOS?E('div',{},E('h3',{},'iPhone માં આમ કરો'),st('આ પાનું Safari માં ખોલો','શેર બટન દબાવો (ચોરસમાંથી ઉપર જતું તીર)','"Add to Home Screen" દબાવો','"Add" દબાવો')):
+ E('div',{},DROID?E('a',{className:'b big',href:'intent://'+SITE.replace('https://','')+'app/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(SITE)+';end'},'Chrome માં ખોલો'):null,E('h3',{},DROID?'પછી Chrome માં આમ કરો':'મોબાઇલમાં આમ કરો'),st('ઉપર ખૂણામાં ત્રણ ટપકાં ⋮ દબાવો','"Add to Home screen" અથવા "Install app" દબાવો','"Install" દબાવો. હોમ સ્ક્રીન પર "ભારત સેતુ" આવી જશે')))};
 const P={
  rep(){const m=REPS.find(m=>location.hash==='#r-'+m[3]),a=V.filter(v=>v.b===m[3]),l=a.filter(v=>!v.s),s=a.filter(v=>v.s);
   return[E('section',{className:'rp'},face(m,'r'),E('div',{},E('h2',{},m[0]),E('p',{},m[1]+', '+m[4]),l.length?E('p',{className:'rc'},l.length+' અહેવાલ'):null),E('a',{className:'b wa',target:'_blank',rel:'noopener',href:'https://wa.me/?text='+encodeURIComponent('*'+m[0]+', '+m[4]+'*\nભારત સેતુ ન્યૂઝ પર મારા અહેવાલો જુઓ 👉 '+SITE+'patrakar/'+m[3]+'/')},'આ પેજ WhatsApp પર મોકલો')),
@@ -172,6 +180,7 @@ const P={
  join(){JF.fresh();return[JF]},
  send(){SF.fresh();return[SF]},
  ads(){AF.fresh();return[AF]},
+ app(){return[APP()]},
  about(){const u=(t,h)=>E('a',{href:h,target:'_blank',rel:'noopener'},t);return[E('article',{className:'jw ab'},E('h2',{},'અમારા વિશે'),
   E('p',{},'ભારત સેતુ ન્યૂઝ ગુજરાતના ગામ, તાલુકા અને જિલ્લાના સ્થાનિક સમાચાર આપતી ખાનગી ડિજિટલ ન્યૂઝ ચેનલ છે. આ સરકારી સંસ્થા નથી.'),E('p',{},'ફાઉન્ડર: આશિષ વઘાસિયા. હેડ ઓફિસ: સુરત, ગુજરાત.'),E('div',{className:'bs'},E('button',{className:'b n',onclick:()=>go('team')},'અમારા પત્રકારો જુઓ')),
   E('h3',{},'ફરિયાદ અને સુધારા'),E('p',{},'અમારા કોઈ સમાચારમાં ભૂલ લાગે, કે તમારો પક્ષ રહી ગયો હોય, તો અમને જણાવો. વીડિયોની લિંક, શું ખોટું છે અને સાચી વિગત લખજો. અમે ચકાસીશું અને ભૂલ હોય તો સુધારીશું.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:wa('*સમાચાર અંગે ફરિયાદ કે સુધારો*\n\nવીડિયોની લિંક: \nશું ખોટું છે: \nસાચી વિગત: \nમારું નામ: ')},'WhatsApp પર ફરિયાદ મોકલો')),
@@ -248,7 +257,7 @@ if(MOB)document.addEventListener('click',e=>{const a=e.target.closest('a[href*="
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{n=12;const w=VIEW;VIEW='';w&&b.dataset.go==='district'&&page()==='district'?draw():go(b.dataset.go)});addEventListener('hashchange',()=>{n=12;if(page()!=='district')VIEW='';$('q').value='';draw()});
 $('sb').onclick=()=>{const h=$('q').hidden=!$('q').hidden;$('sb').setAttribute('aria-expanded',!h);if(h){if($('q').value){$('q').value='';draw()}}else $('q').focus()};$('q').oninput=()=>{n=12;draw()};
 if(innerWidth>760)document.querySelector('.top').insertBefore($('bar'),$('sb'));
-let IP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('ins').hidden=false});$('ins').onclick=async()=>{IP.prompt();await IP.userChoice;$('ins').hidden=true};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;if(page()==='app')draw()});addEventListener('appinstalled',()=>{IP=null;DONE=1;if(page()==='app')draw()});$('ins').onclick=()=>go('app');$('ins').hidden=ALONE;
 const load=()=>fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>{if(JSON.stringify(v)!==JSON.stringify(V)){V=v;return 1}});
 Promise.all([load().catch(()=>{}),fetch('ads.json',{cache:'no-cache'}).then(r=>r.json()).then(a=>ADS=a).catch(()=>{})]).then(()=>draw());addEventListener('visibilitychange',()=>{if(!document.hidden)load().then(x=>x&&!md.open&&draw(1)).catch(()=>{})});
 }</script>
