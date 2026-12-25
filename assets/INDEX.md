@@ -321,3 +321,12 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/brajesh_kumar_jha_rajkot_cp_cutout.png`: Brajesh Kumar Jha, Rajkot City Police Commissioner, background removed (photo from user)
 - `tools/ajidem_trb/`: builder (`k.py 169`, `short.py`), number-plate tracking blur (`plates.py`), callouts, commissioner road graphic, rule list with crosses
 - `tools/ahmedabad_civil_chharo/`: builder (`build.py 169`, `scenes.py`): Rajasthan+Gujarat route map with ambulance, animated lungs/airway, bicycle wheel with bearing, X-ray with question mark, white item panels; `voice.mp3`
+
+- `assets/people/brajesh_kumar_jha_rajkot_cp_cutout.png`: Brajesh Kumar Jha, Rajkot City Police Commissioner, background removed (photo from user)
+- `tools/ajidem_trb/`: builder (`k.py 169`, `short.py`), number-plate tracking blur (`plates.py`), callouts, commissioner road graphic, rule list with crosses
+- `tools/ahmedabad_civil_chharo/`: builder (`build.py 169`, `scenes.py`): Rajasthan+Gujarat route map with ambulance, animated lungs/airway, bicycle wheel with bearing, X-ray with question mark, white item panels; `voice.mp3`
+
+## Velakot (Gir Gadhada) leopard attack, 25 Dec 2026
+- `assets/thumbnails/velakot_dipdo_*`, `assets/posters/velakot_dipdo_whatsapp_plate.jpg`; reporter Rajak Naya (Gir Somnath). Original logo (injured child), hospital footage blurred
+- `tools/velakot_dipdo/`: builder with route card, past-attacks list, cage-vs-leopard cards; leopard photos reused from `assets/stock/`
+- `videos/2026-12-25-velakot-dipdo/`: 16:9 (96 s) and 10 s highlight 9:16. Long video: https://youtu.be/KAHRUPHP4iY
