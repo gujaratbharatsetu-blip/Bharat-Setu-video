@@ -64,6 +64,8 @@ const A = {
     PR.setProperty('MSG', JSON.stringify([m].concat(L).slice(0, 12)));
     try { const S = SpreadsheetApp.openById(PR.getProperty('SHEET')); let t = S.getSheetByName('સંદેશ'); if (!t) { t = S.insertSheet('સંદેશ'); t.appendRow(['ક્યારે', 'શીર્ષક', 'સંદેશ', 'લિંક', 'કોડ']); } t.appendRow([m.d, T, B, l, m.id]); } catch (e) { console.error(e); }
     return { msgs: msgs() }; },
+  // Takes back a message that has not gone out yet
+  unmsg(q) { boss(q.t); PR.setProperty('MSG', JSON.stringify(msgs().filter(x => x.id !== q.id))); return { msgs: msgs() }; },
   adm(q) { boss(q.t);
     const P = tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]), K = tab('લાઈક').getDataRange().getDisplayValues().slice(1).filter(x => x[6]), n = {}, v = {};
     K.forEach(x => { n[x[5]] = (n[x[5]] || 0) + 1; const o = v[x[6]] = v[x[6]] || { id: x[6], t: x[3], c: 0, w: [] }; o.c++; if (o.w.length < 100) o.w.push(x[1]); });
