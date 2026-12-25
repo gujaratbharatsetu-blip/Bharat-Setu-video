@@ -18,8 +18,8 @@ def main():
             except Exception as e:
                 bad+=1; print('check failed',e,flush=True)
                 if bad>4: return
-        for _ in range(4):
-            time.sleep(30)
+        for _ in range(8):
+            time.sleep(15)
             try:
                 w={m['id'] for m in ready(queue())}-done
                 if w: subprocess.run([sys.executable,sys.path[0]+'/push.py','--messages'],check=True,timeout=300); done|=w

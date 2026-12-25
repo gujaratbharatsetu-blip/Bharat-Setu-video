@@ -72,17 +72,20 @@ def send(t,k,m):
     """Returns the phones (document ids) that took it."""
     from pywebpush import webpush,WebPushException
     from concurrent.futures import ThreadPoolExecutor
+    import requests
+    # connections are kept open and 32 phones are served at a time, so that thousands take a minute or less
+    ses=requests.Session(); ses.mount('https://',requests.adapters.HTTPAdapter(pool_connections=8,pool_maxsize=32))
     ok=[]
     def one(x):
         name,s=x
         try:
-            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'],'auth':s['a']}},json.dumps(m,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20); ok.append(name.split('/')[-1]); return 'sent'
+            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'],'auth':s['a']}},json.dumps(m,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20,requests_session=ses); ok.append(name.split('/')[-1]); return 'sent'
         except WebPushException as e:
             c=getattr(e.response,'status_code',0)
             if c in(404,410): call('https://firestore.googleapis.com/v1/'+name,t,'DELETE'); return 'gone'
             return f'failed {c}'
         except Exception as e: return 'failed '+type(e).__name__
-    with ThreadPoolExecutor(8) as p: r=list(p.map(one,phones(t)))
+    with ThreadPoolExecutor(32) as p: r=list(p.map(one,phones(t)))
     c={x:r.count(x) for x in sorted(set(r))} or 'no phones yet'; print('notification:',m['title'][:50],c)
     # the last 20 results can be read in Firestore: private/log
     old=(read(t,'private/log') or {}).get('log',''); write(t,'private/log',{'log':'\n'.join(([datetime.now(timezone.utc).strftime('%m-%dT%H:%MZ ')+m['title'][:40]+' '+str(c)]+old.split('\n'))[:20])})
