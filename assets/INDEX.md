@@ -287,3 +287,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/posters/4_WhatsApp_Plate_Natal.jpg`: WhatsApp status plate; renderer in `tools/christmas_2026/`
 - `assets/brand/BharatSetu_Logo_MerryChristmas_SantaHat.png`: Christmas-only logo (transparent, Santa hat on mic, strip says "મેરી ક્રિસમસ"); use only at Christmas, the original logo stays `bharat_setu_logo.png`
 - `assets/generated/2026-12-25-christmas/santa_hat_real.png`: photoreal Santa hat, transparent background
+- `assets/brand/BharatSetu_SantaLogo_NoBackground.mov` (alpha, 4.8 s seamless loop, 30 fps) and `BharatSetu_SantaLogo_GreenScreen.mp4`: animated Christmas corner logo, 3D Santa dancing on the logo; in 9:16 use 330 px wide at top-right (x=738, y=112). Christmas only
+- `assets/generated/2026-12-25-christmas/santa_dance.mp4`: 3D Santa dancing on green screen, 6 s loop
