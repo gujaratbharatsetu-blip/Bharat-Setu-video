@@ -309,3 +309,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/stock/rajkot_zoo_dipdo/`: Gir leopard (kmh4321), Pradyuman Park deer and pond (Piyush Tripathi), park road (Prem.joshi6125), all Wikimedia Commons CC BY-SA 4.0: credit in the description, label "ફાઇલ તસવીર"; leopard cut-out from the Geoff Brooks photo
 - `assets/people/rakesh_hirpara_rajkot_zoo_cutout.png`: Dr Rakesh Hirpara, zoo superintendent, own footage; reporter Indrajit Sayriya
 - `tools/rajkot_zoo_dipdo/`: photo-story builder with night torch search, paw prints and cage counter; `assets/thumbnails/rajkot_zoo_dipdo_*`, `assets/posters/rajkot_zoo_dipdo_whatsapp_plate.jpg`
+- `videos/2026-12-25-rajkot-zoo-dipdo/`: 16:9 (115 s) and 11 s highlight 9:16. Long video: https://youtu.be/tLgFRukdLTE
