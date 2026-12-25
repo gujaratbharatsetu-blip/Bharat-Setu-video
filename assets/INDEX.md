@@ -315,3 +315,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/rajendrasinh_chudasama_dig_junagadh_cutout.png`: Rajendrasinh Chudasama, DIG Junagadh Range, cut-out from own footage; reporter Nayan Ravrani
 - `tools/bhayavadar_raktdan/`: builder with original logo (memorial story), petals portrait, blood drop filling to a count, two full bites with cutaways; `assets/thumbnails/bhayavadar_raktdan_*`, `assets/posters/bhayavadar_raktdan_whatsapp_plate.jpg`
 - `videos/2026-12-25-bhayavadar-raktdan/`: 16:9 (3:17) and 9 s highlight 9:16. Long video: https://youtu.be/a9Qp5Rp7_G4
+
+## Rajkot Aji Dam Chokdi, viral TRB checking video, 25 Dec 2026
+- `assets/thumbnails/ajidem_trb_*`, `assets/posters/ajidem_trb_whatsapp_plate.jpg`; reporter Indrajit Sayriya. The TRB identity is the citizen's claim, not confirmed: do not reuse the man's picture for other stories
+- `assets/people/brajesh_kumar_jha_rajkot_cp_cutout.png`: Brajesh Kumar Jha, Rajkot City Police Commissioner, background removed (photo from user)
+- `tools/ajidem_trb/`: builder (`k.py 169`, `short.py`), number-plate tracking blur (`plates.py`), callouts, commissioner road graphic, rule list with crosses
