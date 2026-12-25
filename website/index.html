@@ -52,7 +52,7 @@ details{margin:8px 0 18px}summary{cursor:pointer;font-weight:700;padding:8px 0}d
 .jw{max-width:640px;margin:auto}.jw h2{margin:0}.jw .in{color:var(--dim);margin-bottom:22px}.jf{display:grid;gap:22px}.jf label,.jf legend{font-weight:700;padding:0}.fd>label:not(.ck){display:block;margin-bottom:6px}
 .jf fieldset{border:0;margin:0;padding:0}.jf legend{margin-bottom:9px}.jf input:not([type=radio],[type=checkbox]),.jf select{width:100%;height:52px;border:1.5px solid #8c909c;border-radius:9px;padding:0 14px;background:#fff;font-size:17px}.jf ::placeholder{color:#6d717d}.jf [aria-invalid]{border-color:var(--red)!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pk{display:flex;flex-wrap:wrap;gap:9px}.pk label{position:relative;cursor:pointer}.pk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pk span{display:block;border:1.5px solid #8c909c;border-radius:9px;padding:9px 15px}.pk :checked+span{background:var(--navy);border-color:var(--navy);color:#fff}.pk :focus-visible+span{outline:3px solid #2d5be3;outline-offset:2px}
-.ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.ck input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--navy)}.er{color:var(--red);font-weight:700;font-size:15px}.er:not(:empty){margin-top:6px}.er.big:empty{display:none}.jf .b{width:100%;padding:14px;font-size:19px;text-align:center}.sb{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jf .b:disabled{opacity:.6}.nt{font-size:14px;color:var(--dim)}.ok{outline:0;padding-block:30px}.ok p{font-size:18px;margin-top:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.ck input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--navy)}.er{color:var(--red);font-weight:700;font-size:15px}.er:not(:empty){margin-top:6px}.jf .b{width:100%;padding:14px;font-size:19px;text-align:center}.jf .b:disabled{opacity:.6}.nt{font-size:14px;color:var(--dim)}.ok{outline:0;padding-block:30px}.ok p{font-size:18px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:26px;font-size:15px;color:var(--dim)}footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px;font-weight:700;color:var(--ink)}footer nav a{padding:6px 0}
 #bar{position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}#bar button{flex:1;display:grid;justify-items:center;gap:1px;padding:8px 2px;font-size:14px;font-weight:700;color:#686c78}#bar [aria-current]{color:var(--red)}
 dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh;border-radius:12px;color:var(--ink)}dialog::backdrop{background:rgba(8,10,20,.86)}
@@ -62,7 +62,7 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
  .grid9{grid-template-columns:1fr 1fr}.sh{margin-inline:-16px;padding-inline:16px}.chips{margin-inline:-16px;padding-inline:16px}.band,.tm{grid-template-columns:minmax(0,1fr)}.tm{gap:16px}.dl{grid-template-columns:minmax(0,1fr)}.mpb{margin-inline:-16px;border-radius:0;padding:14px 6px}.lg{padding-inline:10px;display:grid}.mpb text{font-size:23px}.mpb text.w{font-size:25px}.face.r{width:60px}.face.r i{font-size:24px}.hqc{grid-template-columns:auto 1fr;gap:12px 14px;padding:16px}.hqc b{font-size:20px}.hqc .b{grid-column:1/-1;text-align:center}
  dialog{border-radius:0;margin:auto 0 0}}
 .jf{gap:20px}
-@media(max-width:480px){.sb{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:385px){.top{gap:4px}.pin{font-size:14px;gap:3px;padding:0 9px 0 6px;height:38px}.pin svg{width:19px;height:19px}.sub{font-size:14px;padding:7px 9px}.ic{width:36px}.top img{height:50px}}
 @media(min-width:761px){#bar{position:static;border:0;padding:0;margin-right:6px}#bar button{padding:8px 14px;font-size:17px}#bar svg{display:none}body{padding-bottom:0}.lead{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}}
 </style>
@@ -133,28 +133,27 @@ const JF=(()=>{
  const inp=(k,o)=>{const i=E('input',{id:'f-'+k,name:k,...o});i.setAttribute('aria-describedby','er-'+k);return i};
  const pick=(k,a)=>E('div',{className:'pk'},...a.map(x=>E('label',{},E('input',{type:'radio',name:k,value:x}),E('span',{},x))));
  const sel=E('select',{id:'f-dist',name:'dist'},E('option',{value:''},'જિલ્લો પસંદ કરો'),...ALL.map(d=>E('option',{value:d},d)));
- const btn=E('button',{className:'b',type:'submit'},'અરજી મોકલો'),wb=E('button',{className:'b wa',type:'submit'},'WhatsApp પર અરજી મોકલો'),bad=E('p',{className:'er big',role:'alert'});
+ const wb=E('button',{className:'b wa',type:'submit'},'WhatsApp પર અરજી મોકલો');
  f.append(box('work','તમારે શું કામ કરવું છે?',pick('work',['પત્રકાર','કેમેરામેન','વીડિયો એડિટર','સોશિયલ મીડિયા','જાહેરાત અને માર્કેટિંગ']),1),
   box('name','પૂરું નામ',inp('name',{autocomplete:'name',maxLength:80})),box('phone','WhatsApp નંબર',inp('phone',{type:'tel',inputMode:'numeric',autocomplete:'tel-national',placeholder:'10 આંકડાનો નંબર',maxLength:16})),
   E('div',{className:'two'},box('dist','જિલ્લો',sel),box('place','તાલુકો અને ગામ',inp('place',{maxLength:100}))),
   box('exp','કેટલો અનુભવ છે?',pick('exp',['નવો છું, શીખવું છે','1 વર્ષથી ઓછો','1 થી 3 વર્ષ','3 વર્ષથી વધારે']),1),
   box('link','તમારા કામની લિંક (હોય તો)',inp('link',{inputMode:'url',placeholder:'YouTube કે Instagram ની લિંક',maxLength:300})),
-  E('div',{className:'fd'},E('label',{className:'ck'},E('input',{type:'checkbox',name:'adult',value:'હા'}),E('span',{},'મારી ઉંમર 18 વર્ષ કે વધારે છે અને આ વિગત સાચી છે')),err.adult=E('p',{className:'er'})),bad,E('div',{className:'sb'},wb,btn),E('p',{className:'nt'},'બંને રીતે અરજી અમારી યાદીમાં નોંધાશે. આધાર નંબર, બેંકની વિગત કે OTP અહીં લખશો નહીં. તમારી વિગત ફક્ત ભારત સેતુની ટીમ જોશે.'));
- const wrap=E('section',{className:'jw'},E('h2',{},'ભારત સેતુમાં જોડાઓ'),E('p',{className:'in'},'ફોર્મ ભરો, અમે જોઈને તમને ફોન કરીશું.'),f);
+  E('div',{className:'fd'},E('label',{className:'ck'},E('input',{type:'checkbox',name:'adult',value:'હા'}),E('span',{},'મારી ઉંમર 18 વર્ષ કે વધારે છે અને આ વિગત સાચી છે')),err.adult=E('p',{className:'er'})),wb,E('p',{className:'nt'},'અરજી અમારી યાદીમાં પણ નોંધાશે. આધાર નંબર, બેંકની વિગત કે OTP અહીં લખશો નહીં. તમારી વિગત ફક્ત ભારત સેતુની ટીમ જોશે.'));
+ const wrap=E('section',{className:'jw'},E('h2',{},'ભારત સેતુમાં જોડાઓ'),E('p',{className:'in'},'ફોર્મ ભરીને WhatsApp પર મોકલો, અમે જોઈને તમને ફોન કરીશું.'),f);
  const digits=x=>x.replace(/[૦-૯]/g,c=>c.charCodeAt(0)-0xAE6).replace(/\D/g,'').replace(/^(?:0091|91|0)(?=\d{10}$)/,'');
  f.addEventListener('input',e=>{const k=e.target.name;if(err[k]?.textContent){err[k].textContent='';e.target.removeAttribute('aria-invalid')}});
- f.onsubmit=async e=>{e.preventDefault();if(btn.disabled)return;const viaW=e.submitter===wb;const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()])),ph=digits(v.phone||'');
+ f.onsubmit=async e=>{e.preventDefault();if(wb.disabled)return;const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()])),ph=digits(v.phone||'');
   const m={work:!v.work&&'એક કામ પસંદ કરો.',name:(v.name||'').length<3&&'તમારું પૂરું નામ લખો.',phone:!/^[6-9]\d{9}$/.test(ph)&&'10 આંકડાનો સાચો મોબાઇલ નંબર લખો.',dist:!v.dist&&'જિલ્લો પસંદ કરો.',place:!v.place&&'તાલુકો અને ગામ લખો.',exp:!v.exp&&'અનુભવ પસંદ કરો.',adult:!v.adult&&'જોડાવા માટે આ ટીક કરવું જરૂરી છે.'};
   let first;for(const k in m){err[k].textContent=m[k]||'';const el=f.querySelector('[name='+k+']');m[k]?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid');if(m[k]&&!first)first=el}
-  bad.textContent='';if(first){first.focus({preventScroll:true});first.closest('fieldset,.fd').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(first){first.focus({preventScroll:true});first.closest('fieldset,.fd').scrollIntoView({block:'center',behavior:'smooth'});return}
   v.phone=ph;const full=wa('*ભારત સેતુમાં જોડાવાની અરજી*\n\nકામ: '+v.work+'\nનામ: '+v.name+'\nમોબાઇલ: '+ph+'\nજિલ્લો: '+v.dist+'\nતાલુકો અને ગામ: '+v.place+'\nઅનુભવ: '+v.exp+(v.link?'\nકામની લિંક: '+v.link:'')+'\nઉંમર 18 વર્ષ કે વધારે: હા');
-  btn.disabled=wb.disabled=true;(viaW?wb:btn).textContent='મોકલાઈ રહી છે...';const b=new URLSearchParams();for(const k in Q)if(v[k])b.append('entry.'+Q[k],v[k]);
-  if(viaW&&!open(full,'_blank'))setTimeout(()=>location.href=full,600);
-  try{await fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:b,signal:AbortSignal.timeout?.(20000)});
-   const ok=E('div',{className:'ok',tabIndex:-1},E('h2',{},'આભાર, '+v.name+'!'),E('p',{},viaW?'WhatsApp ખૂલે ત્યારે લીલું Send બટન દબાવજો, તો જ મેસેજ પહોંચશે.':'તમારી અરજી મોકલાઈ ગઈ. અમે '+ph+' પર સંપર્ક કરીશું.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:full},viaW?'WhatsApp ફરી ખોલો':'WhatsApp પર પણ મોકલો'),E('button',{className:'b n',onclick:()=>go('home')},'સમાચાર જુઓ')));
-   f.reset();f.hidden=true;wrap.querySelector('h2').hidden=wrap.querySelector('.in').hidden=true;wrap.append(ok);ok.focus({preventScroll:true});scrollTo(0,0)}
-  catch{bad.textContent='અરજી મોકલાઈ નથી. ઇન્ટરનેટ જોઈને ફરી "અરજી મોકલો" દબાવો. લખેલી વિગત સચવાયેલી છે.'}
-  btn.disabled=wb.disabled=false;btn.textContent='અરજી મોકલો';wb.textContent='WhatsApp પર અરજી મોકલો'};
+  wb.disabled=true;const b=new URLSearchParams();for(const k in Q)if(v[k])b.append('entry.'+Q[k],v[k]);
+  if(!open(full,'_blank'))setTimeout(()=>location.href=full,600);
+  // Copy for our own list; WhatsApp is the main route, so a failure here does not stop the applicant.
+  fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:b}).catch(()=>{});
+   const ok=E('div',{className:'ok',tabIndex:-1},E('h2',{},'આભાર, '+v.name+'!'),E('p',{},'WhatsApp ખૂલે ત્યારે લીલું Send બટન દબાવજો, તો જ અરજી અમને પહોંચશે.'),E('div',{className:'bs'},E('a',{className:'b wa',target:'_blank',rel:'noopener',href:full},'WhatsApp ફરી ખોલો'),E('button',{className:'b n',onclick:()=>go('home')},'સમાચાર જુઓ')));
+   f.reset();f.hidden=true;wrap.querySelector('h2').hidden=wrap.querySelector('.in').hidden=true;wrap.append(ok);ok.focus({preventScroll:true});scrollTo(0,0);wb.disabled=false};
  return wrap})();
 const page=()=>P[location.hash.slice(1)]?location.hash.slice(1):'home',go=p=>{if(page()===p&&!$('q').value){scrollTo({top:0});return}$('q').value='';location.hash===('#'+p)?draw():location.hash=p};
 function draw(keep){const p=page(),q=$('q').value.trim().toLowerCase();document.querySelectorAll('[data-go]').forEach(b=>!q&&b.dataset.go===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
