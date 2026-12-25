@@ -21,7 +21,7 @@ jobs:
           elif [ "$EVENT" = schedule ]; then echo "Published copy not reachable, trying again next time"; exit 0; fi
           python3 website/update.py /tmp/new.json /tmp/old.json || cp /tmp/old.json /tmp/new.json
           if cmp -s /tmp/new.json /tmp/old.json && [ "$EVENT" = schedule ]; then echo "No new videos"; exit 0; fi
-          mkdir /tmp/site && cp -r website/. /tmp/site && rm -f /tmp/site/update.py && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
+          mkdir /tmp/site && cp -r website/. /tmp/site && rm -f /tmp/site/update.py /tmp/site/teasers.json && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
           python3 website/update.py --pages /tmp/site
           URL=$(git config remote.origin.url); AUTH=$(git config --get http.https://github.com/.extraheader)
           cd /tmp/site && git init -q -b gh-pages && git add -A

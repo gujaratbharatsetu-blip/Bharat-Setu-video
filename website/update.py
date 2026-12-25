@@ -14,7 +14,29 @@ RX={d:re.compile('|'.join((r'\b'+w.replace('_',' ')+r'\b') if w.isascii() else r
 def places(t):
     t=re.sub(r'#\S+','',t).replace('ઓખા','')
     return [d for d,r in RX.items() if r.search(t)]
-def row(i,s,t,p): return {'id':i,'s':s,'t':t.strip(),'p':p[:16],'d':places(t)}
+# ---- One curiosity line under each long video, to send people to YouTube. teasers.json {id: line} wins; otherwise by topic, first match.
+# Sad news gets a plain line. The lines promise nothing the title does not say.
+import os
+try: TZ=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'teasers.json'),encoding='utf-8'))
+except Exception: TZ={}
+RULES=[('મોત|હત્યા|જીવ લીધો|મૃત્યુ|આપઘાત|દુષ્કર્મ|murder|death','બનાવની પૂરી વિગત વીડિયોમાં જુઓ.'),
+('અકસ્માત|ટક્કર|અડફેટ|accident|crash','કેવી રીતે બન્યો આ બનાવ? પૂરી વિગત વીડિયોમાં.'),
+('કૂતરા|શ્વાન|ભૂંડ|dog attack','તંત્ર શું કરે છે? બનાવની પૂરી વિગત વીડિયોમાં.'),
+('સિંહ|સાવજ|દીપડ|lion','કેમેરામાં શું દેખાયું? પૂરો વીડિયો જુઓ.'),
+('હુમલો|મારામારી|attack','વાત અહીં સુધી કેવી રીતે પહોંચી? પૂરો અહેવાલ જુઓ.'),
+('લાંચ|bribe|ACB','કયા કામ માટે? કેવી રીતે ઝડપાયા? આખી વાત વીડિયોમાં.'),
+('ગાંજો|ગાંજા|દારૂ|liquor|દરોડા','માલ ક્યાંથી પકડાયો? આખો મામલો વીડિયોમાં જુઓ.'),
+('છેતરપિંડી|ફ્રોડ|fraud','છેતરાયા કેવી રીતે? તમારી સાથે ન થાય એ માટે જુઓ.'),
+('પાણી|water','લોકો ક્યાં સુધી રાહ જુએ? સ્થળ પરની હાલત જુઓ.'),
+('(?<!ક)રોડ|રસ્તા|ખાડા|ગંદકી|કચરા','જવાબદારી કોની? સ્થળ પરની હાલત વીડિયોમાં જુઓ.'),
+('આક્ષેપ|વિવાદ|ખુલાસો','એક બાજુ આક્ષેપ, બીજી બાજુ શું? આખો મામલો સમજો.'),
+('આંદોલન|બંધ!|ધરણા|protest','લોકોની માગ શું છે? પૂરો અહેવાલ જુઓ.')]
+def tease(i,t):
+    if i in TZ: return TZ[i]
+    for k,l in RULES:
+        if re.search(k,t,re.I): return l
+    return 'આખી વાત શું છે? પૂરો અહેવાલ વીડિયોમાં જુઓ.'
+def row(i,s,t,p): return {'id':i,'s':s,'t':t.strip(),'p':p[:16],'d':places(t),**({} if s else {'x':tease(i,t.strip())})}
 def feed(kind):
     u='https://www.youtube.com/feeds/videos.xml?playlist_id='+kind+CH[2:]
     r=T.fromstring(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())
@@ -41,10 +63,12 @@ def head(t):
 def url(v): return 'https://www.youtube.com/'+('shorts/' if v['s'] else 'watch?v=')+v['id']
 def day(v):
     d=datetime.fromisoformat(v['p'])+timedelta(hours=5,minutes=30); return f"{d.day} {MN[d.month-1]}"+(f' {d.year}' if d.year!=datetime.now().year else '')
+GO='<span class="go"><i>પૂરો વીડિયો </i>YouTube પર જુઓ</span>'
 def card(v,big=0):
     h=head(v['t']); m=re.match(r'^(.{6,60}?[!?:])\s+(.+)$',h)
     b='<em>'+X(m[1])+' </em>'+X(m[2]) if m else X(h)
     t=f'<span style="display:block"><b>{b}</b><small>{X(" · ".join([x for x in (", ".join(v["d"]),day(v)) if x]))}</small></span>'
+    if v.get('x'): t=t[:-7]+f'<span class="tz">{X(v["x"])}</span>'+GO+'</span>'
     i=f'<span class="pic"><img src="https://i.ytimg.com/vi/{v["id"]}/{"maxresdefault" if big else "mqdefault"}.jpg" alt=""{"" if big else " loading=lazy"}></span>'
     return f'<div class="c{" cl" if big else ""}"><a class="v{" lead" if big else ""}" href="{url(v)}">'+(t+i if big else i+t)+'</a></div>'
 def ld(vs,name,u):
