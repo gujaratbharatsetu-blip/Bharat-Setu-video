@@ -310,3 +310,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/rakesh_hirpara_rajkot_zoo_cutout.png`: Dr Rakesh Hirpara, zoo superintendent, own footage; reporter Indrajit Sayriya
 - `tools/rajkot_zoo_dipdo/`: photo-story builder with night torch search, paw prints and cage counter; `assets/thumbnails/rajkot_zoo_dipdo_*`, `assets/posters/rajkot_zoo_dipdo_whatsapp_plate.jpg`
 - `videos/2026-12-25-rajkot-zoo-dipdo/`: 16:9 (115 s) and 11 s highlight 9:16. Long video: https://youtu.be/tLgFRukdLTE
+
+## Bhayavadar blood donation camp, 25 Dec 2026
+- `assets/people/rajendrasinh_chudasama_dig_junagadh_cutout.png`: Rajendrasinh Chudasama, DIG Junagadh Range, cut-out from own footage; reporter Nayan Ravrani
+- `tools/bhayavadar_raktdan/`: builder with original logo (memorial story), petals portrait, blood drop filling to a count, two full bites with cutaways; `assets/thumbnails/bhayavadar_raktdan_*`, `assets/posters/bhayavadar_raktdan_whatsapp_plate.jpg`
+- `videos/2026-12-25-bhayavadar-raktdan/`: 16:9 (3:17) and 9 s highlight 9:16. Long video: https://youtu.be/a9Qp5Rp7_G4
