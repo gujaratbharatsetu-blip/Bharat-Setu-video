@@ -134,6 +134,12 @@ def ld(vs,name,u):
 def pages(site):
     import os
     V=json.load(open(site+'/videos.json',encoding='utf-8')); L=[v for v in V if not v['s']]; src=open(site+'/index.html',encoding='utf-8').read()
+    # Christmas app icon until 31 Dec 2026 (Indian date), then the usual one comes back by itself
+    import datetime
+    if (datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=5.5)).strftime('%Y-%m-%d')<='2026-12-31':
+        src=src.replace('icon-192.png','icon-xmas-192.png'); m=json.load(open(site+'/manifest.json',encoding='utf-8'))
+        m['icons']=[{'src':f'icon-xmas-{k}{z}.png','sizes':f'{z}x{z}','type':'image/png','purpose':p} for k,p in(('','any'),('m','maskable')) for z in(192,512)]
+        json.dump(m,open(site+'/manifest.json','w',encoding='utf-8'),ensure_ascii=False)
     by={d:[v for v in V if d in v['d']] for d in SLUG}; by={d:v for d,v in by.items() if v}
     links='<nav class="chips" aria-label="જિલ્લા">'+''.join(f'<a href="%s{SLUG[d]}/">{d}</a>' for d in by)+'</nav>'
     home=card(L[0],1)+'<h2>તાજા સમાચાર</h2><div class="list">'+''.join(map(card,L[1:10]))+'</div><h2>જિલ્લા પ્રમાણે સમાચાર</h2>'+links.replace('%s','')
