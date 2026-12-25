@@ -26,7 +26,58 @@ def merge(old,s,entries):
     # newer than the feed's oldest entry but missing from it: deleted or made private
     keep=[v for v in old if v['id'] not in ids and not(v['s']==s and v['p']>=since)]
     return keep+[row(i,s,t,p) for i,t,p in entries]
-if __name__=='__main__':
+# ---- Pages for search engines: the home list, one page per district, sitemap ----
+from html import escape as X
+from datetime import datetime,timedelta
+BASE='https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/'
+SLUG={'અમરેલી':'amreli','રાજકોટ':'rajkot','ગીર સોમનાથ':'gir-somnath','જૂનાગઢ':'junagadh','સુરત':'surat','અમદાવાદ':'ahmedabad','ભાવનગર':'bhavnagar','જામનગર':'jamnagar','દેવભૂમિ દ્વારકા':'dwarka','પોરબંદર':'porbandar','મોરબી':'morbi','સુરેન્દ્રનગર':'surendranagar','બોટાદ':'botad','કચ્છ':'kutch','ગાંધીનગર':'gandhinagar','વડોદરા':'vadodara','આણંદ':'anand','ખેડા':'kheda','ભરૂચ':'bharuch','મહેસાણા':'mehsana','પાટણ':'patan','બનાસકાંઠા':'banaskantha','વાવ-થરાદ':'vav-tharad','સાબરકાંઠા':'sabarkantha','અરવલ્લી':'aravalli','પંચમહાલ':'panchmahal','દાહોદ':'dahod','મહીસાગર':'mahisagar','છોટા ઉદેપુર':'chhota-udepur','નર્મદા':'narmada','તાપી':'tapi','નવસારી':'navsari','વલસાડ':'valsad','ડાંગ':'dang'}
+MN='જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર'.split()
+def head(t):
+    q=[x.strip() for x in re.sub(r'#\S+','',t).split('|') if x.strip()]; t=q[0] if q else t
+    t=re.sub('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]','',t); t=re.sub(r'([!?])(?=[\u0A80-\u0AFF])',r'\1 ',t); t=' '.join(t.split())
+    if re.search('[\u0A80-\u0AFF]',t):
+        t=re.sub(r'([!?])\s+[A-Za-z][\x20-\x7E]*$',r'\1',t); t=re.sub(r"([\u0A80-\u0AFF])\s+[A-Za-z][A-Za-z ,&'-]*$",r'\1',t)
+    return t.strip()
+def url(v): return 'https://www.youtube.com/'+('shorts/' if v['s'] else 'watch?v=')+v['id']
+def day(v):
+    d=datetime.fromisoformat(v['p'])+timedelta(hours=5,minutes=30); return f"{d.day} {MN[d.month-1]}"+(f' {d.year}' if d.year!=datetime.now().year else '')
+def card(v,big=0):
+    h=head(v['t']); m=re.match(r'^(.{6,60}?[!?:])\s+(.+)$',h)
+    b='<em>'+X(m[1])+' </em>'+X(m[2]) if m else X(h)
+    t=f'<span style="display:block"><b>{b}</b><small>{X(" · ".join([x for x in (", ".join(v["d"]),day(v)) if x]))}</small></span>'
+    i=f'<span class="pic"><img src="https://i.ytimg.com/vi/{v["id"]}/{"maxresdefault" if big else "mqdefault"}.jpg" alt=""{"" if big else " loading=lazy"}></span>'
+    return f'<div class="c{" cl" if big else ""}"><a class="v{" lead" if big else ""}" href="{url(v)}">'+(t+i if big else i+t)+'</a></div>'
+def ld(vs,name,u):
+    d={'@context':'https://schema.org','@graph':[{'@type':'NewsMediaOrganization','@id':BASE+'#org','name':'ભારત સેતુ ન્યૂઝ','alternateName':'Bharat Setu News','url':BASE,'logo':BASE+'icon-512.png','sameAs':['https://www.youtube.com/@GujaratBharatSetu','https://www.instagram.com/bharatsetu_gujarat_news/','https://www.facebook.com/1491212284078659']},
+      {'@type':'CollectionPage','name':name,'url':u,'inLanguage':'gu','publisher':{'@id':BASE+'#org'},'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':n+1,'url':url(v),'name':head(v['t'])} for n,v in enumerate(vs)]}}]}
+    return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+def pages(site):
+    import os
+    V=json.load(open(site+'/videos.json',encoding='utf-8')); L=[v for v in V if not v['s']]; src=open(site+'/index.html',encoding='utf-8').read()
+    by={d:[v for v in V if d in v['d']] for d in SLUG}; by={d:v for d,v in by.items() if v}
+    links='<nav class="chips" aria-label="જિલ્લા">'+''.join(f'<a href="%s{SLUG[d]}/">{d}</a>' for d in by)+'</nav>'
+    home=card(L[0],1)+'<h2>તાજા સમાચાર</h2><div class="list">'+''.join(map(card,L[1:10]))+'</div><h2>જિલ્લા પ્રમાણે સમાચાર</h2>'+links.replace('%s','')
+    out=re.sub(r'<!--LIST-->.*?<!--/LIST-->',lambda m:home,src,flags=re.S)
+    out=out.replace('<!--SEO--><!--/SEO-->',f'<link rel="canonical" href="{BASE}">'+ld(L[:20],'ભારત સેતુ ન્યૂઝ: તાજા સમાચાર',BASE))
+    assert home in out and 'canonical' in out
+    open(site+'/index.html','w',encoding='utf-8').write(out)
+    css=re.search(r'<style>.*?</style>',src,re.S)[0].replace('url(guj','url(../guj').replace('url(lat','url(../lat')
+    for d,vs in by.items():
+        s=SLUG[d]; en=s.replace('-',' ').title(); u=BASE+s+'/'; lo=[v for v in vs if not v['s']]; sh=[v for v in vs if v['s']]
+        ti=f'{d} સમાચાર | {en} News in Gujarati | ભારત સેતુ'
+        de=f'{d} જિલ્લાના તાજા સ્થાનિક સમાચાર. '+' '.join(head(v['t']) for v in (lo or sh)[:2])
+        b=f'<h1 class="dh1">{d} જિલ્લાના સમાચાર</h1>'+('<div class="list">'+''.join(map(card,lo[:60]))+'</div>' if lo else '')+(f'<h2>શોર્ટ્સ</h2><div class="list">'+''.join(map(card,sh[:30]))+'</div>' if sh else '')
+        os.makedirs(f'{site}/{s}',exist_ok=True)
+        open(f'{site}/{s}/index.html','w',encoding='utf-8').write(f'''<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X(ti)}</title><meta name="description" content="{X(de[:300])}"><link rel="canonical" href="{u}"><meta property="og:title" content="{X(ti)}"><meta property="og:description" content="{X(de[:200])}"><meta property="og:image" content="{BASE}share.jpg"><link rel="icon" href="../icon-192.png"><meta name="theme-color" content="#ffffff">{ld((lo or sh)[:20],ti,u)}
+{css}</head><body><header><div class="w"><div class="top"><a href="../"><img src="../logo.webp" alt="ભારત સેતુ ન્યૂઝ, હોમ" width="74" height="56"></a><a class="sub" href="https://www.youtube.com/@GujaratBharatSetu?sub_confirmation=1">Subscribe</a></div></div></header>
+<main class="w">{b}<h2>બીજા જિલ્લા</h2>{links.replace('%s','../')}<div class="bs"><a class="b" href="../#send">{d} જિલ્લાના સમાચાર મોકલો</a><a class="b n" href="../">બધા સમાચાર જુઓ</a></div></main>
+<footer><div class="w"><p>ભારત સેતુ ન્યૂઝ, હેડ ઓફિસ સુરત. WhatsApp: 93263 58974</p></div></footer></body></html>''')
+    new=lambda vs:max(v['p'] for v in vs)[:10]
+    open(site+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod></url>' for u,m in [(BASE,new(V))]+[(BASE+SLUG[d]+'/',new(v)) for d,v in by.items()])+'</urlset>')
+    print('pages:',len(by),'districts')
+if __name__=='__main__' and sys.argv[1]=='--pages': pages(sys.argv[2])
+elif __name__=='__main__':
     out,src=sys.argv[1],sys.argv[-1]
     old=json.load(open(src,encoding='utf-8')); new=old; ok=0
     for s,k in((0,'UULF'),(1,'UUSH')):
