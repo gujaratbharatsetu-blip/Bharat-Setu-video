@@ -1,0 +1,14 @@
+# Checks phone notifications end to end in a real Chrome. Runs only when tools/pushtest changes.
+name: Push test
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: ['tools/pushtest/**']}
+permissions: {contents: read, id-token: write}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "website\ntools/pushtest", filter: 'blob:none'}
+      - run: pip install -q pywebpush==2.5.0 playwright && xvfb-run -a python3 tools/pushtest/test.py
