@@ -23,7 +23,7 @@ jobs:
           if cmp -s /tmp/new.json /tmp/old.json && [ "$EVENT" = schedule ]; then echo "No new videos"; exit 0; fi
           pip install -q pywebpush==2.5.0 || true
           python3 website/push.py /tmp/new.json --key /tmp/push.json || echo 'notifications are not ready'
-          mkdir /tmp/site && cp -r website/. /tmp/site && { cp /tmp/push.json /tmp/site/push.json || true; } && rm -rf /tmp/site/__pycache__ && rm -f /tmp/site/push.py /tmp/site/notify.json /tmp/site/update.py /tmp/site/teasers.json /tmp/site/extra.json && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
+          mkdir /tmp/site && cp -r website/. /tmp/site && { cp /tmp/push.json /tmp/site/push.json || true; } && rm -rf /tmp/site/__pycache__ && rm -f /tmp/site/push.py /tmp/site/watch.py /tmp/site/notify.json /tmp/site/update.py /tmp/site/teasers.json /tmp/site/extra.json && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
           python3 website/update.py --pages /tmp/site
           URL=$(git config remote.origin.url); AUTH=$(git config --get http.https://github.com/.extraheader)
           cd /tmp/site && git init -q -b gh-pages && git add -A
