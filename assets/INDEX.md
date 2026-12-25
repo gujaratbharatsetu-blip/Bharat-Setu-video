@@ -289,3 +289,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/generated/2026-12-25-christmas/santa_hat_real.png`: photoreal Santa hat, transparent background
 - `assets/brand/BharatSetu_SantaLogo_NoBackground.mov` (alpha, 4.8 s seamless loop, 30 fps) and `BharatSetu_SantaLogo_GreenScreen.mp4`: animated Christmas corner logo, 3D Santa dancing on the logo; in 9:16 use 330 px wide at top-right (x=738, y=112). Christmas only
 - `assets/generated/2026-12-25-christmas/santa_dance.mp4`: 3D Santa dancing on green screen, 6 s loop
+
+## "કેમ છો, ક્રિસમસ!" song video (AI generated, 25 Dec 2026): reuse, do not regenerate
+- `assets/generated/2026-12-25-christmas-gujarat/santa_*.jpg`: 3D Santa at Gir (lion, chhakdo), Somnath beach, Statue of Unity (sou), Ahmedabad kites, Vadodara garba, Surat khavsa, Rajkot ghughra, Kutch rann camel, church finale; `santa_garba_clip.mp4` 4 s dance clip
+- `assets/audio/BharatSetu_Song_Kem_Chho_Christmas.mp3`: own Gujarati Christmas song, 64 s (vocals from about 19 s)
