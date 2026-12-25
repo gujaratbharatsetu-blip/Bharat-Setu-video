@@ -351,3 +351,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-25-ajidem-settlement/`: 16:9 (133 s) and 10 s highlight 9:16; reporter Nayan Ravrani. Long video: https://youtu.be/1JVL2GwSrKY
 - `assets/thumbnails/ajidem_settlement_*`, `assets/posters/ajidem_settlement_whatsapp_plate.jpg`. Allegations are unverified: do not reuse the youth's picture for other stories
 - `tools/ajidem_settlement/`: builder (`build.py st|snd|p1|p2`, `short.py`, `thumb.py`): split screen for portrait clips, "settlement store" shop, receipt, ₹ counter, balance scale, zero-tolerance bus, commissioner checklist
+
+- `assets/thumbnails/dhoraji_putlu_*`, `assets/posters/dhoraji_putlu_whatsapp_plate.jpg`, `assets/people/jayesh_chaudhary_dhoraji_cutout.png` (community leader, Dhoraji), `videos/2026-12-25-dhoraji-putlu/`; reporter Indrajit Sayriya; `tools/dhoraji_putlu/`: builder (year calendar running back, file going round a circle)
