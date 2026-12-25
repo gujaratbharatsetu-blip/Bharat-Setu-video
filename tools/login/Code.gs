@@ -3,6 +3,7 @@
    The SMS key is kept only in Project Settings > Script properties, name SM_KEY. */
 const DAY_MAX = 100;   // at most this many SMS a day in all, so that nobody can empty the wallet
 const NUM_MAX = 4;     // and this many a day to one number
+const OWNER = '9326358974'; // the channel's public number: only its login may open the owner page (website/malik)
 const PR = PropertiesService.getScriptProperties();
 function setup() {
   if (!PR.getProperty('SECRET')) PR.setProperty('SECRET', Utilities.getUuid() + Utilities.getUuid());
@@ -50,6 +51,12 @@ const A = {
     (q.v || []).slice(0, 50).forEach(x => { if (!/^[\w-]{11}$/.test(x.id)) return; const i = v.findIndex(r => r[5] === w.u && r[6] === x.id);
       if (q.on && i < 0) { const row = [now(), w.n, w.m, text(x.t, 150), 'https://youtu.be/' + x.id, w.u, x.id]; t.appendRow(row); v.push(row); }
       else if (!q.on && i > 0) { t.deleteRow(i + 1); v.splice(i, 1); } }); return {}; },
+  adm(q) { const w = who(q.t); if (w.m !== OWNER) throw 'owner';
+    const P = tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]), K = tab('લાઈક').getDataRange().getDisplayValues().slice(1).filter(x => x[6]), n = {}, v = {};
+    K.forEach(x => { n[x[5]] = (n[x[5]] || 0) + 1; const o = v[x[6]] = v[x[6]] || { id: x[6], t: x[3], c: 0, w: [] }; o.c++; if (o.w.length < 100) o.w.push(x[1]); });
+    const d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy');
+    return { people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
+      list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
   del(q) { const w = who(q.t); ['લાઈક', 'લોકો'].forEach(n => { const t = tab(n), v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
 };
 function doPost(e) { let o; const L = LockService.getScriptLock();
