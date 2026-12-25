@@ -228,10 +228,11 @@ const pgate=sure=>{if($('ns'))return;const den=PSUP&&Notification.permission==='
  new MutationObserver((_,o)=>{if(!x.isConnected){o.disconnect();greet()}}).observe(document.body,{childList:true});document.body.append(x);if(!MUST)return;if(sure){if(!den)setTimeout(pon,600);return}
  x.classList.add('wt');psettle(12).then(async ok=>{if(ok){PAL(1);x.remove();PAUTO=1;await pon();PAUTO=0;return}let u=0;try{const g=await navigator.serviceWorker.getRegistration();u=g&&await g.pushManager.getSubscription()}catch{}
  if(u){PAL(1);x.remove();pquiet();return}x.classList.remove('wt');if(Notification.permission==='denied')ptell(PNOHELP);else pon()})};
-// The channel's tune (flute, tools/tune): when a notification opens the app, and when a message arrives while it is open. It can be switched off at the bottom.
-const TN=()=>{try{return localStorage.bstn!=='0'}catch{return true}},tune=()=>{if(!TN())return;const a=new Audio('tune.mp3');a.volume=.7;a.play().catch(()=>{const f=()=>{clearTimeout(t);a.play().catch(()=>{})},t=setTimeout(()=>removeEventListener('pointerdown',f),8e3);addEventListener('pointerdown',f,{once:true})})};
+// The channel's tune (flute, tools/tune): when the installed app is opened, when a notification opens it, and when a message arrives while it is open. It can be switched off at the bottom.
+const TN=()=>{try{return localStorage.bstn!=='0'}catch{return true}},tune=()=>{if(!TN())return;const a=new Audio('tune.mp3');a.volume=.7;a.play().catch(()=>{const f=()=>{clearTimeout(t);a.play().catch(()=>{})},t=setTimeout(()=>removeEventListener('pointerdown',f),15e3);addEventListener('pointerdown',f,{once:true})})};
 if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='tune')tune()});
-if(/[?&]n=1\b/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);tune()}
+if(/[?&]n=1\b/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);try{sessionStorage.bstp=1}catch{}tune()}
+else if(ALONE){let p=1;try{p=sessionStorage.bstp;sessionStorage.bstp=1}catch{}if(!p)tune()} // each time the installed app is opened, not when it reloads itself
 {const b=$('tn'),s=()=>b.textContent=TN()?'ધૂન બંધ કરો':'ધૂન ચાલુ કરો';s();b.onclick=()=>{try{localStorage.bstn=TN()?'0':'1'}catch{}s();tune()}}
 // #test: shows on the phone itself where a notification stops
 const ptest=()=>{const ul=E('ul',{className:'ck2'}),box=E('div',{}),say=(ok,t)=>ul.append(E('li',{className:ok?'y':'n'},E('b',{},ok?'બરાબર':'અટક્યું'),' '+t));
