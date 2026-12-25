@@ -303,3 +303,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Navagam (Rajkot) truck in drain, 25 Dec 2026
 - `assets/thumbnails/navagam_khataro_*`, `assets/posters/navagam_khataro_whatsapp_plate.jpg`; stills from own footage: `assets/stock/navagam_khataro_truck.png`, `navagam_khataro_sacks.png`; reporter Indrajit Sayriya, with his post on the card
 - `tools/navagam_khataro/`: builder with the animated Santa logo (25-30 Dec only), upright clip on a wide frame, accident counters
+- `videos/2026-12-25-navagam-khataro/`: 16:9 (84 s) and 10 s highlight 9:16. Long video: https://youtu.be/97vZpvB2mhI
