@@ -5,14 +5,14 @@ CH='UCQ9gFRVoJu6JfyGdiws_lug'
 D={ # district: Gujarati and English place names found in titles
 'અમરેલી':'અમરેલી રાજુલા જાફરાબાદ સાવરકુંડલા ધારી બાબરા લાઠી લીલીયા બગસરા ખાંભા કુંકાવાવ શિયાળબેટ ટીંબી વઢેરા બાબરકોટ વીજપડી કુંભારીયા ડુંગર_રાજુલા લુણસાપુર મોરંગી છતડીયા કાગવદર Amreli Rajula Jafrabad Savarkundla Dhari Babra Lathi Liliya Bagasara Khambha Shiyalbet Timbi Vadhera Babarkot Vijpadi Kagvadar Chhatadiya',
 'રાજકોટ':'રાજકોટ ધોરાજી જેતપુર ઉપલેટા ગોંડલ જસદણ જામકંડોરણા કોટડા_સાંગાણી લોધિકા પડધરી વીંછિયા જેતલસર મેટોડા વીરપુર દેરડી સુલતાનપુર Rajkot Dhoraji Jetpur Upleta Gondal Jasdan Lodhika Paddhari Jetalsar Metoda Virpur',
-'ગીર સોમનાથ':'ગીર_સોમનાથ વેરાવળ સોમનાથ કોડીનાર ઉના તાલાલા સૂત્રાપાડા જસાધાર Gir_Somnath Veraval Somnath Kodinar Talala Jasadhar',
+'ગીર સોમનાથ':'ગીર_સોમનાથ ગીરગઢડા વેરાવળ સોમનાથ કોડીનાર ઉના તાલાલા સૂત્રાપાડા જસાધાર Gir_Somnath Gir_Gadhada Veraval Somnath Kodinar Talala Jasadhar',
 'જૂનાગઢ':'જૂનાગઢ જુનાગઢ વિસાવદર કેશોદ માંગરોળ માણાવદર મેંદરડા ભેંસાણ વંથલી Junagadh Visavadar Keshod Manavadar',
-'સુરત':'સુરત વેસુ બારડોલી ઓલપાડ કામરેજ Surat Bardoli','અમદાવાદ':'અમદાવાદ ધોળકા સાણંદ વિરમગામ Ahmedabad','ભાવનગર':'ભાવનગર મહુવા પાલીતાણા તળાજા Bhavnagar Mahuva Palitana Talaja',
+'સુરત':'સુરત વેસુ બારડોલી ઓલપાડ કામરેજ Surat Bardoli','અમદાવાદ':'અમદાવાદ ધોળકા સાણંદ વિરમગામ Ahmedabad','ભાવનગર':'ભાવનગર મહુવા પાલીતાણા તળાજા ગારિયાધાર Bhavnagar Mahuva Palitana Talaja',
 'જામનગર':'જામનગર ધ્રોલ જામજોધપુર Jamnagar','દેવભૂમિ દ્વારકા':'દ્વારકા ખંભાળિયા ઓખા_બંદર Dwarka','પોરબંદર':'પોરબંદર કુતિયાણા Porbandar','મોરબી':'મોરબી વાંકાનેર ટંકારા હળવદ Morbi','સુરેન્દ્રનગર':'સુરેન્દ્રનગર ચોટીલા લીંબડી Surendranagar','બોટાદ':'બોટાદ ગઢડા Botad','કચ્છ':'કચ્છ ભુજ ગાંધીધામ માંડવી Kutch Bhuj',
 'ગાંધીનગર':'ગાંધીનગર Gandhinagar','વડોદરા':'વડોદરા Vadodara','આણંદ':'આણંદ Anand','ખેડા':'ખેડા નડિયાદ Kheda Nadiad','ભરૂચ':'ભરૂચ અંકલેશ્વર Bharuch','મહેસાણા':'મહેસાણા વિસનગર Mehsana','પાટણ':'પાટણ Patan','બનાસકાંઠા':'બનાસકાંઠા પાલનપુર ડીસા Banaskantha','વાવ-થરાદ':'થરાદ Tharad','સાબરકાંઠા':'સાબરકાંઠા હિંમતનગર Sabarkantha','અરવલ્લી':'અરવલ્લી મોડાસા Aravalli','પંચમહાલ':'પંચમહાલ ગોધરા Panchmahal','દાહોદ':'દાહોદ Dahod','મહીસાગર':'મહીસાગર લુણાવાડા Mahisagar','છોટા ઉદેપુર':'છોટા_ઉદેપુર Chhota_Udepur','નર્મદા':'નર્મદા_જિલ્લ રાજપીપળા Rajpipla','તાપી':'તાપી_જિલ્લ વ્યારા Vyara','નવસારી':'નવસારી Navsari','વલસાડ':'વલસાડ વાપી Valsad Vapi','ડાંગ':'ડાંગ_જિલ્લ આહવા Dang'}
 RX={d:re.compile('|'.join((r'\b'+w.replace('_',' ')+r'\b') if w.isascii() else r'(?<![\u0A80-\u0AFF])'+w.replace('_','[ -]') for w in s.split())) for d,s in D.items()}
 def places(t):
-    t=re.sub(r'#\S+','',t).replace('ઓખા','')
+    t=re.sub(r'#\S+','',t).replace('ઓખા',''); t=re.sub('ગીર[ -]?ગઢડા','ગીરગઢડા',t)
     return [d for d,r in RX.items() if r.search(t)]
 # ---- One curiosity line under each long video, to send people to YouTube. teasers.json {id: line} wins; otherwise by topic, first match.
 # Sad news gets a plain line. The lines promise nothing the title does not say.
@@ -36,6 +36,21 @@ def tease(i,t):
     for k,l in RULES:
         if re.search(k,t,re.I): return l
     return 'આખી વાત શું છે? પૂરો અહેવાલ વીડિયોમાં જુઓ.'
+def hook(i,t,de):
+    """The line under a video: teasers.json first, else the opening of the video's own YouTube description
+    (whole sentences, up to about 100 characters), else a line by topic. Deaths and crimes keep the plain line."""
+    if i in TZ or re.search(RULES[0][0],t,re.I): return tease(i,t)
+    for l in de.split('\n')[:4]:
+        l=re.sub('[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u27BF\u2B00-\u2BFF\uFE0F\u200D]','',re.sub(r'https?:\S+|#\S+','',l)); l=' '.join(l.split())
+        if len(re.findall('[\u0A80-\u0AFF]',l))<15: continue
+        if re.search('ભારત સેતુ|અહેવાલ:|સબ્સ્ક્રાઇબ|ફોલો|લાઈક|સંપર્ક|[0-9૦-૯]{10}',l) or re.search(RULES[0][0],l,re.I) or l[:25]==t.strip()[:25]: break
+        o=''
+        for x in re.findall(r'.+?(?:(?<!\.)[!?.।](?=\s|$)|$)',l):
+            if o and len(o+x)>100: break
+            o+=x
+        o=o.strip()
+        return o if len(o)<=140 else tease(i,t)
+    return tease(i,t)
 def row(i,s,t,p): return {'id':i,'s':s,'t':t.strip(),'p':p[:16],'d':places(t),**({} if s else {'x':tease(i,t.strip())})}
 def get(q,tries=3):
     import time
@@ -79,20 +94,22 @@ def api(tok):
 # Reporters: page name -> how their name is written in video descriptions
 REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani'}
 def details(tok,vs):
-    """Adds to each video: l = length in seconds, b = reporter named in the text, r = place among this week's five most viewed long videos."""
-    seen={}
+    """Adds to each video: l = length in seconds, b = reporter named in the text, r = place among this week's ten most viewed long videos."""
+    seen={}; de={}
     for k in range(0,len(vs),50):
         u='https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&maxResults=50&id='+','.join(v['id'] for v in vs[k:k+50])
         for i in json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+tok}),timeout=30))['items']:
             m=re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?',i['contentDetails']['duration']); d,h,mi,se=(int(x or 0) for x in m.groups())
+            de[i['id']]=i['snippet'].get('description','')
             t=i['snippet']['title']+' '+i['snippet'].get('description','')
             seen[i['id']]=(d*86400+h*3600+mi*60+se,int(i.get('statistics',{}).get('viewCount',0)),next((n for n,x in REP.items() if re.search(x,t,re.I)),''))
     since=(datetime.utcnow()-timedelta(days=7)).isoformat()[:16]
-    top=sorted((v for v in vs if not v['s'] and v['p']>=since and v['id'] in seen),key=lambda v:-seen[v['id']][1])[:5]
+    top=sorted((v for v in vs if not v['s'] and v['p']>=since and v['id'] in seen),key=lambda v:-seen[v['id']][1])[:10]
     for v in vs:
         if v['id'] in seen:
             l,_,b=seen[v['id']]
             for k in 'lbr': v.pop(k,None)
+            if not v['s']: v['x']=hook(v['id'],v['t'],de[v['id']])
             if l: v['l']=l
             if b: v['b']=b
     for n,v in enumerate(top): v['r']=n+1
@@ -195,7 +212,7 @@ elif __name__=='__main__':
             have={v['id'] for v in new}
             new=new+[v for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra.json'),encoding='utf-8')) if v['id'] not in have]
         except Exception as e: print('extra.json',e)
-    new=[{**row(v['id'],v['s'],v['t'],v['p']),**{k:had[v['id']][k] for k in 'lbr' if k in had.get(v['id'],{})}} for v in new]
+    new=[{**row(v['id'],v['s'],v['t'],v['p']),**{k:had[v['id']][k] for k in ('l','b','r',*(() if v['id'] in TZ else ('x',))) if k in had.get(v['id'],{})}} for v in new]
     if tok:
         try: details(tok,new)
         except Exception as e: print('details failed:',type(e).__name__,getattr(e,'code',''))
