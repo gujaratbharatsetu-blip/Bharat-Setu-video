@@ -29,7 +29,7 @@ def mk(W,H,name):
   def ff(x,y): return
   def ff_(x,y): f=F(28,0);s="ફાઇલ ફોટો";w=d.textlength(s,f)+28;d.rounded_rectangle((x-w,y-44,x,y),8,fill=(30,30,36));d.text((x-w/2,y-20),s,font=f,fill="white",anchor="mm")
   if v:
-    tag(50,230,82,44);t(W/2,1430,"ખલનાયક કોણ?",fit("ખલનાયક કોણ?",180,W-90),RED,"mm");s="અખિલેશનો જવાબ સાંભળો!";t(W/2,1575,s,fit(s,82,W-110),GR,"mm");w=d.textlength(N,F(46,0))+60;rp((W-w)/2,1665);ff(W-30,1310)
+    t(50,300,"રાજકોટ",F(150),RED,"lm",12);t(W/2,1430,"ખલનાયક કોણ?",fit("ખલનાયક કોણ?",180,W-90),RED,"mm");s="અખિલેશનો જવાબ સાંભળો!";t(W/2,1575,s,fit(s,82,W-110),GR,"mm");w=d.textlength(N,F(46,0))+60;rp((W-w)/2,1665);ff(W-30,1310)
   else:
     tag(60,56,88,50);t(56,320,"ખલનાયક",fit("ખલનાયક",225,930),RED,"lm");t(56,560,"કોણ?",fit("કોણ?",250,930),RED,"lm");s="અખિલેશનો જવાબ સાંભળો!";t(60,765,s,fit(s,82,900),GR,"lm");rp(60,890);ff(W-24,H-24)
   im.save(name,quality=93)
