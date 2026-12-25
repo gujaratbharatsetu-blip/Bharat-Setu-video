@@ -21,9 +21,17 @@ jobs:
           elif [ "$EVENT" = schedule ]; then echo "Published copy not reachable, trying again next time"; exit 0; fi
           python3 website/update.py /tmp/new.json /tmp/old.json || cp /tmp/old.json /tmp/new.json
           if cmp -s /tmp/new.json /tmp/old.json && [ "$EVENT" = schedule ]; then echo "No new videos"; exit 0; fi
-          mkdir /tmp/site && cp -r website/. /tmp/site && rm -f /tmp/site/update.py /tmp/site/teasers.json /tmp/site/extra.json && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
+          pip install -q pywebpush==2.5.0 || true
+          python3 website/push.py /tmp/new.json --key /tmp/push.json || echo 'notifications are not ready'
+          mkdir /tmp/site && cp -r website/. /tmp/site && { cp /tmp/push.json /tmp/site/push.json || true; } && rm -f /tmp/site/push.py /tmp/site/notify.json /tmp/site/update.py /tmp/site/teasers.json /tmp/site/extra.json && cp /tmp/new.json /tmp/site/videos.json && touch /tmp/site/.nojekyll
           python3 website/update.py --pages /tmp/site
           URL=$(git config remote.origin.url); AUTH=$(git config --get http.https://github.com/.extraheader)
           cd /tmp/site && git init -q -b gh-pages && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update website"
           git -c http.https://github.com/.extraheader="$AUTH" push -f "$URL" gh-pages
+      - name: Notifications
+        if: always()
+        run: |
+          test -f /tmp/new.json || exit 0
+          sleep 45
+          pip install -q pywebpush==2.5.0 && python3 website/push.py /tmp/new.json || echo 'notifications could not be sent this time'

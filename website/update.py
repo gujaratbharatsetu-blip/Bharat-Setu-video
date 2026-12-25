@@ -59,7 +59,7 @@ def feed(kind):
     return [(e.find('y:videoId',n).text,e.find('a:title',n).text,e.find('a:published',n).text) for e in r.findall('a:entry',n)]
 def post(u,d,h={}):
     return json.load(urllib.request.urlopen(urllib.request.Request(u,json.dumps(d).encode(),{'Content-Type':'application/json',**h}),timeout=30))
-def token():
+def token(scope='https://www.googleapis.com/auth/youtube.readonly'):
     """A one-hour, read-only YouTube token. No stored key: GitHub vouches for this workflow, and Google
     (project bharat-setu-website, identity pool "github") accepts only this repository's main branch."""
     aud='//iam.googleapis.com/projects/640845660753/locations/global/workloadIdentityPools/github/providers/github-actions'
@@ -67,7 +67,7 @@ def token():
     q=urllib.request.Request(e['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote('https:'+aud,safe=''),headers={'Authorization':'Bearer '+e['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
     t=json.load(urllib.request.urlopen(q,timeout=30))['value']
     f=post('https://sts.googleapis.com/v1/token',{'audience':aud,'grantType':'urn:ietf:params:oauth:grant-type:token-exchange','requestedTokenType':'urn:ietf:params:oauth:token-type:access_token','scope':'https://www.googleapis.com/auth/cloud-platform','subjectTokenType':'urn:ietf:params:oauth:token-type:jwt','subjectToken':t})['access_token']
-    return post('https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/website-youtube@bharat-setu-website.iam.gserviceaccount.com:generateAccessToken',{'scope':['https://www.googleapis.com/auth/youtube.readonly']},{'Authorization':'Bearer '+f})['accessToken']
+    return post('https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/website-youtube@bharat-setu-website.iam.gserviceaccount.com:generateAccessToken',{'scope':[scope]},{'Authorization':'Bearer '+f})['accessToken']
 def api(tok):
     """The official YouTube Data API: newest 50 of each list."""
     o={}

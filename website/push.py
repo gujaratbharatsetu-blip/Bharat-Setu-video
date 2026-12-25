@@ -1,0 +1,99 @@
+"""Phone notifications for the website/app. Runs in the Website workflow after every check for new videos.
+Who gets them: phones whose owner pressed "Allow" (collection "push" in the project's Firestore: only the browser's own delivery address, no name or number).
+What is sent: one notification for new long videos since the last one (Shorts are left out), and any message in notify.json, once each.
+Quiet from 22:00 to 07:00 Indian time: news of the night goes out in the morning as one notification.
+The signing key is made on the first run and stays in Firestore (private/vapid); nobody else can read it."""
+import json,os,sys,hashlib,urllib.request,urllib.error
+from datetime import datetime,timedelta,timezone
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from update import token,post,head,url
+HERE=os.path.dirname(os.path.abspath(__file__))
+P='projects/bharat-setu-website'; DB=f'https://firestore.googleapis.com/v1/{P}/databases/(default)/documents'
+RULES='''rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // A phone may add or remove only its own delivery address. Nobody can read or list them from outside.
+    match /push/{id} {
+      allow create: if id.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(['e','p','a']) && request.resource.data.keys().hasAll(['e','p','a'])
+        && request.resource.data.e is string && request.resource.data.e.size() < 700
+        && request.resource.data.e.matches('^https://(fcm[.]googleapis[.]com|[a-z0-9.-]+[.]push[.]services[.]mozilla[.]com|[a-z0-9.-]+[.]notify[.]windows[.]com|web[.]push[.]apple[.]com)/.+$')
+        && request.resource.data.p is string && request.resource.data.p.size() < 120
+        && request.resource.data.a is string && request.resource.data.a.size() < 60;
+      allow delete: if id.matches('^[0-9a-f]{64}$');
+    }
+  }
+}
+'''
+def call(u,t,method='GET',d=None):
+    r=urllib.request.Request(u,None if d is None else json.dumps(d).encode(),{'Authorization':'Bearer '+t,'Content-Type':'application/json'},method=method)
+    b=urllib.request.urlopen(r,timeout=30).read(); return json.loads(b) if b else {}
+def read(t,p):
+    try: return {k:v.get('stringValue','') for k,v in call(f'{DB}/{p}',t).get('fields',{}).items()}
+    except urllib.error.HTTPError as e:
+        if e.code==404: return None
+        raise
+def write(t,p,o): call(f'{DB}/{p}',t,'PATCH',{'fields':{k:{'stringValue':v} for k,v in o.items()}})
+def rules(t):
+    n=call(f'https://firebaserules.googleapis.com/v1/{P}/rulesets',t,'POST',{'source':{'files':[{'name':'firestore.rules','content':RULES}]}})['name']
+    rel={'name':f'{P}/releases/cloud.firestore','rulesetName':n}
+    try: call(f'https://firebaserules.googleapis.com/v1/{P}/releases/cloud.firestore',t,'PATCH',{'release':rel})
+    except urllib.error.HTTPError as e:
+        if e.code!=404: raise
+        call(f'https://firebaserules.googleapis.com/v1/{P}/releases',t,'POST',rel)
+def key(t):
+    """The signing key pair (public part goes to the site, private part stays in Firestore)."""
+    k=read(t,'private/vapid')
+    if not k:
+        import base64
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from cryptography.hazmat.primitives import serialization as s
+        q=ec.generate_private_key(ec.SECP256R1()); b=lambda x:base64.urlsafe_b64encode(x).rstrip(b'=').decode()
+        k={'pub':b(q.public_key().public_bytes(s.Encoding.X962,s.PublicFormat.UncompressedPoint)),'priv':b(q.private_numbers().private_value.to_bytes(32,'big'))}
+        write(t,'private/vapid',k)
+    return k
+def phones(t):
+    n=''
+    while 1:
+        r=call(f'{DB}/push?pageSize=300'+(f'&pageToken={n}' if n else ''),t)
+        for d in r.get('documents',[]): yield d['name'],{k:v.get('stringValue','') for k,v in d['fields'].items()}
+        n=r.get('nextPageToken')
+        if not n: return
+def send(t,k,m):
+    from pywebpush import webpush,WebPushException
+    from concurrent.futures import ThreadPoolExecutor
+    def one(x):
+        name,s=x
+        try:
+            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'],'auth':s['a']}},json.dumps(m,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20); return 'sent'
+        except WebPushException as e:
+            c=getattr(e.response,'status_code',0)
+            if c in(404,410): call('https://firestore.googleapis.com/v1/'+name,t,'DELETE'); return 'gone'
+            return f'failed {c}'
+        except Exception as e: return 'failed '+type(e).__name__
+    with ThreadPoolExecutor(8) as p: r=list(p.map(one,phones(t)))
+    print('notification:',m['title'][:50],{x:r.count(x) for x in set(r)} or 'no phones yet'); return r.count('sent')
+def news(vs,last,now):
+    """One message for the long videos published after "last" (never older than a day)."""
+    since=max(last,(now-timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M'))
+    n=sorted((v for v in vs if not v['s'] and v['p']>since),key=lambda v:v['p'],reverse=True)
+    if not n: return None,last
+    v=n[0]; more=f' સાથે બીજા {len(n)-1} નવા સમાચાર.' if len(n)>1 else ''
+    return {'title':head(v['t'])[:110],'body':((v.get('x') or 'પૂરો અહેવાલ જુઓ.')+more)[:180],'url':url(v) if len(n)==1 else './','image':f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg",'tag':'news'},v['p']
+def main(vids):
+    t=token('https://www.googleapis.com/auth/cloud-platform'); now=datetime.now(timezone.utc); ist=now+timedelta(hours=5,minutes=30)
+    st=read(t,'private/state') or {'last':now.strftime('%Y-%m-%dT%H:%M'),'sent':'','rules':''}
+    h=hashlib.sha1(RULES.encode()).hexdigest()
+    if st.get('rules')!=h: rules(t); st['rules']=h; write(t,'private/state',st); print('access rules updated')
+    k=key(t)
+    if '--key' in sys.argv: json.dump({'k':k['pub']},open(sys.argv[-1],'w')); return
+    if not 7<=ist.hour<22: print('quiet hours'); return
+    sent=st['sent'].split()
+    for m in json.load(open(HERE+'/notify.json',encoding='utf-8')):
+        # marked as sent only once a phone has received it
+        if m['id'] not in sent and ist.strftime('%Y-%m-%d')<=m['until']:
+            if send(t,k,{x:m[x] for x in('title','body','url','image','tag') if m.get(x)}): sent.append(m['id']); st['sent']=' '.join(sent[-40:]); write(t,'private/state',st)
+    m,last=news(json.load(open(vids,encoding='utf-8')),st['last'],now)
+    if m: st['last']=last; write(t,'private/state',st); send(t,k,m)
+    else: print('no new long video to announce')
+if __name__=='__main__': main(sys.argv[1])
