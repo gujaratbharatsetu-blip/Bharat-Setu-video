@@ -1,0 +1,6 @@
+src=open("thumb.py").read().split('L="1_YouTube')[0].replace("src=src.split","src=src.replace('ઇન્દ્રજીત સાયરીયા','ભારત સેતુ ન્યૂઝ ડેસ્ક').replace('રાજકોટ જિલ્લા સહયોગી પત્રકાર','જાળીયા, ગારિયાધાર').split",1);exec(src)
+W,H=1080,1920;im=Image.new("RGB",(W,H),"white");d=ImageDraw.Draw(im);d.rectangle((0,0,W,16),fill=RED);logo(im,350,365,36);p=cov("e2.jpg",1000,690,.62,.5,1.0);man(p,600,300,90);m=Image.new("L",p.size);ImageDraw.Draw(m).rounded_rectangle((0,0,p.width-1,p.height-1),26,fill=255);im.paste(p,(40,390),m);d=ImageDraw.Draw(im);pill(d,60,352,78,"જાળીયા, ગારિયાધાર, ભાવનગર",F(42,0));small(d,70,1050,"JCB: પ્રતીકાત્મક ફોટો")
+s="પરમિટ માંગી,";d.text((W/2,1165),s,font=fit(d,s,104,W-90),fill=DK,anchor="mm");s="મળ્યો પાઇપ!";d.text((W/2,1300),s,font=fit(d,s,165,W-90),fill=RED,anchor="mm")
+for i,s in enumerate(["તળાવની માટીનો વિરોધ કરતાં હુમલો થયાની ફરિયાદ","પંચાયતના સભ્ય અને પુત્ર ઇજાગ્રસ્ત, પુત્ર ભાવનગર રીફર","ગારિયાધાર પોલીસે ગુનો નોંધ્યો, તપાસ ચાલુ"]):
+    y=1430+i*74;d.ellipse((70,y-11,92,y+11),fill=RED);d.text((116,y+3),s,font=fit(d,s,48,W-170,0),fill=GR,anchor="lm")
+rep(d,W/2,1645,1,.95);d.rectangle((0,H-120,W,H),fill=RED);s="પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ";d.text((W/2,H-58),s,font=fit(d,s,50,W-80,0),fill="white",anchor="mm");im.save("4_WhatsApp_Plate_Jaliya_Talav.jpg",quality=94)
