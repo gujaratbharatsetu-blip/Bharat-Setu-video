@@ -1,0 +1,11 @@
+from th import *
+W,H=1080,1920;g=Image.linear_gradient("L").resize((W,H)).point(lambda v:255-int(v*.12));im=Image.merge("RGB",(g,g,g))
+q=man(760);im.paste(q,(W-q.width+150,330),q);fd=Image.new("L",(W,H));fd.paste(Image.linear_gradient("L").resize((W,110)),(0,960));ImageDraw.Draw(fd).rectangle((0,1070,W,H),fill=255);im.paste((241,241,243),mask=fd)
+frame(im,box(410),24,630,-5);logo(im,300,-26,90);d=ImageDraw.Draw(im);t=lambda x,y,s,f,c,an="mm":d.text((x,y),s,font=f,fill=c,anchor=an,stroke_width=12,stroke_fill="white")
+t(40,190,"અમરેલી",F(150),RED,"lm");t(46,310,"પોલીસ હેડક્વાર્ટર",F(58,0),DK,"lm")
+s="પોલીસના ગ્રાઉન્ડમાં";t(W/2,1130,s,fit(d,s,140,W-90),DK);s="બેટરી ગાયબ?";t(W/2,1285,s,fit(d,s,190,W-90),RED)
+d.rounded_rectangle((50,1395,W-50,1610),20,fill="white",outline=(205,205,211),width=3);d.rounded_rectangle((50,1395,68,1610),9,fill=RED)
+for i,s in enumerate(("જમા ગાડીમાંથી બેટરી, ડીઝલ, ટેપ ગાયબ થયાનો","ડ્રાઈવર વિશાલ પુરોહિતનો આક્ષેપ")): d.text((W/2+8,1460+i*85),s,font=fit(d,s,52,W-170,0),fill=RED if i else DK,anchor="mm")
+rep(d,W/2,1645,1,.95)
+d.rectangle((0,1785,W,H),fill=RED);d.text((W/2,1855),"પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ",font=F(50,0),fill="white",anchor="mm")
+im.save("4_WhatsApp_Plate_Amreli_Police_HQ_Gadi.jpg",quality=93,subsampling=0)
