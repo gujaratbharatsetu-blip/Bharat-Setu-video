@@ -82,6 +82,7 @@ dialog{border:0;padding:0;width:min(960px,100%);max-width:100%;max-height:100dvh
 @media(max-width:480px){.tabs{justify-content:space-between;gap:0}.tabs button{font-size:16px;padding-inline:6px}.two{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:385px){.top{gap:4px}.pin{font-size:14px;gap:3px;padding:0 9px 0 6px;height:38px}.pin svg{width:19px;height:19px}.sub{font-size:14px;padding:7px 9px}.ic{width:36px}.top img{height:58px}.top{height:68px}}
 @media(min-width:761px){#bar{position:static;border:0;padding:0;margin-right:6px}#bar button{padding:8px 14px;font-size:17px}#bar button{white-space:nowrap;flex:none}#bar svg,#bar .snd svg{display:none}body{padding-bottom:0}.lead{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}}
+#op{position:fixed;inset:0;z-index:99;background:#0d6b38;transition:opacity .35s}#op.out{opacity:0;pointer-events:none}#op img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s;display:block}
 </style>
 </head>
 <body>
@@ -143,6 +144,8 @@ const REPS=Object.values(TEAM).flat().filter(m=>m[3]),SITE='https://gujaratbhara
 const day=p=>new Date(p?p+'Z':Date.now()).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
 // ---- "Put the app on your phone" page. Shared as .../app/
 let IP=null,DONE=0;const ALONE=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),DROID=/Android/.test(navigator.userAgent);
+// Christmas opening screen of the installed app: once each time the app is opened, 25 to 31 Dec 2026, touch to skip
+{let seen=1;try{seen=sessionStorage.bso;sessionStorage.bso=1}catch{}if(XM&&ALONE&&!seen){const o=E('div',{id:'op',ariaHidden:'true'},E('img',{src:'xmas/open.webp',alt:''})),end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),400)};o.onclick=end;document.body.append(o);const i=o.firstChild;let t=setTimeout(end,3500);i.onload=()=>{i.style.opacity=1;clearTimeout(t);t=setTimeout(end,1900)};i.onerror=()=>{clearTimeout(t);end()}}}
 const APP=()=>{const st=(...a)=>E('ol',{className:'sp'},...a.map(x=>E('li',{},x))),done=ALONE||DONE;return E('article',{className:'jw ap'},E('img',{src:'icon-192.png',alt:'',width:96,height:96}),E('h2',{},done?'એપ તમારા ફોનમાં છે':'ભારત સેતુ એપ ફોનમાં નાખો'),
  E('p',{},done?'હોમ સ્ક્રીન પર "ભારત સેતુ" દબાવો. નવા સમાચાર જાતે આવતા રહેશે.':'મફત છે, જગ્યા બહુ ઓછી લે છે અને નવા સમાચાર જાતે આવે છે. ફરી અપડેટ કરવાની જરૂર નથી.'),
  done?E('button',{className:'b',onclick:()=>go('home')},'સમાચાર જુઓ'):IP?E('button',{className:'b big',onclick:async()=>{const p=IP;IP=null;p.prompt();const c=await p.userChoice;if(c.outcome==='accepted')DONE=1;draw()}},'એપ ફોનમાં નાખો'):
