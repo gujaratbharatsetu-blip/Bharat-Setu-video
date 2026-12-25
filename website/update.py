@@ -141,7 +141,7 @@ def pages(site):
     out=out.replace('<!--SEO--><!--/SEO-->',f'<link rel="canonical" href="{BASE}">'+ld(L[:20],'ભારત સેતુ ન્યૂઝ: તાજા સમાચાર',BASE))
     assert home in out and 'canonical' in out
     # version of the site itself (not of the video list): open apps reload when it changes
-    import hashlib; ver=hashlib.sha1((src+open(site+'/map.js',encoding='utf-8').read()).encode()).hexdigest()[:10]
+    import hashlib; ver=hashlib.sha1((src+open(site+'/map.js',encoding='utf-8').read()+open(site+'/stats.js',encoding='utf-8').read()).encode()).hexdigest()[:10]
     assert '<html lang="gu"' in out; out=out.replace('<html lang="gu"','<html data-v="'+ver+'" lang="gu"',1); json.dump({'v':ver},open(site+'/version.json','w'))
     open(site+'/index.html','w',encoding='utf-8').write(out)
     css=re.search(r'<style>.*?</style>',src,re.S)[0].replace('url(guj','url(../guj').replace('url(lat','url(../lat')
@@ -155,7 +155,7 @@ def pages(site):
 <html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X(ti)}</title><meta name="description" content="{X(de[:300])}"><link rel="canonical" href="{u}"><meta property="og:title" content="{X(ti)}"><meta property="og:description" content="{X(de[:200])}"><meta property="og:image" content="{BASE}share.jpg"><link rel="icon" href="../icon-192.png"><meta name="theme-color" content="#ffffff">{ld((lo or sh)[:20],ti,u)}
 {css}</head><body><header><div class="w"><div class="top"><a href="../"><img src="../logo.webp" alt="ભારત સેતુ ન્યૂઝ, હોમ" width="74" height="56"></a><a class="sub" href="https://www.youtube.com/@GujaratBharatSetu?sub_confirmation=1">Subscribe</a></div></div></header>
 <main class="w">{b}<h2>બીજા જિલ્લા</h2>{links.replace('%s','../')}<div class="bs"><a class="b" href="../#send">{d} જિલ્લાના સમાચાર મોકલો</a><a class="b n" href="../">બધા સમાચાર જુઓ</a></div></main>
-<footer><div class="w"><p>ભારત સેતુ ન્યૂઝ, હેડ ઓફિસ સુરત. WhatsApp: 93263 58974</p></div></footer></body></html>''')
+<footer><div class="w"><p>ભારત સેતુ ન્યૂઝ, હેડ ઓફિસ સુરત. WhatsApp: 93263 58974</p></div></footer><script src="../stats.js"></script><script>statPage("{s}/","{d} જિલ્લો")</script></body></html>''')
     # one small page per reporter, so a shared link shows the name and photo in WhatsApp; it opens the reporter's page on the site
     for n,ro,f,sl,d in re.findall(r"\['([^']+)','([^']+)','([^']*)','(\w+)','([^']+)'\]",src):
         os.makedirs(f'{site}/patrakar/{sl}',exist_ok=True); im=BASE+(f'team/{f}' if f else 'share.jpg')
