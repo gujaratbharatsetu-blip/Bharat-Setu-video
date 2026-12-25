@@ -16,3 +16,8 @@ if __name__=="__main__":
     q=doc(900);im.paste(q,(W-q.width-50,H-900),q);frame(im,xr(450),800,690,-4)
     logo(im,330,-16,12);d=ImageDraw.Draw(im);t=lambda x,y,s,f,c,an="lm":d.text((x,y),s,font=f,fill=c,anchor=an,stroke_width=12,stroke_fill="white")
     pill(d,60,60,92,"અમદાવાદ સિવિલ",F(54,0));t(56,335,"છાતીમાં",fit(d,"છાતીમાં",230,860),DK);t(56,580,"શું હતું?",fit(d,"શું હતું?",250,820),RED);s="1 મહિનાથી ઉધરસ!";t(60,795,s,fit(d,s,92,700),GR);rep(d,60,920);im.save("1_YouTube_Long_Ahmedabad_Civil_Chharo_Thumbnail.jpg",quality=93,subsampling=0)
+
+    W,H=1080,1920;g=Image.linear_gradient("L").resize((W,H)).point(lambda v:255-int(v*.12));im=Image.merge("RGB",(g,g,g))
+    q=doc(1010);im.paste(q,(W-q.width+90,430),q);fd=Image.new("L",(W,H));fd.paste(Image.linear_gradient("L").resize((W,150)),(0,1160));ImageDraw.Draw(fd).rectangle((0,1310,W,H),fill=255);im.paste((240,240,242),mask=fd)
+    frame(im,xr(470),24,850,-5);logo(im,300,-26,200);d=ImageDraw.Draw(im);t=lambda x,y,s,f,c,an="mm":d.text((x,y),s,font=f,fill=c,anchor=an,stroke_width=12,stroke_fill="white")
+    t(40,275,"અમદાવાદ",F(140),RED,"lm");t(46,390,"સિવિલ હોસ્પિટલ, અસારવા",F(56,0),DK,"lm");s="છાતીમાં";t(W/2,1370,s,fit(d,s,165,W-90),DK);s="શું હતું?";t(W/2,1545,s,fit(d,s,200,W-90),RED);rep(d,W/2,1690,1,1.1);im.save("2_YouTube_Short_Ahmedabad_Civil_Chharo_Cover.jpg",quality=93,subsampling=0)
