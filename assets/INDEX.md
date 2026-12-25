@@ -336,3 +336,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/amreli_police_hq_gadi_*`, `assets/posters/amreli_police_hq_gadi_whatsapp_plate.jpg`
 - `assets/people/vishal_purohit_amreli_driver_cutout.png`: driver Vishal Purohit, background removed
 - `tools/amreli_police_hq_gadi/`: builder (`build.py st` preview, `build.py go snd|1|2`; `short.py`; `plate.py`). `sc.py` has reusable drawings: goods truck, padlock, CCTV camera, police HQ gate, night clock, missing-items list, day counter, Supreme Court card, speech bubble. Label "ગ્રાફિક્સ"
+
+## Jaliya (Gariadhar, Bhavnagar) pond soil dispute, 25 Dec 2026
+- `assets/thumbnails/jaliya_talav_thumbnail_16x9.jpg`; `assets/people/rameshchandra_parmar_jaliya_cutout.png`: Rameshchandrabhai Parmar, panchayat member, complainant, background removed (use only for this story); credit "ભારત સેતુ ન્યૂઝ ડેસ્ક"
+- `tools/jaliya_talav/`: builder with original logo; `dig.py` = reusable animated night scene of a backhoe loading a tractor trolley in a pond (label "ગ્રાફિક્સ")
