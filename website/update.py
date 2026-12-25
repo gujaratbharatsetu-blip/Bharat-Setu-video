@@ -76,6 +76,27 @@ def api(tok):
         d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+tok}),timeout=30))
         o[s]=[(i['contentDetails']['videoId'],i['snippet']['title'],i['contentDetails']['videoPublishedAt']) for i in d['items'] if i['status']['privacyStatus']=='public' and 'videoPublishedAt' in i['contentDetails']]
     return o
+# Reporters: page name -> how their name is written in video descriptions
+REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya'}
+def details(tok,vs):
+    """Adds to each video: l = length in seconds, b = reporter named in the text, r = place among this week's five most viewed long videos."""
+    seen={}
+    for k in range(0,len(vs),50):
+        u='https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&maxResults=50&id='+','.join(v['id'] for v in vs[k:k+50])
+        for i in json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+tok}),timeout=30))['items']:
+            m=re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?',i['contentDetails']['duration']); d,h,mi,se=(int(x or 0) for x in m.groups())
+            t=i['snippet']['title']+' '+i['snippet'].get('description','')
+            seen[i['id']]=(d*86400+h*3600+mi*60+se,int(i.get('statistics',{}).get('viewCount',0)),next((n for n,x in REP.items() if re.search(x,t,re.I)),''))
+    since=(datetime.utcnow()-timedelta(days=7)).isoformat()[:16]
+    top=sorted((v for v in vs if not v['s'] and v['p']>=since and v['id'] in seen),key=lambda v:-seen[v['id']][1])[:5]
+    for v in vs:
+        if v['id'] in seen:
+            l,_,b=seen[v['id']]
+            for k in 'lbr': v.pop(k,None)
+            if l: v['l']=l
+            if b: v['b']=b
+    for n,v in enumerate(top): v['r']=n+1
+    print('details for',len(seen),'videos; reporters:',{n:sum(v.get('b')==n for v in vs) for n in REP},'; top views:',[seen[v['id']][1] for v in top])
 def merge(old,s,entries):
     if not entries: return old
     ids={e[0] for e in entries}; since=min(e[2] for e in entries)[:16]
@@ -103,7 +124,8 @@ def card(v,big=0):
     b='<em>'+X(m[1])+' </em>'+X(m[2]) if m else X(h)
     t=f'<span style="display:block"><b>{b}</b><small>{X(" · ".join([x for x in (", ".join(v["d"]),day(v)) if x]))}</small></span>'
     if v.get('x'): t=t[:-7]+f'<span class="tz">{X(v["x"])}</span>'+GO+'</span>'
-    i=f'<span class="pic"><img src="https://i.ytimg.com/vi/{v["id"]}/{"maxresdefault" if big else "mqdefault"}.jpg" alt=""{"" if big else " loading=lazy"}></span>'
+    dur=f'<span class="du">{v["l"]//60}:{v["l"]%60:02d}</span>' if v.get('l') and not v['s'] else ''
+    i=f'<span class="pic"><img src="https://i.ytimg.com/vi/{v["id"]}/{"maxresdefault" if big else "mqdefault"}.jpg" alt=""{"" if big else " loading=lazy"}>{dur}</span>'
     return f'<div class="c{" cl" if big else ""}"><a class="v{" lead" if big else ""}" href="{url(v)}">'+(t+i if big else i+t)+'</a></div>'
 def ld(vs,name,u):
     d={'@context':'https://schema.org','@graph':[{'@type':'NewsMediaOrganization','@id':BASE+'#org','name':'ભારત સેતુ ન્યૂઝ','alternateName':'Bharat Setu News','url':BASE,'logo':BASE+'icon-512.png','sameAs':['https://www.youtube.com/@GujaratBharatSetu','https://www.instagram.com/bharatsetu_gujarat_news/','https://www.facebook.com/1491212284078659']},
@@ -131,16 +153,21 @@ def pages(site):
 {css}</head><body><header><div class="w"><div class="top"><a href="../"><img src="../logo.webp" alt="ભારત સેતુ ન્યૂઝ, હોમ" width="74" height="56"></a><a class="sub" href="https://www.youtube.com/@GujaratBharatSetu?sub_confirmation=1">Subscribe</a></div></div></header>
 <main class="w">{b}<h2>બીજા જિલ્લા</h2>{links.replace('%s','../')}<div class="bs"><a class="b" href="../#send">{d} જિલ્લાના સમાચાર મોકલો</a><a class="b n" href="../">બધા સમાચાર જુઓ</a></div></main>
 <footer><div class="w"><p>ભારત સેતુ ન્યૂઝ, હેડ ઓફિસ સુરત. WhatsApp: 93263 58974</p></div></footer></body></html>''')
+    # one small page per reporter, so a shared link shows the name and photo in WhatsApp; it opens the reporter's page on the site
+    for n,ro,f,sl,d in re.findall(r"\['([^']+)','([^']+)','([^']*)','(\w+)','([^']+)'\]",src):
+        os.makedirs(f'{site}/patrakar/{sl}',exist_ok=True); im=BASE+(f'team/{f}' if f else 'share.jpg')
+        open(f'{site}/patrakar/{sl}/index.html','w',encoding='utf-8').write(f'<!DOCTYPE html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{X(n)} | ભારત સેતુ ન્યૂઝ</title><meta property="og:title" content="{X(n)}, {X(d)} | ભારત સેતુ ન્યૂઝ"><meta property="og:description" content="{X(ro)}. મારા અહેવાલો અહીં જુઓ."><meta property="og:image" content="{im}"><script>location.replace("../../#r-{sl}")</script></head><body><a href="../../#r-{sl}">{X(n)}ના અહેવાલો જુઓ</a></body></html>')
     new=lambda vs:max(v['p'] for v in vs)[:10]
     open(site+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod></url>' for u,m in [(BASE,new(V))]+[(BASE+SLUG[d]+'/',new(v)) for d,v in by.items()])+'</urlset>')
     print('pages:',len(by),'districts')
 if __name__=='__main__' and sys.argv[1]=='--pages': pages(sys.argv[2])
 elif __name__=='__main__':
     out,src=sys.argv[1],sys.argv[-1]
-    old=json.load(open(src,encoding='utf-8')); new=old; ok=0
+    old=json.load(open(src,encoding='utf-8')); new=old; ok=0; tok=''; had={v['id']:v for v in old}
     if os.environ.get('ACTIONS_ID_TOKEN_REQUEST_URL'):
         try:
-            for s,e in api(token()).items(): new=merge(new,s,e)
+            tok=token()
+            for s,e in api(tok).items(): new=merge(new,s,e)
             ok=2; print('official API used')
         except Exception as e: print('official API failed:',getattr(e,'url','').split('?')[0],type(e).__name__,getattr(e,'code',''),(e.read().decode()[:600] if hasattr(e,'read') else ''))
     for s,k in(() if ok else ((0,'UULF'),(1,'UUSH'))):
@@ -156,7 +183,10 @@ elif __name__=='__main__':
             have={v['id'] for v in new}
             new=new+[v for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra.json'),encoding='utf-8')) if v['id'] not in have]
         except Exception as e: print('extra.json',e)
-    new=[row(v['id'],v['s'],v['t'],v['p']) for v in new]
+    new=[{**row(v['id'],v['s'],v['t'],v['p']),**{k:had[v['id']][k] for k in 'lbr' if k in had.get(v['id'],{})}} for v in new]
+    if tok:
+        try: details(tok,new)
+        except Exception as e: print('details failed:',type(e).__name__,getattr(e,'code',''))
     new.sort(key=lambda v:v['p'],reverse=True)
     json.dump(new,open(out,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print(len(old),'->',len(new),'videos; changed' if new!=old else 'videos; same')
