@@ -320,3 +320,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/ajidem_trb_*`, `assets/posters/ajidem_trb_whatsapp_plate.jpg`; reporter Indrajit Sayriya. The TRB identity is the citizen's claim, not confirmed: do not reuse the man's picture for other stories
 - `assets/people/brajesh_kumar_jha_rajkot_cp_cutout.png`: Brajesh Kumar Jha, Rajkot City Police Commissioner, background removed (photo from user)
 - `tools/ajidem_trb/`: builder (`k.py 169`, `short.py`), number-plate tracking blur (`plates.py`), callouts, commissioner road graphic, rule list with crosses
+- `tools/ahmedabad_civil_chharo/`: builder (`build.py 169`, `scenes.py`): Rajasthan+Gujarat route map with ambulance, animated lungs/airway, bicycle wheel with bearing, X-ray with question mark, white item panels; `voice.mp3`
