@@ -4,7 +4,7 @@ on:
   schedule: [{cron: '7,22,37,52 * * * *'}]
   workflow_dispatch:
   push: {branches: [main], paths: ['website/**', '.github/workflows/website.yml']}
-permissions: {contents: write}
+permissions: {contents: write, id-token: write}
 concurrency: {group: website, cancel-in-progress: false}
 jobs:
   site:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: website, filter: 'blob:none'}
-      - env: {EVENT: '${{ github.event_name }}', YOUTUBE_API_KEY: '${{ secrets.YOUTUBE_API_KEY }}'}
+      - env: {EVENT: '${{ github.event_name }}'}
         run: |
           set -e
           cp website/videos.json /tmp/old.json

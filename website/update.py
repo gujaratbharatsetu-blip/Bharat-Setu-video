@@ -1,5 +1,5 @@
 """Builds videos.json from the channel's YouTube feeds. Run: python update.py OUT [OLD]"""
-import json,re,sys,urllib.request
+import json,re,sys,urllib.parse,urllib.request
 from xml.etree import ElementTree as T
 CH='UCQ9gFRVoJu6JfyGdiws_lug'
 D={ # district: Gujarati and English place names found in titles
@@ -57,12 +57,23 @@ def feed(kind):
     r=get('playlist_id='+kind+CH[2:])
     n={'a':'http://www.w3.org/2005/Atom','y':'http://www.youtube.com/xml/schemas/2015'}
     return [(e.find('y:videoId',n).text,e.find('a:title',n).text,e.find('a:published',n).text) for e in r.findall('a:entry',n)]
-def api(key):
-    """The official YouTube Data API: newest 50 of each list. The key only ever travels in a header and is never printed."""
+def post(u,d,h={}):
+    return json.load(urllib.request.urlopen(urllib.request.Request(u,json.dumps(d).encode(),{'Content-Type':'application/json',**h}),timeout=30))
+def token():
+    """A one-hour, read-only YouTube token. No stored key: GitHub vouches for this workflow, and Google
+    (project bharat-setu-website, identity pool "github") accepts only this repository's main branch."""
+    aud='//iam.googleapis.com/projects/640845660753/locations/global/workloadIdentityPools/github/providers/github-actions'
+    e=os.environ
+    q=urllib.request.Request(e['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote('https:'+aud,safe=''),headers={'Authorization':'Bearer '+e['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+    t=json.load(urllib.request.urlopen(q,timeout=30))['value']
+    f=post('https://sts.googleapis.com/v1/token',{'audience':aud,'grantType':'urn:ietf:params:oauth:grant-type:token-exchange','requestedTokenType':'urn:ietf:params:oauth:token-type:access_token','scope':'https://www.googleapis.com/auth/cloud-platform','subjectTokenType':'urn:ietf:params:oauth:token-type:jwt','subjectToken':t})['access_token']
+    return post('https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/website-youtube@bharat-setu-website.iam.gserviceaccount.com:generateAccessToken',{'scope':['https://www.googleapis.com/auth/youtube.readonly']},{'Authorization':'Bearer '+f})['accessToken']
+def api(tok):
+    """The official YouTube Data API: newest 50 of each list."""
     o={}
     for s,k in((0,'UULF'),(1,'UUSH')):
         u='https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails,status&maxResults=50&playlistId='+k+CH[2:]
-        d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'X-Goog-Api-Key':key}),timeout=30))
+        d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+tok}),timeout=30))
         o[s]=[(i['contentDetails']['videoId'],i['snippet']['title'],i['contentDetails']['videoPublishedAt']) for i in d['items'] if i['status']['privacyStatus']=='public' and 'videoPublishedAt' in i['contentDetails']]
     return o
 def merge(old,s,entries):
@@ -127,12 +138,11 @@ if __name__=='__main__' and sys.argv[1]=='--pages': pages(sys.argv[2])
 elif __name__=='__main__':
     out,src=sys.argv[1],sys.argv[-1]
     old=json.load(open(src,encoding='utf-8')); new=old; ok=0
-    key=os.environ.get('YOUTUBE_API_KEY','').strip()
-    if key:
+    if os.environ.get('ACTIONS_ID_TOKEN_REQUEST_URL'):
         try:
-            for s,e in api(key).items(): new=merge(new,s,e)
+            for s,e in api(token()).items(): new=merge(new,s,e)
             ok=2; print('official API used')
-        except Exception as e: print('official API failed:',type(e).__name__,getattr(e,'code',''))
+        except Exception as e: print('official API failed:',getattr(e,'url','').split('?')[0],type(e).__name__,getattr(e,'code',''),(e.read().decode()[:600] if hasattr(e,'read') else ''))
     for s,k in(() if ok else ((0,'UULF'),(1,'UUSH'))):
         try: new=merge(new,s,feed(k)); ok+=1
         except Exception as e: print('feed',k,e)
