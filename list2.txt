@@ -46,3 +46,4 @@ t_panchvati.ts
 t_netra.ts
 h_choki.ts
 t_manthan.ts
+t_choki.ts
