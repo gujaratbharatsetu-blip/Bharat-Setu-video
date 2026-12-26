@@ -39,3 +39,4 @@ t_bagdana.ts
 t_ajidem.ts
 t_khada.ts
 h_atul.ts
+t_atul.ts
