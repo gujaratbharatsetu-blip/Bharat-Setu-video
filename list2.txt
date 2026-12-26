@@ -19,3 +19,4 @@ s_dungar.ts
 s_patang.ts
 s_ladi.ts
 h_battery.ts
+h_putlu.ts
