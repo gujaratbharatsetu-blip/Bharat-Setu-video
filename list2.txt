@@ -7,7 +7,7 @@ h_ig.ts
 h_dipdo.ts
 t_kachro.ts
 t_ig.ts
-s_dipdo.ts
+t_dipdo.ts
 h_velakot.ts
 h_shiyalbet.ts
 h_settlement.ts
