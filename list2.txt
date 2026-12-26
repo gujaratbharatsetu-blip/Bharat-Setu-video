@@ -17,3 +17,4 @@ h_patang.ts
 h_ladi.ts
 s_dungar.ts
 s_patang.ts
+s_ladi.ts
