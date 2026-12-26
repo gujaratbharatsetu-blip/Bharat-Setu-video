@@ -158,7 +158,7 @@ if V:
     LG=T.ov.copy();LG[H-T.bh:]=0;_f=photo("RK",0,(.5,.42,1.1),(.5,.42,1.1));BG=cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(cv2.resize(_f,(135,240),interpolation=cv2.INTER_AREA),(0,0),4),(W,H),interpolation=cv2.INTER_CUBIC),alpha=.42)
     def endf(t):
         fr=BG.copy();T.blit(fr,LG,0,0);T.logo(fr,QE+t);T.blit(fr,HD,HX,HY);T.blit(fr,QC,0,500)
-        if not YT: T.blit(fr,BIO,0,1380,ease((t-.6)/.3))
+        if MODE=="ig": T.blit(fr,BIO,0,1380,ease((t-.6)/.3))
         i=ease(t/.35);T.blit(fr,TN,0,680+(1-i)*140,i);r=PB[int(round(6+6*np.sin(t*2*np.pi*1.1)))];T.blit(fr,r,540-r.shape[1]//2,957-r.shape[0]//2,ease((t-.25)/.25));j=ease((t-.35)/.3);T.blit(fr,PL,0,(1182 if YT else 1195)+(1-j)*50,j)
         if YT and t>.65: arrow(fr,ease((t-.65)/.5),0 if t<1.15 else 13*np.sin((t-1.15)*2*np.pi*1.5))
         return fr
@@ -190,7 +190,7 @@ else:
         if many: put(S["boom"],O+q.times[-1]+.07)
     put(S["whoosh"],O+v(72.2),.7)
 subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ac","2","-ar",str(SR),"-i","-","-af","alimiter=limit=0.85:level=0",f"mix_{MODE}.wav"],input=M.tobytes())
-out={"169":"1_YouTube_Long_Rajula_Ganjo_16x9.mp4","yt":"2_YouTube_Short_Rajula_Ganjo_9x16.mp4","ig":"3_Instagram_Rajula_Ganjo_9x16.mp4"}[MODE]
+out={"169":"1_YouTube_Long_Rajula_Ganjo_16x9.mp4","yt":"2_YouTube_Short_Rajula_Ganjo_9x16.mp4","ig":"3_Instagram_Rajula_Ganjo_9x16.mp4","x":"5_X_Rajula_Ganjo_9x16.mp4"}[MODE]
 e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-i",f"mix_{MODE}.wav","-c:v","libx264","-preset","veryfast","-crf","19","-maxrate","4.6M" if not V else "8M","-bufsize","12M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp_"+out],stdin=subprocess.PIPE)
 w=lambda fr:e.stdin.write(cv2.cvtColor(fr,cv2.COLOR_BGR2RGB).tobytes());play(SA,"A",w)
 if V:

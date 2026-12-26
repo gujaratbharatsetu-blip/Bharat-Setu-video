@@ -131,4 +131,5 @@ a=s.index("    for i,(a,_,_) in enumerate(L): put(S[\"whoosh\"],O+a)");b=s.index
         if many: put(S["boom"],O+q.times[-1]+.07)
     put(S["whoosh"],O+v(72.2),.7)
 '''+s[b:]
+s=s.replace("        if not YT: T.blit(fr,BIO",'        if MODE=="ig": T.blit(fr,BIO').replace('"ig":"3_Instagram_Rajula_Ganjo_9x16.mp4"}','"ig":"3_Instagram_Rajula_Ganjo_9x16.mp4","x":"5_X_Rajula_Ganjo_9x16.mp4"}')
 open("k.py","w").write(s)
