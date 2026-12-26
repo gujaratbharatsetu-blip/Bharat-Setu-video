@@ -1,7 +1,7 @@
 """The day's prices of Gujarat's market yards, from the Government of India's open data (data.gov.in, Agmarknet, Government Open Data License - India).
 Called from watch.py once an hour; the result is one small document in Firestore (poll/mandi) that the app reads. Rupees per quintal in the data, per 20 kg in the app.
 Nothing is estimated: a price that cannot be right is left out, and each yard keeps the date of its own last report. The key is the GitHub secret MANDI_KEY."""
-import json,os,re,statistics,time,urllib.parse,urllib.request
+import html,json,os,re,statistics,time,urllib.parse,urllib.request
 from datetime import datetime,timedelta,timezone
 URL='https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?'
 KEEP=7 # days a yard's last report stays
@@ -92,8 +92,44 @@ def good(raw,today):
     for y,ds in o.items():
         d=max(ds); r[y]={'d':d,'j':J[y],'r':[[c,v,round(min(p[0] for p in q)/5),round(max(p[1] for p in q)/5),round(q[0][2]/5) if len(q)==1 else 0]+([1] if g else []) for (c,v,g),q in ds[d].items()]}
     return r,out,un
+# Gondal's main yard is not in the government's data; its own page has the day's prices, for 20 kg. name there=crop here|variety|usual price a quintal|1 for vegetables
+GU='https://apmcgondal.scmsolution.in/Daily_Rate.aspx'
+G={a:b.split('|') for a,b in (x.split('=') for x in 'કપાસ=કપાસ||9000|;ઘઉં લોકવન=ઘઉં|લોકવન|2800|;ઘઉં ટુકડા=ઘઉં|ટુકડા|2800|;મગફળી જીણી=મગફળી|ઝીણી|7000|;મગફળી જાડી=મગફળી|જાડી|7000|;સિંગ ફાડીયા=સીંગ ફાડા||8200|;એરંડા / એરંડી=એરંડા||7200|;તલ કાળા=તલ|કાળા|15000|;તલ - તલી=તલ|સફેદ|13500|;જીરૂ=જીરું||23000|;ક્લંજી=કલોંજી||21000|;ધાણા=ધાણા||10500|;ધાણી=ધાણા|ધાણી|12000|;ડુંગળી લાલ=ડુંગળી|લાલ|1100|1;ડુંગળી સફેદ=ડુંગળી|સફેદ|1200|1;લસણ સુકું=લસણ||7500|;અડદ=અડદ||8000|;તુવેર=તુવેર||8000|;રાયડો=રાયડો||6500|;રાય=રાઈ||6500|;મેથી=મેથી||6500|;કાંગ=કાંગ||2500|;સુરજમુખી=સૂરજમુખી||6200|;મરચા=સૂકાં મરચાં||20000|;મરચા સૂકા પટ્ટો=સૂકાં મરચાં|પટ્ટો|22000|;સફેદ ચણા=ચણા|સફેદ|8300|;ચણા=ચણા||7000|;ઇસબગુલ=ઇસબગુલ||13500|;બાજરો=બાજરી||2300|;જુવાર=જુવાર||5500|;મકાઇ=મકાઈ||2600|;મગ=મગ||7800|;મઠ=મઠ||8500|;વાલ=વાલ||7200|;ચોળા / ચોળી=ચોળા||9000|;સોયાબીન=સોયાબીન||7200|;ગોગળી=ગોગળી||6300|;વટાણા=વટાણા|સૂકા|2700|;સુવાદાણા=સુવા||8000|;અજમો=અજમો||14000|;વરિયાળી=વરિયાળી||13000|;સીંગદાણા=સીંગદાણા||8800|'.split(';'))}
+def table(page,day):
+    """The rows of Gondal's page, if it shows the day that was asked for."""
+    if not re.search(r'type="date"[^>]*value="'+day+'"',page): return []
+    o={}
+    for r in re.findall(r'<tr[^>]*>(.*?)</tr>',page,re.S):
+        c=[html.unescape(re.sub('<[^>]+>','',x)).strip() for x in re.findall(r'<td[^>]*>(.*?)</td>',r,re.S)]
+        if len(c)!=5: continue
+        g=G.get(re.sub(r'\s+',' ',c[1]))
+        if not g: print('Gondal, unknown crop:',c[1]); continue
+        try: a,b,m=(float(x.replace(',','')) for x in c[2:])
+        except ValueError: continue
+        if 0<a<=m<=b and b<=6*a and int(g[2])/20<=m<=int(g[2])*4/5: o[g[0],g[1]]=[g[0],g[1],round(a),round(b),round(m)]+([1] if g[3] else [])
+        else: print('Gondal, left out:',c[1:])
+    return list(o.values())
+def gondal(old,today):
+    """{'ગોંડલ': {...}} with the newest of the last four days that is not stored yet; {} when there is none."""
+    import http.cookiejar
+    op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())); op.addheaders=[('User-Agent','BharatSetuNews/1.0 (https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/)')]
+    p=op.open(GU,timeout=30).read().decode('utf-8','replace'); f=dict((n,html.unescape(v)) for n,v in re.findall(r'<input type="hidden" name="([^"]+)"[^>]*value="([^"]*)"',p))
+    have=((old.get('y') or {}).get('ગોંડલ') or {}).get('d','')
+    for n in range(4):
+        d=(datetime.strptime(today,'%Y-%m-%d')-timedelta(days=n)).strftime('%Y-%m-%d')
+        if d<have: break
+        q=urllib.parse.urlencode({**f,'ctl00$ContentPlaceHolder1$txt_date':d,'ctl00$ContentPlaceHolder1$btn_show':'ભાવ જોવો'}).encode(); r=table(op.open(GU,data=q,timeout=30).read().decode('utf-8','replace'),d)
+        if r: return {'ગોંડલ':{'d':d,'j':'રાજકોટ','r':r}}
+    return {}
 def fetch(old=None,today=None):
-    today=today or ist().strftime('%Y-%m-%d'); new,out,un=good(rows(),today); return merge(old or {},new,today),out,un
+    """Each source on its own: when one cannot be read, the other's prices still arrive and the old ones stay with their date."""
+    today=today or ist().strftime('%Y-%m-%d'); old=old or {}; new,out,un,bad={},[],set(),0
+    try: new,out,un=good(rows(),today)
+    except Exception as e: print('government data:',type(e).__name__,e if 'mandi data' in str(e) else ''); bad+=1
+    try: new.update(gondal(old,today))
+    except Exception as e: print('Gondal:',type(e).__name__); bad+=1
+    if bad==2: raise RuntimeError('no source could be read')
+    return merge(old,new,today),out,un
 def merge(old,new,today):
     m=dict((old or {}).get('y') or {}); lim=(datetime.strptime(today,'%Y-%m-%d')-timedelta(days=KEEP)).strftime('%Y-%m-%d')
     for y,v in new.items():
