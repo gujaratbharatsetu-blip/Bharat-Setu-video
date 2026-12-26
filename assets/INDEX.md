@@ -407,3 +407,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/mahuva_akasmat_*`, `assets/posters/mahuva_akasmat_whatsapp_plate.jpg`; reporter Abbas Ravjani, Mahuva taluka reporter
 - `tools/mahuva_akasmat/`: real-footage-only builder (user asked for no cartoons), two-panel split for tall night clips, rear number-plate blur by keyframes; `short.py yt|ig`. Original logo (death story)
 - `videos/2026-12-26-rajula-ganjo/`: 16:9 (83 s), 12 s Short, 11 s Instagram. Long video: https://youtu.be/EC1g5L9KnZ4
+
+## 26 Dec 2026: "પત્રકાર જોઈએ છે" recruitment ad
+- `assets/generated/2026-12-26-patrakar-joie-chhe/`: 5 AI-made symbolic photos, 2048x1536, reuse freely (label "પ્રતીકાત્મક તસવીર"): `khali_khurshi_mic_gam` (empty chair with mic in a village), `otle_charcha_vadilo` (village elders arguing on an otlo), `reporter_khado_road_back` (reporter from behind at a broken road), `reporters_male_female_mic` (man and woman reporters, BHARAT SETU mics), `card_rof_goggles_man` (man showing off a card)
+- `assets/people/bharatsetu_reporters_symbolic_cutout.png`: the two reporters, background removed
+- `assets/music/josh_dhol_beat_75s.mp3`: energetic dhol and beat bed (use at about 0.15)
+- `assets/thumbnails/patrakar_joie_chhe_*`, `assets/posters/patrakar_joie_chhe_whatsapp_plate.jpg`
+- `tools/patrakar_joie_chhe/`: builder (`build.py h|v go`), `voice.mp3`; reusable: district map with count-up, team wall, press card, WhatsApp number panel, wall of thumbnails
