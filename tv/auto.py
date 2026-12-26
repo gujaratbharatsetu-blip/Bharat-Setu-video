@@ -61,19 +61,21 @@ def cut_ok():
     """today and the two days before it, by the Indian calendar"""
     m=(int(time.time())+19800)//86400*86400-19800-2*86400;return time.strftime('%Y-%m-%dT%H:%M',time.gmtime(m))
 def load():return json.load(open(PUB+'/tv/stories.json'))
-OLD=5            # older stories after each round of today's
+YES,BEF=6,3      # stories of yesterday and of the day before after each round of today's
 def groups(st):
-    """today's stories, newest first, and the older ones in blocks of OLD"""
-    d=time.strftime('%Y-%m-%dT%H:%M',time.gmtime((int(time.time())+19800)//86400*86400-19800));q=sorted(st,key=lambda s:s['p'],reverse=True)
-    a=[s for s in q if s['p']>=d];a=a if len(a)>=6 else q[:8];ka={s['k'] for s in a};b=[s for s in st if s['k'] not in ka]
-    return a,[b[i:i+OLD] for i in range(0,len(b),OLD)]
+    """today's stories, newest first; then yesterday's and the day before's in blocks"""
+    day=lambda n:time.strftime('%Y-%m-%dT%H:%M',time.gmtime((int(time.time())+19800)//86400*86400-19800-n*86400));q=sorted(st,key=lambda s:s['p'],reverse=True)
+    a=[s for s in q if s['p']>=day(0)];a=a if len(a)>=6 else q[:8];ka={s['k'] for s in a};b=[s for s in st if s['k'] not in ka]
+    cut=lambda l,n:[l[i:i+n] for i in range(0,len(l),n)]
+    return a,cut([s for s in b if s['p']>=day(1)],YES),cut([s for s in b if s['p']<day(1)],BEF)
+def round_(st):
+    """what plays in the present round"""
+    a,y,d=groups(st);i=rot()['i'];return a+(y[i%len(y)] if y else [])+(d[i%len(d)] if d else [])
 def rot():
     try:return json.load(open(PUB+'/tv/rot.json'))
     except Exception:return dict(i=0,t=time.time())
-def slots(st):
-    a,b=groups(st);return [x for s in a+(b[rot()['i']%len(b)] if b else []) for x in s['pre']+[s['k']]]
-def length(st):
-    a,b=groups(st);return sum(s['to']-s['ss']+8.6*len(s['pre']) for s in a+(b[rot()['i']%len(b)] if b else []))
+def slots(st):return [x for s in round_(st) for x in s['pre']+[s['k']]]
+def length(st):return sum(s['to']-s['ss']+8.6*len(s['pre']) for s in round_(st))
 def turn():
     """once per round the next block of older stories takes its place after today's"""
     r=rot();st=load()
@@ -85,8 +87,8 @@ def src(p):
     return take(p)
 def want(st,i):
     """the three stories that follow for certain, or None at the end of a block"""
-    a,b=groups(st)
-    for g in [a]+b:
+    a,y,d=groups(st)
+    for g in [a]+y+d:
         k=[s['k'] for s in g]
         if st[i]['k'] in k:
             n=k[k.index(st[i]['k'])+1:][:3];return n if len(n)==3 else None
@@ -130,7 +132,7 @@ def tidy(st):
 def refresh():
     """one story whose side panel, label or ticker is out of date is drawn again"""
     st=load();ks={s['k'] for s in st};h=time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-24*3600))
-    a,b=groups(st);od=[x['k'] for g in [a]+b[rot()['i']%max(1,len(b)):]+b for x in g]
+    od=[x['k'] for x in round_(st)+st]
     for i,s in sorted(enumerate(st),key=lambda z:od.index(z[1]['k'])):   # what plays next is put right first
         lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or s['lab'][0]=='બ') else 'મોટા સમાચાર'
         w=want(st,i);bad=(s.get('top') or s['nx']!=w) if w else (not s.get('top') or not set(s['nx'])<=ks)
