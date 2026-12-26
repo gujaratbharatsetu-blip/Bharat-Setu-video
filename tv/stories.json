@@ -521,12 +521,17 @@
 "p": "2026-12-24T15:05",
 "pip": "pip/ig.mp4",
 "nx": [
-"t_dipdo",
-"t_velakot",
-"t_settlement"
+"t_EC1g5L9KnZ4",
+"t_vH_W_YMB9Ko",
+"t_SdehxzGYcjk"
 ],
 "lab": "મોટા સમાચાર",
 "tk": [
+"t_EC1g5L9KnZ4",
+"t_vH_W_YMB9Ko",
+"t_SdehxzGYcjk",
+"t_ROU6_Jze4RY",
+"t_dazJWSfJcN0",
 "t_02LMpKsMRqM",
 "t_tmvZk_EddtU",
 "t_UTbGdNnZRKs",
@@ -545,12 +550,20 @@
 "t_jaliya",
 "t_bagdana",
 "t_atul",
-"t_manthan",
 "t_choki",
 "t_babra",
 "t_jafpani",
-"t_bhayavadar"
-]
+"t_bhayavadar",
+"t_manthan",
+"t_hadka",
+"t_khada",
+"t_netra",
+"t_dungar",
+"t_shiyalbet",
+"t_panchvati",
+"t_ajidem"
+],
+"top": true
 },
 {
 "k": "t_dipdo",
