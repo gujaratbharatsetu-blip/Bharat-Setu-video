@@ -164,7 +164,7 @@ def pages(site):
     out=out.replace('<!--SEO--><!--/SEO-->',f'<link rel="canonical" href="{BASE}">'+ld(L[:20],'ભારત સેતુ ન્યૂઝ: તાજા સમાચાર',BASE))
     assert home in out and 'canonical' in out
     # version of the site itself (not of the video list): open apps reload when it changes
-    import hashlib; ver=hashlib.sha1((src+open(site+'/map.js',encoding='utf-8').read()+open(site+'/stats.js',encoding='utf-8').read()).encode()).hexdigest()[:10]
+    import hashlib; ver=hashlib.sha1((src+open(site+'/map.js',encoding='utf-8').read()+open(site+'/art.js',encoding='utf-8').read()+open(site+'/stats.js',encoding='utf-8').read()).encode()).hexdigest()[:10]
     assert '<html lang="gu"' in out; out=out.replace('<html lang="gu"','<html data-v="'+ver+'" lang="gu"',1); json.dump({'v':ver},open(site+'/version.json','w'))
     open(site+'/index.html','w',encoding='utf-8').write(out)
     css=re.search(r'<style>.*?</style>',src,re.S)[0].replace('url(guj','url(../guj').replace('url(lat','url(../lat')
