@@ -24,7 +24,6 @@ t_navagam.ts
 t_jaliya.ts
 t_bagdana.ts
 t_atul.ts
-t_manthan.ts
 t_choki.ts
 t_babra.ts
 t_jafpani.ts
