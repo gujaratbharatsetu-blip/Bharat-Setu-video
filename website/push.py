@@ -1,13 +1,14 @@
 """Phone notifications for the website/app. Runs in the Website workflow after every check for new videos.
 Who gets them: phones whose owner pressed "Allow" (collection "push" in the project's Firestore: only the browser's own delivery address, no name or number).
-What is sent: one notification for new long videos since the last one (Shorts are left out), any message in notify.json, once each, and the messages the owner writes in the admin app.
+What is sent: at 8 in the morning the five biggest stories of the last day, to everybody; after that one notification for new long videos since the last one (Shorts are left out), and a phone whose owner chose districts gets only those districts' news and news of no single district; any message in notify.json, once each, and the messages the owner writes in the admin app.
 Quiet from 22:00 to 07:00 Indian time: news of the night goes out in the morning as one notification. Only a message the owner marked "now" goes out at night.
 The signing key is made on the first run and stays in Firestore (private/vapid); nobody else can read it."""
-import json,os,sys,hashlib,urllib.request,urllib.error
+import json,os,re,sys,hashlib,urllib.request,urllib.error
 from datetime import datetime,timedelta,timezone
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from update import token,post,head,url
 HERE=os.path.dirname(os.path.abspath(__file__))
+DIST=re.findall(r"^\[\"([^\"]+)\"",open(HERE+"/map.js",encoding="utf-8").read(),re.M)
 P='projects/bharat-setu-website'; DB=f'https://firestore.googleapis.com/v1/{P}/databases/(default)/documents'
 RULES='''rules_version = '2';
 service cloud.firestore {
@@ -69,7 +70,7 @@ def phones(t):
         n=r.get('nextPageToken')
         if not n: return
 def send(t,k,m):
-    """Returns the phones (document ids) that took it."""
+    """m is the message, or a function that gives the message for a phone's districts (None: nothing for this phone). Returns the phones (document ids) that took it."""
     from pywebpush import webpush,WebPushException
     from concurrent.futures import ThreadPoolExecutor
     import requests
@@ -77,19 +78,31 @@ def send(t,k,m):
     ses=requests.Session(); ses.mount('https://',requests.adapters.HTTPAdapter(pool_connections=8,pool_maxsize=32))
     ok=[]
     def one(x):
-        name,s=x
+        name,s=x; o=m(places(s['p'])) if callable(m) else m
+        if not o: return 'other district'
         try:
-            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'],'auth':s['a']}},json.dumps(m,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20,requests_session=ses); ok.append(name.split('/')[-1]); return 'sent'
+            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'].partition('.')[0],'auth':s['a']}},json.dumps(o,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://gujaratbharatsetu-blip.github.io'},ttl=43200,headers={'Urgency':'high'},timeout=20,requests_session=ses); ok.append(name.split('/')[-1]); return 'sent'
         except WebPushException as e:
             c=getattr(e.response,'status_code',0)
             if c in(404,410): call('https://firestore.googleapis.com/v1/'+name,t,'DELETE'); return 'gone'
             return f'failed {c}'
         except Exception as e: return 'failed '+type(e).__name__
     with ThreadPoolExecutor(32) as p: r=list(p.map(one,phones(t)))
-    c={x:r.count(x) for x in sorted(set(r))} or 'no phones yet'; print('notification:',m['title'][:50],c)
+    c={x:r.count(x) for x in sorted(set(r))} or 'no phones yet'; h=(m(None) if callable(m) else m)['title']; print('notification:',h[:50],c)
     # the last 20 results can be read in Firestore: private/log
-    old=(read(t,'private/log') or {}).get('log',''); write(t,'private/log',{'log':'\n'.join(([datetime.now(timezone.utc).strftime('%m-%dT%H:%MZ ')+m['title'][:40]+' '+str(c)]+old.split('\n'))[:20])})
+    old=(read(t,'private/log') or {}).get('log',''); write(t,'private/log',{'log':'\n'.join(([datetime.now(timezone.utc).strftime('%m-%dT%H:%MZ ')+h[:40]+' '+str(c)]+old.split('\n'))[:20])})
     return ok
+def places(p):
+    """The chosen districts of a phone: letters after a dot behind its key (index.html, pcode). None = all of Gujarat."""
+    c=p.partition('.')[2]; return {DIST[(ord(x)-97) if x.islower() else ord(x)-39] for x in c if x.isalpha()} or None
+def mine(vs,g): return [v for v in vs if not g or not v['d'] or g&set(v['d'])]
+def digest(vs,now):
+    """The five biggest long videos of the last 24 hours: the most watched of the week first, then the newest."""
+    since=(now-timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M'); n=[v for v in vs if not v['s'] and v['p']>since]
+    if len(n)<3: return None
+    n.sort(key=lambda v:v['p'],reverse=True); n.sort(key=lambda v:v.get('r') or 99); n=n[:5]
+    short=lambda t:t if len(t)<=62 else t[:62].rsplit(' ',1)[0]+'...'
+    return {'title':f'સુપ્રભાત! આજના {len(n)} મોટા સમાચાર','body':'\n'.join(f'{i}. {short(head(v["t"]))}' for i,v in enumerate(n,1)),'url':'./','tag':'news'}
 def news(vs,last,now):
     """One message for the long videos published after "last" (never older than a day)."""
     since=max(last,(now-timedelta(hours=24)).strftime('%Y-%m-%dT%H:%M'))
@@ -159,7 +172,19 @@ def main(vids):
         # marked as sent only once a phone has received it
         if m['id'] not in sent and ist.strftime('%Y-%m-%d')<=m['until']:
             if send(t,k,{x:m[x] for x in('title','body','url','image','tag') if m.get(x)}): sent.append(m['id']); st['sent']=' '.join(sent[-40:]); write(t,'private/state',st)
-    m,last=news(json.load(open(vids,encoding='utf-8')),st['last'],now)
-    if m: st['last']=last; write(t,'private/state',st); send(t,k,m)
+    vs=json.load(open(vids,encoding='utf-8')); day=ist.strftime('%Y-%m-%d')
+    if st.get('dg')!=day:
+        if ist.hour<8: print('news waits for the 8 o\'clock message'); return
+        st['dg']=day; m=digest(vs,now) if ist.hour<10 else None
+        if m: st['last']=max([st['last']]+[v['p'] for v in vs if not v['s']]); write(t,'private/state',st); send(t,k,m); return
+        write(t,'private/state',st)
+    m,last=news(vs,st['last'],now)
+    if m:
+        old=st['last']; st['last']=last; write(t,'private/state',st); memo={}
+        def one(g):
+            q=frozenset(g or ())
+            if q not in memo: memo[q]=news(mine(vs,g),old,now)[0]
+            return memo[q]
+        send(t,k,one)
     else: print('no new long video to announce')
 if __name__=='__main__': main(sys.argv[1])

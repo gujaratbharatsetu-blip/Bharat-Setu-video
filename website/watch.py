@@ -1,15 +1,32 @@
 """Looks at the YouTube channel every two minutes and starts the "Website" workflow as soon as a new video is out.
 It also notes the live that is running (Firestore poll/live), day and night: the app shows it at the top.
+Once an hour it fetches the weather of the 34 districts (hava.py, Firestore poll/hava), and at 8 in the morning it starts the "Website" workflow for the day's first notification.
 Between two looks it also asks for messages written in the admin app and sends them (push.py --messages).
 Run by .github/workflows/watch.yml: python watch.py LIVE_VIDEOS_JSON"""
-import json,subprocess,sys,time
+import json,subprocess,sys,time,urllib.error
 from datetime import datetime,timedelta,timezone
+import hava
 from update import api,live,token
 from push import DB,call,queue,ready
 MIN=50
+def weather(fire):
+    """At most once an hour, whichever run does it."""
+    try: f=call(f'{DB}/poll/hava',fire)['fields']; at=int(f['at']['integerValue']); old=json.loads(f['j']['stringValue'])
+    except urllib.error.HTTPError as e:
+        if e.code!=404: raise
+        at,old=0,{}
+    if time.time()-at<3500: return
+    j=json.dumps(hava.fetch(old),ensure_ascii=False,separators=(',',':'))
+    call(f'{DB}/poll/hava',fire,'PATCH',{'fields':{'at':{'integerValue':str(int(time.time()))},'j':{'stringValue':j}}}); print(ist().strftime('%H:%M'),'weather',len(j),flush=True)
+def ist(): return datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)
 def main():
-    seen={v['id'] for v in json.load(open(sys.argv[1],encoding='utf-8'))}; tok=token(); fire=token('https://www.googleapis.com/auth/cloud-platform'); on=''; was=None; end=time.time()+MIN*60; bad=0; n=0; done=set()
+    seen={v['id'] for v in json.load(open(sys.argv[1],encoding='utf-8'))}; tok=token(); fire=token('https://www.googleapis.com/auth/cloud-platform'); on=''; was=None; end=time.time()+MIN*60; bad=0; n=0; done=set(); morning=0
     while time.time()<end:
+        if ist().hour==8 and ist().minute<20 and not morning:
+            try: subprocess.run(['gh','workflow','run','website.yml','--ref','main'],check=True); morning=1
+            except Exception as e: print('morning',e,flush=True)
+        try: weather(fire)
+        except Exception as e: print('weather',type(e).__name__,e,flush=True)
         if 7<=(datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)).hour<23: # YouTube is not looked at during the night
             try:
                 new=[(i,t) for s in api(tok).values() for i,t,_ in s if i not in seen]; bad=0; n+=1
