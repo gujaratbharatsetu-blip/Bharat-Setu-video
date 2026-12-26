@@ -378,3 +378,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 - `assets/people/jaimin_pathak_liliya_cutout.png`: advocate Jaimin Pathak (Liliya), cut-out from his bite, 26 Dec 2026
 - `assets/stock/liliya_khado_{water,tape,warn,pull}.jpg`: Liliya Mota pit, bike and rescue photos (plates blurred), 26 Dec 2026; builder in `tools/liliya_khado/`
+
+## Morzar (Dhari, Amreli) two lions on CCTV, 26 Dec 2026
+- `assets/thumbnails/morzar_sinh_*`, `assets/posters/morzar_sinh_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક" (owner asked for no reporter name)
+- `tools/morzar_sinh/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: numbered tracking rings, pixelated "?" mystery mask, 394/497 lion split bar, 891 counter
