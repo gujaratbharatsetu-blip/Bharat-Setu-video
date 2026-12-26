@@ -23,7 +23,7 @@ t_ladi.ts
 h_battery.ts
 h_putlu.ts
 h_hadka.ts
-s_battery.ts
+t_battery.ts
 s_putlu.ts
 s_hadka.ts
 h_akhilesh.ts
