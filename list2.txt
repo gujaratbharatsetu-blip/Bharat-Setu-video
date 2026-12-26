@@ -1,6 +1,7 @@
 b_vyo.ts
 n_d2CmIiXNZ3M_h.ts
 n_d2CmIiXNZ3M_s.ts
+b_kachro.ts
 h_kachro.ts
 h_ig.ts
 h_dipdo.ts
