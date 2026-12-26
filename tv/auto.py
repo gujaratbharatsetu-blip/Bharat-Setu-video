@@ -20,6 +20,14 @@ def intro(p):
 GJ=dict(zip('કખગઘચછજઝટઠડઢણતથદધનપફબભમયરલવશષસહળ','k kh g gh ch chh j z t th d dh n t th d dh n p f b bh m y r l v sh sh s h l'.split()))
 def sk(w):return re.sub(r'(.)\1+',r'\1',re.sub('h','',re.sub('[aeiou]','',w.lower().replace('w','v').replace('ph','f').replace('x','ks'))))
 def gsk(w):return sk(''.join(GJ.get(c,'') for c in w))
+def take(x):
+    """the file itself, also when it lies outside the sparse checkout"""
+    if not os.path.exists(RP+x) or os.path.getsize(RP+x)<1000:
+        os.makedirs(os.path.dirname(RP+x) or '.',exist_ok=True)
+        for ref in('FETCH_HEAD','HEAD'):
+            with open(RP+x+'.part','wb') as o:r=subprocess.run(['git','-C',RP,'cat-file','blob',ref+':'+x],stdout=o)
+            if r.returncode==0:os.replace(RP+x+'.part',RP+x);break
+    return RP+x
 def find(v):
     """the video file in the repository: same length, and a word of its title in its path"""
     sh('git','-C',RP,'fetch','-q','--depth','1','origin','main')
@@ -32,7 +40,7 @@ def find(v):
     for n,x in sorted(c,reverse=True):
         if not n:break
         if '/' not in x and n<2:continue
-        sh('git','-C',RP,'checkout','FETCH_HEAD','--',x)
+        take(x)
         if os.path.exists(RP+x) and abs(dur(RP+x)-v['l'])<=1.6:return RP+x
 def heads(v):
     g=v['t'].split('|')[0].strip();m=re.match(r'(.+?[!?])\s*(.*)',g)
@@ -52,8 +60,7 @@ def cut_ok():return time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-48*36
 def load():return json.load(open(PUB+'/tv/stories.json'))
 def slots(st):return [x for s in st for x in s['pre']+[s['k']]]
 def src(p):
-    if not os.path.exists(RP+p):sh('git','-C',RP,'checkout','FETCH_HEAD','--',p)
-    return RP+p
+    return take(p)
 def want(st,i):return [st[(i+j)%len(st)]['k'] for j in(1,2,3)]
 def draw(st,i):
     """renders story i with the right coming stories"""
@@ -105,7 +112,7 @@ def refresh():
             save(ch,[s['k']],'Redrawn '+s['k']);print('redrawn',s['k'],flush=True);return True
 def git(*a):return sh('git','-C',PUB,*a)
 def main():
-    sh('git','-C',PUB,'pull','-q');G_=OUT+'g';os.makedirs(G_,exist_ok=True);os.makedirs(OUT+'s',exist_ok=True)
+    sh('git','-C',PUB,'pull','-q');sh('git','-C',RP,'fetch','-q','--depth','1','origin','main');G_=OUT+'g';os.makedirs(G_,exist_ok=True);os.makedirs(OUT+'s',exist_ok=True)
     sh('sh','-c',f'cp {PUB}/tv/g/* {G_}/')
     T_END=time.time()+5.4*3600
     while time.time()<T_END and time.time()<int(re.sub(r'\D','',get(RAW+'live-bulletin/stop_at.txt')) or 0)-240:
