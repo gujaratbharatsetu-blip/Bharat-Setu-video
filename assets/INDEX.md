@@ -370,3 +370,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/dhoraji_kachro_bhag2_*`, `assets/posters/dhoraji_kachro_bhag2_whatsapp_plate.jpg`; reporter Nayan Ravrani (પત્રકાર)
 - `assets/people/dharmik_mathukiya_cutout.png` (AAP leader), `assets/people/vitthal_hirpara_dhoraji_cutout.png` (former BJP city minister, Dhoraji): backgrounds removed, photos from user. Photo captioned "Dinesh K Vohra - News Time" was NOT used: not confirmed as the Dhoraji Congress president Dinesh Vora
 - `tools/dhoraji_kachro_bhag2/`: builder (`build.py st|go`, `short.py yt|ig`, `thumb.py`), `voice.mp3`; reusable graphics: rupee counter, municipal register, general meeting hands, balance scale, garbage = gold, blank answer form
+- assets/rajkot_vyo_katha/: Harsh Sanghvi cut-out, ashirvad photo, thumbnail, covers and plate (Rajkot VYO katha, 26 Dec 2026)
