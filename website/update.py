@@ -1,5 +1,5 @@
 """Builds videos.json from the channel's YouTube feeds. Run: python update.py OUT [OLD]"""
-import json,re,sys,urllib.parse,urllib.request
+import json,re,sys,urllib.error,urllib.parse,urllib.request
 from xml.etree import ElementTree as T
 CH='UCQ9gFRVoJu6JfyGdiws_lug'
 D={ # district: Gujarati and English place names found in titles
@@ -91,6 +91,17 @@ def api(tok):
         d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+tok}),timeout=30))
         o[s]=[(i['contentDetails']['videoId'],i['snippet']['title'],i['contentDetails']['videoPublishedAt']) for i in d['items'] if i['status']['privacyStatus']=='public' and 'videoPublishedAt' in i['contentDetails']]
     return o
+def live(tok,last=''):
+    """The live that is running now: (id, title), or ('',''). Looks at the channel's newest uploads and its list of lives (3 units)."""
+    g=lambda u:json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/'+u,headers={'Authorization':'Bearer '+tok}),timeout=30))['items']
+    ids=[last] if last else []
+    for k,n in(('UULV',10),('UU',30)):
+        try: ids+=[i['contentDetails']['videoId'] for i in g(f'playlistItems?part=contentDetails&maxResults={n}&playlistId={k}{CH[2:]}')]
+        except urllib.error.HTTPError as e:
+            if e.code!=404: raise
+    on=[i for i in g('videos?part=snippet,liveStreamingDetails,status&id='+','.join(dict.fromkeys(ids))) if i['snippet'].get('liveBroadcastContent')=='live' and i['status']['privacyStatus']=='public'] if ids else []
+    if not on: return '',''
+    i=max(on,key=lambda i:i.get('liveStreamingDetails',{}).get('actualStartTime','')); return i['id'],i['snippet']['title']
 # Reporters: page name -> how their name is written in video descriptions
 REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani'}
 def details(tok,vs):
@@ -151,12 +162,6 @@ def ld(vs,name,u):
 def pages(site):
     import os
     V=json.load(open(site+'/videos.json',encoding='utf-8')); L=[v for v in V if not v['s']]; src=open(site+'/index.html',encoding='utf-8').read()
-    # Christmas app icon until 31 Dec 2026 (Indian date), then the usual one comes back by itself
-    import datetime
-    if (datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=5.5)).strftime('%Y-%m-%d')<='2026-12-31':
-        src=src.replace('icon-192.png','icon-xmas-192.png'); m=json.load(open(site+'/manifest.json',encoding='utf-8'))
-        m['icons']=[{'src':f'icon-xmas-{k}{z}.png','sizes':f'{z}x{z}','type':'image/png','purpose':p} for k,p in(('','any'),('m','maskable')) for z in(192,512)]
-        json.dump(m,open(site+'/manifest.json','w',encoding='utf-8'),ensure_ascii=False)
     by={d:[v for v in V if d in v['d']] for d in SLUG}; by={d:v for d,v in by.items() if v}
     links='<nav class="chips" aria-label="જિલ્લા">'+''.join(f'<a href="%s{SLUG[d]}/">{d}</a>' for d in by)+'</nav>'
     home=card(L[0],1)+'<h2>તાજા સમાચાર</h2><div class="list">'+''.join(map(card,L[1:10]))+'</div><h2>જિલ્લા પ્રમાણે સમાચાર</h2>'+links.replace('%s','')

@@ -1,13 +1,14 @@
 """Looks at the YouTube channel every two minutes and starts the "Website" workflow as soon as a new video is out.
+It also notes the live that is running (Firestore poll/live), day and night: the app shows it at the top.
 Between two looks it also asks for messages written in the admin app and sends them (push.py --messages).
 Run by .github/workflows/watch.yml: python watch.py LIVE_VIDEOS_JSON"""
 import json,subprocess,sys,time
 from datetime import datetime,timedelta,timezone
-from update import api,token
-from push import queue,ready
+from update import api,live,token
+from push import DB,call,queue,ready
 MIN=50
 def main():
-    seen={v['id'] for v in json.load(open(sys.argv[1],encoding='utf-8'))}; tok=token(); end=time.time()+MIN*60; bad=0; n=0; done=set()
+    seen={v['id'] for v in json.load(open(sys.argv[1],encoding='utf-8'))}; tok=token(); fire=token('https://www.googleapis.com/auth/cloud-platform'); on=''; was=None; end=time.time()+MIN*60; bad=0; n=0; done=set()
     while time.time()<end:
         if 7<=(datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)).hour<23: # YouTube is not looked at during the night
             try:
@@ -18,6 +19,10 @@ def main():
             except Exception as e:
                 bad+=1; print('check failed',e,flush=True)
                 if bad>4: return
+        try:
+            on,t=live(tok,on); call(f'{DB}/poll/live',fire,'PATCH',{'fields':{'id':{'stringValue':on},'t':{'stringValue':t},'at':{'integerValue':str(int(time.time()))}}})
+            if on!=was: print('live now:',on or 'none',t,flush=True); was=on
+        except Exception as e: print('live',type(e).__name__,e,flush=True)
         for _ in range(8):
             time.sleep(15)
             try:
