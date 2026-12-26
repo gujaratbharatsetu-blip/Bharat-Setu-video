@@ -22,3 +22,4 @@ h_battery.ts
 h_putlu.ts
 h_hadka.ts
 s_battery.ts
+s_putlu.ts
