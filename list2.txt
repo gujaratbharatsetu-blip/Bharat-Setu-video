@@ -29,7 +29,7 @@ t_hadka.ts
 h_akhilesh.ts
 h_navagam.ts
 h_jaliya.ts
-s_akhilesh.ts
+t_akhilesh.ts
 s_navagam.ts
 s_jaliya.ts
 h_bagdana.ts
