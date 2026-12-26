@@ -383,3 +383,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/morzar_sinh_*`, `assets/posters/morzar_sinh_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક" (owner asked for no reporter name)
 - `tools/morzar_sinh/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: numbered tracking rings, pixelated "?" mystery mask, 394/497 lion split bar, 891 counter
 - `assets/thumbnails/liliya_khado_{thumb,cover}.jpg`, `assets/posters/liliya_khado_whatsapp_plate.jpg`: Liliya Mota pit story, 26 Dec 2026
+
+## Ghodavadi Nes (Gir Gadhada) lion cubs case, part 2, 26 Dec 2026
+- Long video: https://youtu.be/dazJWSfJcN0 ; part 1: https://youtu.be/LKhI2TKxIBc ; reporter Rajak Naya (Gir Somnath). Bail decision due Monday 28 Dec (part 3). Accused, not convicted: keep the word "આરોપી"; surname is Ratadiya (રાતડીયા), not Bharwad
+- `videos/2026-12-26-ghodavadi-bhag2/`: 16:9 (132 s), 11 s Short, 10 s Instagram; `assets/thumbnails/ghodavadi_bhag2_*`, `assets/posters/ghodavadi_bhag2_whatsapp_plate.jpg`
+- `tools/ghodavadi_bhag2/`: builder (`k.py 169|yt|ig`, `thumb.py`); reusable: calendar with stamp, case-step cards, question and answer bubbles, phone with REC, chair vs common man
