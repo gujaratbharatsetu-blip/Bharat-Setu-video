@@ -359,3 +359,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/jafrabad_lokdayro_*`, `assets/posters/jafrabad_lokdayro_whatsapp_plate.jpg`; reporter Rasid Sumra (Amreli district reporter)
 - `tools/jafrabad_lokdayro/`: builder (`build.py 169`, `short10.py yt`, `thumb.py`): three-clip split for tall footage, RBI note with ban ring, 84 lamps, building rising floor by floor. Long video: https://youtu.be/isSbO495qg8
 - **CHANNEL TUNE (chosen by the owner, 26 Dec 2026):** `assets/brand/BharatSetu_Dhun_Vansali.mp3` (flute, 3.4 s). Used in the app with notifications; made by `tools/tune/tunes.py` (number 7).
+
+## Jetpur (Navagadh) Atul Gohil heart attack, 26 Dec 2026
+- `assets/music/sad_bansuri_tanpura_75s.mp3`: original sad flute and tanpura bed, 75 s, made in code (`tools/jetpur_atul_gohil/music.py`, 0 credits); reuse for any sad or memorial story
+- `assets/thumbnails/jetpur_atul_gohil_*`, `assets/posters/jetpur_atul_gohil_whatsapp_plate.jpg`, `assets/people/atul_gohil_jetpur_cutout.png` (deceased: use only for this story); reporter Chirag Solanki, Jetpur
+- `tools/jetpur_atul_gohil/`: builder with original logo, ECG and heart graphic, 108 card, garlanded tribute; `short.py` = YouTube Short with the new ending (question card, thumbnail, red pill, curved arrow to the link, own closing line `end.mp3`), `ig.py` = Instagram ending
+- `videos/2026-12-26-jetpur-atul-gohil/`: 16:9 (63 s), 10 s Short, 9.5 s Instagram. Long video: https://youtu.be/yMxOacWmSoI
