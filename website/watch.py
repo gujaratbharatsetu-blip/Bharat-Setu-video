@@ -22,14 +22,13 @@ def weather(fire):
 def yards(fire):
     """The market yards' prices, at most every half hour. When the data cannot be read, the last prices stay, each with its own date."""
     global tried
-    if time.time()-tried<1500 or not __import__('os').environ.get('MANDI_KEY'): return
-    tried=time.time()
+    if time.time()-tried<600 or not __import__('os').environ.get('MANDI_KEY'): return
     try: f=call(f'{DB}/poll/mandi',fire)['fields']; at=int(f['at']['integerValue']); old=json.loads(f['j']['stringValue'])
     except urllib.error.HTTPError as e:
         if e.code!=404: raise
         at,old=0,{}
     if time.time()-at<1700: return
-    new,out,un=mandi.fetch(old); j=json.dumps(new,ensure_ascii=False,separators=(',',':'))
+    tried=time.time(); new,out,un=mandi.fetch(old); j=json.dumps(new,ensure_ascii=False,separators=(',',':'))
     call(f'{DB}/poll/mandi',fire,'PATCH',{'fields':{'at':{'integerValue':str(int(time.time()))},'j':{'stringValue':j}}})
     d=[v['d'] for v in new['y'].values()]; print(ist().strftime('%H:%M'),'market yards',{k:d.count(k) for k in sorted(set(d))},'left out',len(out),'unknown',sorted(un),flush=True)
 tried=0
