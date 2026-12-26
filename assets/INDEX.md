@@ -406,3 +406,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-26-mahuva-akasmat/`: 16:9 (75 s), 10 s Short, 10 s Instagram. Long video: https://youtu.be/vH_W_YMB9Ko
 - `assets/thumbnails/mahuva_akasmat_*`, `assets/posters/mahuva_akasmat_whatsapp_plate.jpg`; reporter Abbas Ravjani, Mahuva taluka reporter
 - `tools/mahuva_akasmat/`: real-footage-only builder (user asked for no cartoons), two-panel split for tall night clips, rear number-plate blur by keyframes; `short.py yt|ig`. Original logo (death story)
+- `videos/2026-12-26-rajula-ganjo/`: 16:9 (83 s), 12 s Short, 11 s Instagram. Long video: https://youtu.be/EC1g5L9KnZ4
