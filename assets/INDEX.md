@@ -382,3 +382,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Morzar (Dhari, Amreli) two lions on CCTV, 26 Dec 2026
 - `assets/thumbnails/morzar_sinh_*`, `assets/posters/morzar_sinh_whatsapp_plate.jpg`; credit "ભારત સેતુ ન્યૂઝ ડેસ્ક" (owner asked for no reporter name)
 - `tools/morzar_sinh/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: numbered tracking rings, pixelated "?" mystery mask, 394/497 lion split bar, 891 counter
+- `assets/thumbnails/liliya_khado_{thumb,cover}.jpg`, `assets/posters/liliya_khado_whatsapp_plate.jpg`: Liliya Mota pit story, 26 Dec 2026
