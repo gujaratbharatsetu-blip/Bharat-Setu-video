@@ -427,3 +427,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Dwarka SP photos (given by the user, 26 Dec 2026)
 - `assets/people/jayrajsinh_vala_sp_dwarka_uniform.jpg`: Jayrajsinh Vala IPS, uniform, name plate visible (499x615); use this one in news
 - `assets/people/jayrajsinh_vala_sp_dwarka_tea.jpg`: same officer per the user, holding a tea cup (400x400); not for complaint stories
+
+## Morari Bapu photos (given by the user, 26 Dec 2026)
+- `assets/people/morari_bapu_portrait.jpg`: calm portrait, best for news cards
+- `assets/people/morari_bapu_speaking.jpg`: speaking, hand raised
+- `assets/people/morari_bapu_katha_smiling.jpg`: at katha, smiling
