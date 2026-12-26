@@ -17,13 +17,18 @@ def intro(p):
     r=fr(RP+'assets/brand/BharatSetu_RedIntro_16x9.mp4');v=fr(p);n=len(r)
     s=[np.abs(v[i:i+n]-r).mean() for i in range(max(1,len(v)-n))];i=int(np.argmin(s))
     return (i/10,i/10+n/10) if s[i]<8 else None
+GJ=dict(zip('કખગઘચછજઝટઠડઢણતથદધનપફબભમયરલવશષસહળ','k kh g gh ch chh j z t th d dh n t th d dh n p f b bh m y r l v sh sh s h l'.split()))
+def sk(w):return re.sub(r'(.)\1+',r'\1',re.sub('h','',re.sub('[aeiou]','',w.lower().replace('w','v').replace('ph','f').replace('x','ks'))))
+def gsk(w):return sk(''.join(GJ.get(c,'') for c in w))
 def find(v):
     """the video file in the repository: same length, and a word of its title in its path"""
     sh('git','-C',RP,'fetch','-q','--depth','1','origin','main')
     fs=[x for x in sh('git','-C',RP,'ls-tree','-r','--name-only','FETCH_HEAD').stdout.split('\n') if re.search(r'(16x9|long)[^/]*\.mp4$',x,re.I) and re.match(r'(videos/20\d\d-|[^/]+$)',x)]
     w={z for z in re.findall('[a-z]{4,}',v['t'].lower()) if z not in('news','viral','video','gujarat','shorts','bharat','setu')}
+    gw={z for z in map(gsk,re.findall('[\u0A80-\u0AFF]+',v['t'])) if len(z)>=3}
+    score=lambda x:len([z for z in w if z in x.lower()])+2*len(gw&{sk(q) for q in re.findall('[a-z]{4,}',x.lower())})
     days=sorted({x.split('/')[1][:10] for x in fs if x.startswith('videos/')})[-3:]
-    c=[(len([z for z in w if z in x.lower()]),x) for x in fs if '/' not in x or x.split('/')[1][:10] in days]
+    c=[(score(x),x) for x in fs if '/' not in x or x.split('/')[1][:10] in days]
     for n,x in sorted(c,reverse=True):
         if not n:break
         if '/' not in x and n<2:continue
@@ -34,60 +39,88 @@ def heads(v):
     a,b=(m.group(1),m.group(2)) if m else (g,'')
     return a.strip(),(b.strip(' ,|') or ', '.join(v.get('d') or []) or 'ભારત સેતુ ન્યૂઝ')
 TOWNS={'રાજકોટ':'ધોરાજી જેતપુર ઉપલેટા ગોંડલ જસદણ જામકંડોરણા લોધિકા પડધરી વીંછિયા જેતલસર વીરપુર','અમરેલી':'રાજુલા જાફરાબાદ સાવરકુંડલા ધારી બાબરા લાઠી લીલીયા બગસરા ખાંભા કુંકાવાવ શિયાળબેટ ટીંબી વીજપડી','ગીર સોમનાથ':'વેરાવળ સોમનાથ કોડીનાર ઉના તાલાલા સૂત્રાપાડા જસાધાર વેળાકોટ','જૂનાગઢ':'વિસાવદર કેશોદ માંગરોળ માણાવદર મેંદરડા ભેંસાણ વંથલી','ભાવનગર':'મહુવા પાલીતાણા તળાજા ગારિયાધાર બગદાણા','જામનગર':'ધ્રોલ જામજોધપુર','મોરબી':'વાંકાનેર ટંકારા હળવદ','સુરત':'બારડોલી ઓલપાડ કામરેજ','અમદાવાદ':'ધોળકા સાણંદ વિરમગામ'}
+EN=dict(Dhoraji='ધોરાજી',Jetpur='જેતપુર',Upleta='ઉપલેટા',Gondal='ગોંડલ',Jasdan='જસદણ',Rajula='રાજુલા',Jafrabad='જાફરાબાદ',Savarkundla='સાવરકુંડલા',Dhari='ધારી',Babra='બાબરા',Lathi='લાઠી',Liliya='લીલીયા',Bagasara='બગસરા',Khambha='ખાંભા',Veraval='વેરાવળ',Kodinar='કોડીનાર',Una='ઉના',Talala='તાલાલા',Mahuva='મહુવા',Palitana='પાલીતાણા',Talaja='તળાજા',Gariadhar='ગારિયાધાર',Keshod='કેશોદ',Mangrol='માંગરોળ')
 def place(v):
     """town named in the title (or the district), and the district"""
     d=(v.get('d') or [''])[0];g=v['t'].split('#')[0]
     for w in TOWNS.get(d,'').split():
         if w in g:return w,d
+    for e,w in EN.items():
+        if re.search(r'\b'+e+r'\b',g):return w,d
     return (d or 'ગુજરાત'),''
+def cut_ok():return time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-48*3600))   # nothing older than two days
+def load():return json.load(open(PUB+'/tv/stories.json'))
+def slots(st):return [x for s in st for x in s['pre']+[s['k']]]
+def src(p):
+    if not os.path.exists(RP+p):sh('git','-C',RP,'checkout','FETCH_HEAD','--',p)
+    return RP+p
+def want(st,i):return [st[(i+j)%len(st)]['k'] for j in(1,2,3)]
+def draw(st,i):
+    """renders story i with the right coming stories"""
+    s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0;j=i
+    for _ in n:
+        j=(j+1)%len(st);t+=7*len(st[j]['pre']);g.append(t);t+=st[j]['to']-st[j]['ss']
+    ticker([(x['pl'],x['a'],x['b']) for x in st])
+    story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g)
+    return n,[x['k'] for x in st]
 def make(v,p):
-    k=re.sub(r'\W','_',v['id']);a,b=heads(v);D=dur(p);c=intro(p);pl,di=place(v);o=[]
-    meta=json.load(open(PUB+'/tv/meta.json'));secs=json.load(open(PUB+'/tv/secs.json'))
+    k=re.sub(r'\W','_',v['id']);a,b=heads(v);D=dur(p);c=intro(p);pl,di=place(v)
     a=re.sub('^'+pl+r'\s*[:,]\s*','',a);b=re.sub(r'^[\s,|]*'+pl+r'[\s,|]*$','',b) or (pl+(', જિ. '+di if di else ''))
-    vo=[HERE+f'voice/{x}.mp3' for x in (pl,di,'all') if x and os.path.exists(HERE+f'voice/{x}.mp3')]
-    splash('b_'+k,pl,di,a,vo[0] if vo else None);o.append(f'b_{k}.ts')
-    if c and 3<c[0]<14:render(f'n_{k}_h',p,0,c[0]-.05,'હમણાં જ',[(a,RED),(b,GR)],['p0.png','p1.png'],0);o.append(f'n_{k}_h.ts')
-    ss=c[1] if c and c[0]>3 else 0
-    l=[x[:-3] for x in open(PUB+'/list2.txt').read().split()];nx=[];g=[];t=0
-    for x in l+l:
-        if x in meta and len(nx)<3:nx.append(meta[x][:3]+meta[x][4:5]);g.append(t);pf=pf if len(nx)>1 else PUB+'/tv/'+meta[x][3]
-        t+=secs.get(x,8)
-    story('t_'+k,p,ss,D-5.35,'બ્રેકિંગ ન્યૂઝ',a,b,nx,v.get('b'),pf,0,gaps=g);o.append(f't_{k}.ts')
-    pip(p,ss+3,OUT+k+'.mp4');NEWMETA['t_'+k]=[pl+(', '+di if di else ''),a,b,f'pip/{k}.mp4',v.get('b')]
-    NEWSECS.update({'t_'+k:D-5.35-ss,'b_'+k:7});return o
-NEWMETA={};NEWSECS={}
-def git(*a):return sh('git','-C',PUB,*a)
-def publish(names,vid):
+    vo=[HERE+f'voice/{x}.mp3' for x in (di,pl,'all') if x and os.path.exists(HERE+f'voice/{x}.mp3')]
+    splash('b_'+k,pl,di,a,vo[0] if vo else None)
+    ss=round(c[1],2) if c and c[0]>3 else 0
+    pip(p,ss+3,OUT+k+'.mp4');sh('cp',OUT+k+'.mp4',PUB+f'/tv/pip/{k}.mp4')
+    s=dict(k='t_'+k,pre=['b_'+k],src=p.replace(RP,''),h=0,ss=ss,to=round(D-5.35,2),a=a,b=b,pl=pl+(', '+di if di else ''),rep=v.get('b'),p=v['p'],pip=f'pip/{k}.mp4',lab='બ્રેકિંગ ન્યૂઝ')
+    st=[s]+load();s['nx'],s['tk']=draw(st,0);return s
+def save(change,files,msg):
+    """applies change(stories) to the newest state and pushes it with the files"""
+    keep={f:open(PUB+'/tv/pip/'+f,'rb').read() for f in os.listdir(PUB+'/tv/pip')}
     for t in range(6):
         git('fetch','-q','origin','live-bulletin');git('reset','-q','--hard','origin/live-bulletin')
-        for n in names:sh('cp',S+n,PUB+'/'+n)
-        for n in os.listdir(OUT):
-            if n.endswith('.mp4'):sh('cp',OUT+n,PUB+'/tv/pip/'+n)
-        for fn,ad in(('meta',NEWMETA),('secs',NEWSECS)):
-            q=json.load(open(PUB+f'/tv/{fn}.json'));q.update(ad);json.dump(q,open(PUB+f'/tv/{fn}.json','w'),ensure_ascii=False)
-        l=[x for x in open(PUB+'/list2.txt').read().split() if x not in names]
-        # the splash and the short highlight come back once more later in the round
-        again=[]
-        for n in names[:-1]:
-            m=n[:-3]+'_2.ts';sh('cp',S+n,PUB+'/'+m);again.append(m)
-        while sum(x[:2]=='t_' for x in l)>34:   # keep the bulletin fresh: the oldest story leaves
-            l=l[:max(i for i,x in enumerate(l) if x[:2]=='t_')]
-        open(PUB+'/list2.txt','w').write('\n'.join(names+l+again)+'\n')
-        open(PUB+'/tv/done.txt','a').write(vid+'\n')
-        git('add','--sparse','-A');git('commit','-qm','New story in the live: '+vid)
+        for f,d in keep.items():
+            if not os.path.exists(PUB+'/tv/pip/'+f):open(PUB+'/tv/pip/'+f,'wb').write(d)
+        for n in files:sh('cp',S+n+'.ts',PUB+'/'+n+'.ts')
+        st=change(load());json.dump(st,open(PUB+'/tv/stories.json','w'),ensure_ascii=False,indent=0)
+        open(PUB+'/list2.txt','w').write('\n'.join(x+'.ts' for x in slots(st))+'\n')
+        git('add','--sparse','-A');git('commit','-qm',msg)
         if git('push','-q','origin','HEAD:live-bulletin').returncode==0:return True
         time.sleep(5)
+def tidy(st):
+    c=cut_ok();h=time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-8*3600));o=[dict(s) for s in st if s['p']>=c]
+    if len(o)<8:o=[dict(s) for s in sorted(st,key=lambda s:s['p'],reverse=True)[:8]]   # never an empty bulletin
+    for s in o:
+        if s['p']<h:s['pre']=[]          # the full-screen splash is only for fresh news
+    return o
+def refresh():
+    """one story whose side panel, label or ticker is out of date is drawn again"""
+    st=load();ks={s['k'] for s in st};h=time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-24*3600))
+    for i,s in enumerate(st):
+        lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or s['lab'][0]=='બ') else 'મોટા સમાચાર'
+        if s['nx']!=want(st,i) or s['lab']!=lab or len(set(s['tk'])-ks)>3:
+            s['lab']=lab;n,tk=draw(st,i)
+            def ch(z):
+                for q in z:
+                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk)
+                return z
+            save(ch,[s['k']],'Redrawn '+s['k']);print('redrawn',s['k'],flush=True);return True
+def git(*a):return sh('git','-C',PUB,*a)
 def main():
     sh('git','-C',PUB,'pull','-q');G_=OUT+'g';os.makedirs(G_,exist_ok=True);os.makedirs(OUT+'s',exist_ok=True)
     sh('sh','-c',f'cp {PUB}/tv/g/* {G_}/')
     T_END=time.time()+5.4*3600
     while time.time()<T_END and time.time()<int(re.sub(r'\D','',get(RAW+'live-bulletin/stop_at.txt')) or 0)-240:
         try:
-            done=open(PUB+'/tv/done.txt').read().split()
-            for v in json.loads(get(RAW+'gh-pages/videos.json')):
-                if v.get('s') or v['id'] in done or v['p']<SINCE:continue
+            git('pull','-q')
+            if slots(tidy(load()))!=slots(load()):save(tidy,[],'Old stories leave the live')
+            done=open(PUB+'/tv/done.txt').read().split();new=[v for v in json.loads(get(RAW+'gh-pages/videos.json')) if not v.get('s') and v['id'] not in done and v['p']>=SINCE]
+            for v in sorted(new,key=lambda v:v['p']):
                 p=find(v);print(v['id'],v['t'],p,flush=True)
-                if p and publish(make(v,p),v['id']):print('IN LIVE',flush=True)
+                if not p:continue
+                s=make(v,p)
+                def add(z):
+                    open(PUB+'/tv/done.txt','a').write(v['id']+'\n');return [s]+[q for q in z if q['k']!=s['k']]
+                if save(add,s['pre']+[s['k']],'New story in the live: '+v['id']):print('IN LIVE',flush=True)
+            if refresh():continue
         except Exception as e:print('again later:',repr(e)[:300],flush=True)
-        time.sleep(90)
+        time.sleep(60)
 if __name__=='__main__':main()
