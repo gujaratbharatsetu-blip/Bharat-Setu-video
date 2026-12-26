@@ -35,7 +35,7 @@ def ez(x):x=min(1,max(0,x));return 1-(1-x)**3
 def sm(x):x=min(1,max(0,x));return x*x*(3-2*x)
 def splash(name,place,dist,a,voice,src=None,ss=0,stills=None):
     v0=2.35;vd=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',voice]))
-    v1=v0+vd;T=round((v1+3.3)*30)/30;alarm(G+'alarm.wav',T,v0,v1);N=int(round(T*30))
+    v1=v0+vd;T=round((v1+(3.3 if src else 1.4))*30)/30;alarm(G+'alarm.wav',T,v0,v1);N=int(round(T*30))
     di=dist if dist in PL else place if place in PL else None
     m0=mapim((196,201,214));m1=mapim((206,210,221),(di,) if di else tuple(PL),di)
     seq=[mapim((196,201,214),(n,)) for n in np.random.default_rng(5).permutation([n for n in PL if n!=di])[:7]]
@@ -90,7 +90,6 @@ def splash(name,place,dist,a,voice,src=None,ss=0,stills=None):
             q=(t-(v1-.13))/.5
             if t>=v1+.12:put(fr,HL,0,1080-350*ez((t-v1-.3)/.28))
             if 0<q<1:put(fr,WP,W-q*(W+1560),0)
-        else:put(fr,HL,0,1080-350*ez((t-v1)/.28))
         return fr
     if stills:
         for z in stills:Image.fromarray(frame(int(z*30))).save(f'/tmp/s_{z}.jpg')

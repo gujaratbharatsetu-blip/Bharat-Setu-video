@@ -4,15 +4,10 @@ b_ROU6_Jze4RY.ts
 t_ROU6_Jze4RY.ts
 b_dazJWSfJcN0.ts
 t_dazJWSfJcN0.ts
-b_02LMpKsMRqM.ts
 t_02LMpKsMRqM.ts
-b_tmvZk_EddtU.ts
 t_tmvZk_EddtU.ts
-b_UTbGdNnZRKs.ts
 t_UTbGdNnZRKs.ts
-b_vyo.ts
 t_vyo.ts
-b_kachro.ts
 t_kachro.ts
 t_ig.ts
 t_dipdo.ts
