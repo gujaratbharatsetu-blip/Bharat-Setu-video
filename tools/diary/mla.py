@@ -89,6 +89,6 @@ def rows(ministers):
         o[i]={'a':v,'w':y,'k':int(q[1]) if q else 0,**({'q':what(q[2],q[3])} if q else {}),**({'x':X[s]} if s in X else {}),'s':'ADR, ડિસેમ્બર 2026'}
         if s in d: o[i].update(g=int(d[s][1]),d=int(d[s][2]),e=E[d[s][3]])
         else: miss.append(s)
-        if s=='Shehra': o[i].pop('q'); o[i]['c']=['ADR ના ડિસેમ્બર 2026ના રિપોર્ટમાં આ સોગંદનામું સ્પષ્ટ ન હોવાથી ગણાયું નથી, એટલે કેસની વિગત અહીં મૂકી નથી.']; o[i]['s']='ADR, 2022'
+        if s=='Shehra': o[i].pop('q'); o[i]['c']=['ADR ના ડિસેમ્બર 2026ના રિપોર્ટમાં આ સોગંદનામું સ્પષ્ટ ન હોવાથી ગણાયું નથી, એટલે કેસની વિગત અહીં મૂકી નથી.']; o[i]['s']='ADR, 2022'; o[i]['g']=72 # born 1 June 1950 (PRS gives the same age)
     print('without age and education:',miss)
     return o
