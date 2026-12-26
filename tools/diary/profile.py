@@ -1,7 +1,7 @@
 """Life sketches for the leaders' pages (diary.json, key b). Run after build.py.
 Assets, debts, education, age and cases: the leaders' own affidavits, as published by ADR (22 Oct 2025, all 26 ministers).
 Departments: DeshGujarat, 17 Oct 2025. Elections won: the winners' lists of 2002, 2007, 2012, 2017 and 2022 and the by-elections.
-Only figures that stand in those sources go in. Line: id|age|education|assets|debts|yearly income|affidavit year|elections won since 2002|departments"""
+Only figures that stand in those sources go in. The other MLAs: mla.py. Line: id|age|education|assets|debts|yearly income|affidavit year|elections won since 2002|departments"""
 import json,os
 P='''m78|32|G+|973559222|0|620022|2022|2022|પ્રાથમિક, માધ્યમિક અને પ્રૌઢ શિક્ષણ
 m103|61|D|535208999|89317000|5880006|2022|2002 ઘોઘા, 2007 ઘોઘા, 2012, 2017, 2022|મત્સ્યોદ્યોગ
@@ -43,4 +43,5 @@ if __name__=='__main__':
         i,g,e,a,d,y,w,h,o=l.split('|'); b[i]={'g':int(g),'e':E[e],'a':int(a),'d':int(d),'y':int(y),'w':int(w),'h':h.split(', '),'o':o,'k':N.get(i,0),**({'c':C[i]} if i in C else {})}
     mins={m['i'] for m in j['m'] if 'મંત્રી' in m.get('r','')}; assert set(b)==mins,(set(b)^mins); assert set(N)==set(C) and sum(N.values())==10
     avg=sum(x['a'] for x in b.values())/26/1e7; print('average crore',avg,'crorepatis',sum(x['a']>=1e7 for x in b.values()),'with debts',sum(x['d']>0 for x in b.values())); assert int(avg*100)==1112 and sum(x['a']>=1e7 for x in b.values())==23 and sum(x['d']>0 for x in b.values())==18 # the three totals ADR gives
+    from mla import rows; b.update(rows(set(b))); print('pages with affidavit figures',len(b))
     j['b']=b; json.dump(j,open(f,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
