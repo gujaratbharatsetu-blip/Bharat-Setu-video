@@ -66,7 +66,7 @@ def draw(st,i):
     """renders story i with the right coming stories"""
     s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0;j=i
     for _ in n:
-        j=(j+1)%len(st);t+=7*len(st[j]['pre']);g.append(t);t+=st[j]['to']-st[j]['ss']
+        j=(j+1)%len(st);t+=9*len(st[j]['pre']);g.append(t);t+=st[j]['to']-st[j]['ss']
     ticker([(x['pl'],x['a'],x['b']) for x in st])
     story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g)
     return n,[x['k'] for x in st]
