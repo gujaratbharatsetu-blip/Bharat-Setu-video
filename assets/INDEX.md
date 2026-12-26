@@ -444,3 +444,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Dwarka temple rule, question to the SP, 27 Dec 2026
 - `assets/people/morari_bapu_cutout.png`, `kirtidan_gadhvi_cutout.png`, `rahulbhai_dwarka_cutout.png`; `assets/thumbnails/dwarka_sp_savaal_16x9.jpg`
 - `tools/dwarka_sp_savaal/`: builder (`k.py 169|yt|ig`), `voice.mp3`; reusable: moving/stopped clock, studio cards with cut-outs, side panel for vertical clips, original logo
+
+## Dhoraji Good Governance Day, 27 Dec 2026
+- `assets/people/atal_bihari_vajpayee_garland_portrait.jpg`: framed portrait with garland, from our own footage; `assets/places/dhoraji_bjp_karyalay.jpg`: Dhoraji city BJP office front
+- `assets/thumbnails/dhoraji_sushasan_*`, `assets/posters/dhoraji_sushasan_whatsapp_plate.jpg`; reporter Nayan Ravrani, Rajkot district reporter
+- `tools/dhoraji_sushasan/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate); reusable: three-point checklist, growing chair and shrinking man, two-side question card
