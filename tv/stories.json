@@ -312,11 +312,12 @@
 "pip": "pip/dazJWSfJcN0.mp4",
 "lab": "બ્રેકિંગ ન્યૂઝ",
 "nx": [
-"t_02LMpKsMRqM",
-"t_tmvZk_EddtU",
-"t_UTbGdNnZRKs"
+"t_VzU_IPExQxM",
+"t_EC1g5L9KnZ4",
+"t_vH_W_YMB9Ko"
 ],
 "tk": [
+"t_VzU_IPExQxM",
 "t_EC1g5L9KnZ4",
 "t_vH_W_YMB9Ko",
 "t_SdehxzGYcjk",
@@ -327,12 +328,10 @@
 "t_UTbGdNnZRKs",
 "t_vyo",
 "t_kachro",
-"t_ig",
 "t_dipdo",
 "t_velakot",
 "t_settlement",
 "t_patang",
-"t_ladi",
 "t_battery",
 "t_putlu",
 "t_akhilesh",
@@ -341,20 +340,10 @@
 "t_bagdana",
 "t_atul",
 "t_choki",
-"t_babra",
-"t_jafpani",
-"t_bhayavadar",
-"t_manthan",
-"t_hadka",
-"t_khada",
-"t_netra",
-"t_dungar",
-"t_shiyalbet",
-"t_panchvati",
-"t_ajidem"
+"t_bhayavadar"
 ],
-"top": false,
-"no": 7
+"top": true,
+"no": null
 },
 {
 "k": "t_02LMpKsMRqM",
