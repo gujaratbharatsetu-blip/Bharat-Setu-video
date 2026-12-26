@@ -1,0 +1,23 @@
+src=open("/home/claude/repo/tools/ajidem_settlement/thumb.py").read();exec(src.split('man=Image.open')[0].replace('"રાજકોટ";f,g,k','"પત્રકાર";f,g,k'))
+exec(src[src.index("def put("):src.index("def circ(")])
+def tx(d): return lambda x,y,s,f,c,an="lm":d.text((x,y),s,font=f,fill=c,anchor=an,stroke_width=12,stroke_fill="white")
+FI=Image.open("s3.png").convert("RGB");MK=Image.open("mk.png")
+def fire(w,h,cx=.5,cy=.3,z=1.):
+    W0,H0=FI.size;H0=int(H0*.7);k=max(w/W0,h/H0)*z;cw,ch=w/k,h/k;x=min(max(0,cx*W0-cw/2),W0-cw);y=min(max(0,cy*FI.size[1]-ch/2),H0-ch);return en(FI.crop((int(x),int(y),int(x+cw),int(y+ch))).resize((w,h),Image.LANCZOS),1.04)
+def nm(d,cx,y,s,r,fs):
+    f,g_=F(fs),F(fs*.7,0);w=max(d.textlength(s,f),d.textlength(r,g_))+46;h=fs*2.4;d.rounded_rectangle((cx-w/2,y,cx+w/2,y+h),12,fill="white",outline=(205,205,210),width=3);d.rectangle((cx-w/2,y+8,cx-w/2+9,y+h-8),fill=RED);d.text((cx+4,y+h*.34),s,font=f,fill=RED,anchor="mm");d.text((cx+4,y+h*.75),r,font=g_,fill=DK,anchor="mm")
+W,H=1920,1080;im=Image.new("RGB",(W,H),"white");im.paste(fire(1240,H,.45,.3),(680,0));m=np.zeros((H,W),np.uint8);m[:]=np.clip((1000-np.arange(W))/230,0,1)*255;im.paste((255,255,255),mask=Image.fromarray(m))
+put(im,MK,770,900,H-770);logo(im,330,-20,14);d=ImageDraw.Draw(im);t=tx(d)
+t(50,150,"ધોરાજી",F(200),RED);t(56,290,"જિ. રાજકોટ",F(62,0),DK);s="આ કચરો છે";t(50,450,s,fit(d,s,150,840),DK);s="કે સોનું?";t(50,640,s,fit(d,s,230,860),RED);s="₹32 લાખનો હિસાબ ક્યાં?";t(56,815,s,fit(d,s,96,900),DK);rep(d,56,910);nm(d,1475,935,"ધાર્મિક માથુકિયા","AAP નેતાનો આક્ષેપ",46);im.save("1_YouTube_Long_Thumbnail_Dhoraji_Kachro.jpg",quality=93)
+def bott(im,a,b): fd=Image.new("L",(W,H));fd.paste(Image.linear_gradient("L").resize((W,b-a)),(0,a));ImageDraw.Draw(fd).rectangle((0,b,W,H),fill=255);im.paste((255,255,255),mask=fd)
+W,H=1080,1920;im=Image.new("RGB",(W,H),"white");im.paste(fire(W,1330,.42,.3),(0,0));put(im,MK,740,-20,560);bott(im,1190,1290)
+logo(im,300,-26,200);d=ImageDraw.Draw(im);t=tx(d);t(40,290,"ધોરાજી",F(190),RED);t(46,425,"જિ. રાજકોટ",F(60,0),DK);nm(d,540,1160,"ધાર્મિક માથુકિયા","AAP નેતાનો આક્ષેપ",46)
+s="આ કચરો છે";t(W/2,1375,s,fit(d,s,120,W-90),DK,"mm");s="કે સોનું?";t(W/2,1530,s,fit(d,s,210,W-80),RED,"mm");s="₹32 લાખનો હિસાબ ક્યાં?";t(W/2,1665,s,fit(d,s,82,W-110),DK,"mm");rep(d,W/2,1735,1,.95);im.save("cover.jpg",quality=93)
+im=Image.new("RGB",(W,H),"white");d=ImageDraw.Draw(im);d.rectangle((0,0,W,16),fill=RED);logo(im,350,365,36);p=fire(1000,640,.35,.3);put(p,MK,560,240,80);m=Image.new("L",p.size);ImageDraw.Draw(m).rounded_rectangle((0,0,999,639),26,fill=255);im.paste(p,(40,390),m);d=ImageDraw.Draw(im);pill(d,60,352,78,"ધોરાજી, જિ. રાજકોટ",F(44,0));nm(d,655,945,"ધાર્મિક માથુકિયા","AAP નેતાનો આક્ષેપ",44)
+s="આ કચરો છે";d.text((W/2,1140),s,font=fit(d,s,105,W-90),fill=DK,anchor="mm");s="કે સોનું?";d.text((W/2,1285),s,font=fit(d,s,190,W-90),fill=RED,anchor="mm")
+for i,s in enumerate(["કચરાના નિકાલ માટે ₹32 લાખની દરખાસ્ત","દાવો 8,000 ટન, કોંગ્રેસનો આક્ષેપ: માત્ર 25-30 ટન","વિજિલન્સ તપાસની માંગ ઊઠી"]):
+    y=1430+i*76;d.ellipse((70,y-11,92,y+11),fill=RED);d.text((116,y+3),s,font=fit(d,s,50,W-170,0),fill=GR,anchor="lm")
+rep(d,W/2,1645,1,.95);d.rectangle((0,H-120,W,H),fill=RED);s="પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ";d.text((W/2,H-58),s,font=fit(d,s,50,W-80,0),fill="white",anchor="mm");im.save("4_WhatsApp_Plate_Dhoraji_Kachro.jpg",quality=94)
+o=Image.new("RGB",(2030,700))
+for n,x,s in(("1_YouTube_Long_Thumbnail_Dhoraji_Kachro.jpg",0,(1220,686)),("cover.jpg",1232,(393,700)),("4_WhatsApp_Plate_Dhoraji_Kachro.jpg",1635,(393,700))): o.paste(Image.open(n).resize(s,Image.LANCZOS),(x,0))
+o.save("tt.jpg",quality=92)

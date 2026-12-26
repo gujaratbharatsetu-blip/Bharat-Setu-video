@@ -365,3 +365,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/jetpur_atul_gohil_*`, `assets/posters/jetpur_atul_gohil_whatsapp_plate.jpg`, `assets/people/atul_gohil_jetpur_cutout.png` (deceased: use only for this story); reporter Chirag Solanki, Jetpur
 - `tools/jetpur_atul_gohil/`: builder with original logo, ECG and heart graphic, 108 card, garlanded tribute; `short.py` = YouTube Short with the new ending (question card, thumbnail, red pill, curved arrow to the link, own closing line `end.mp3`), `ig.py` = Instagram ending
 - `videos/2026-12-26-jetpur-atul-gohil/`: 16:9 (63 s), 10 s Short, 9.5 s Instagram. Long video: https://youtu.be/yMxOacWmSoI
+
+## Dhoraji municipality garbage, Rs 32 lakh proposal, 26 Dec 2026 (part 2 of the 19 Dec story, https://www.youtube.com/watch?v=wehPgEesdT4)
+- `assets/thumbnails/dhoraji_kachro_bhag2_*`, `assets/posters/dhoraji_kachro_bhag2_whatsapp_plate.jpg`; reporter Nayan Ravrani (પત્રકાર)
+- `assets/people/dharmik_mathukiya_cutout.png` (AAP leader), `assets/people/vitthal_hirpara_dhoraji_cutout.png` (former BJP city minister, Dhoraji): backgrounds removed, photos from user. Photo captioned "Dinesh K Vohra - News Time" was NOT used: not confirmed as the Dhoraji Congress president Dinesh Vora
+- `tools/dhoraji_kachro_bhag2/`: builder (`build.py st|go`, `short.py yt|ig`, `thumb.py`), `voice.mp3`; reusable graphics: rupee counter, municipal register, general meeting hands, balance scale, garbage = gold, blank answer form
