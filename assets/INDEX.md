@@ -395,4 +395,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Babarkot (Jafrabad, Amreli) lion teased with a stick, 26 Dec 2026
 - `assets/thumbnails/babarkot_sinh_*`, `assets/posters/babarkot_sinh_whatsapp_plate.jpg`; reporter Rasid Sumra (રિપોર્ટર, અમરેલી). The man in the clip is unidentified: use only for this story
+- `videos/2026-12-26-babarkot-sinh/`: 16:9 (89 s), 12 s Short, 10 s Instagram. Long video: https://youtu.be/SdehxzGYcjk
 - `tools/babarkot_sinh/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: phone with REC and hearts, "this or that" card, 3-step case card, 1 to 7 years counter. Map pin for Jafrabad coast is (692,896)
