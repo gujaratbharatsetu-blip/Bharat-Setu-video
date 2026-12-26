@@ -72,7 +72,7 @@ def publish(names,vid):
             m=n[:-3]+'_2.ts';sh('cp',S+n,PUB+'/'+m);again.append(m)
         while sum(x[:2]=='t_' for x in l)>34:   # keep the bulletin fresh: the oldest story leaves
             l=l[:max(i for i,x in enumerate(l) if x[:2]=='t_')]
-        open(PUB+'/list2.txt','w').write('\n'.join(names+l[:14]+again+l[14:])+'\n')
+        open(PUB+'/list2.txt','w').write('\n'.join(names+l+again)+'\n')
         open(PUB+'/tv/done.txt','a').write(vid+'\n')
         git('add','--sparse','-A');git('commit','-qm','New story in the live: '+vid)
         if git('push','-q','origin','HEAD:live-bulletin').returncode==0:return True
