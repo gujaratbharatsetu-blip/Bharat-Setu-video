@@ -1,5 +1,5 @@
 """Puts each new long video of the YouTube channel into the running live bulletin, until stop_at.txt."""
-import json,os,re,subprocess,sys,time,urllib.request
+import calendar,json,os,re,subprocess,sys,time,urllib.request
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from slot import *
@@ -93,13 +93,19 @@ def want(st,i):
         if st[i]['k'] in k:
             n=k[k.index(st[i]['k'])+1:][:3];return n if len(n)==3 else None
 def others(st,i):return [s['k'] for s in groups(st)[0] if s['k']!=st[i]['k']][:3]
+MON='જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઓગસ્ટ સપ્ટેમ્બર ઓક્ટોબર નવેમ્બર ડિસેમ્બર'.split()
+def ist(p):return time.gmtime(calendar.timegm(time.strptime(p,'%Y-%m-%dT%H:%M'))+19800)
+def number(st,s):
+    """place of a story among those of its own day, the first of the day being 1; only for today's"""
+    d=ist(s['p'])[:3]
+    return sum(1 for x in st if ist(x['p'])[:3]==d and x['p']<=s['p']) if d==time.gmtime(time.time()+19800)[:3] else None
 def draw(st,i):
     """renders story i with the right coming stories"""
     s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0
     for k in n or []:t+=8.6*len(by[k]['pre']);g.append(t);t+=by[k]['to']-by[k]['ss']
     s['top']=not n;n=n or others(st,i)
     ticker([(x['pl'],x['a'],x['b']) for x in sorted(st,key=lambda x:x['p'],reverse=True)[:20]])
-    story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g or None)
+    story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g or None,no=number(st,s),day=f"{ist(s['p'])[2]} {MON[ist(s['p'])[1]-1]}");s['no']=number(st,s)
     return n,[x['k'] for x in st]
 def make(v,p):
     k=re.sub(r'\W','_',v['id']);a,b=heads(v);D=dur(p);c=intro(p);pl,di=place(v)
@@ -136,11 +142,12 @@ def refresh():
     for i,s in sorted(enumerate(st),key=lambda z:od.index(z[1]['k'])):   # what plays next is put right first
         lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or s['lab'][0]=='બ') else 'મોટા સમાચાર'
         w=want(st,i);bad=(s.get('top') or s['nx']!=w) if w else (not s.get('top') or not set(s['nx'])<=ks)
+        no=number(st,s);bad=bad or (no is not None and s.get('no')!=no)
         if bad or s['lab']!=lab or len(set(s['tk'])-ks)>12:
             s['lab']=lab;n,tk=draw(st,i)
             def ch(z):
                 for q in z:
-                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk,top=s['top'])
+                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk,top=s['top'],no=s['no'])
                 return z
             save(ch,[s['k']],'Redrawn '+s['k']);print('redrawn',s['k'],flush=True);return True
 def git(*a):return sh('git','-C',PUB,*a)

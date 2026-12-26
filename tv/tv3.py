@@ -34,6 +34,14 @@ def side(name,nxt,rep,top=False):
     for l in wrap(t1,f(TX,24),w)[:2]:d.text((x,y),l,font=f(TX,24),fill=GR);y+=28
     if t2 and y<838:d.text((x,y),t2,font=f(TX,24),fill=GR)
     d.rectangle((0,0,4,VH),fill=RED);im.save(G+name+'_side.png')
+def marks(name,no,day):
+    """the number of the story, and the programme name and the day of the news for the corner of the ticker"""
+    im=Image.new('RGBA',(150,150));d=ImageDraw.Draw(im)
+    if no:
+        d.ellipse((3,3,146,146),fill=(255,255,255,255));d.ellipse((10,10,139,139),fill=RED+(255,));d.text((75,42),'સમાચાર',font=f(TX,25),fill='white',anchor='mm');d.text((75,90),str(no),font=f(HD,74 if no<10 else 64),fill=(255,226,80),anchor='mm')
+    im.save(G+name+'_no.png')
+    for k,(t,bg,c) in enumerate((('ગામડાં સુપરફાસ્ટ',(255,214,60),(170,0,16)),(day,NAVY,(255,255,255)))):
+        p=Image.new('RGB',(330,96),bg);ImageDraw.Draw(p).text((165,50),t,font=fit(t,HD,46,306),fill=c,anchor='mm');p.save(G+f'{name}_tk{k}.png')
 def pip(src,ss,out):
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-t','12','-i',src,'-an','-vf','fps=30,scale=376:212,setsar=1','-c:v','libx264','-preset','veryfast','-crf','24','-g','30',out],check=True)
 def base():
@@ -43,7 +51,7 @@ def cd(D,gaps):
     for y,g in zip((284,458,568),gaps):
         r=f'max(0,{D+g:.2f}-t)';o+=f",drawtext=fontfile={F+HD}:fontsize=32:fontcolor=0xFFD63C:x={VW+303}-tw/2:y={y+7}:text='%{{eif\\:floor({r}/60)\\:d\\:2}}\\:%{{eif\\:mod({r},60)\\:d\\:2}}'"
     return o
-def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120)):
+def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120),no=None,day='ભારત સેતુ ન્યૂઝ'):
     """one story with the v3 side panel; last 8 s announce the next one"""
     D=round((to-ss)*30)/30;L=int(open(G+'ticker.len').read());side(name,nxt,rep,gaps is None)
     label(lab,RED,name+'_l1.png');label(lab,NAVY,name+'_l2.png');label('હવે પછી',NAVY,name+'_l3.png')
@@ -51,7 +59,8 @@ def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120)):
     q=nxt[0];nt=pn(q[0])+': '+q[1]+(' '+q[2] if q[1].endswith(',') else '')
     for i,(t,c) in enumerate(ls):line(t,c,f'{name}_h{i}.png')
     line(nt,RED,name+'_nx.png');n=len(ls)
-    ims=[G+name+'_side.png',G+'bgb.png',G+name+'_l1.png',G+name+'_l2.png',G+name+'_l3.png',G+name+'_nx.png',G+'ticker.png',G+'tk.png']+[G+f'{name}_h{i}.png' for i in range(n)]
+    ims=[G+name+'_side.png',G+'bgb.png',G+name+'_l1.png',G+name+'_l2.png',G+name+'_l3.png',G+name+'_nx.png',G+'ticker.png',G+'tk.png']+[G+f'{name}_h{i}.png' for i in range(n)]+[G+name+'_no.png',G+name+'_tk0.png',G+name+'_tk1.png']
+    marks(name,no,day)
     inp=['-ss',f'{ss:.3f}','-t',f'{D:.3f}','-i',src,'-stream_loop','-1','-i',pipf,'-i',os.environ.get('SFX','/home/claude/live/sfx.wav')]
     for p in ims:inp+=['-i',p]
     E=D-8 if gaps else D+99   # without times nothing is announced as next
@@ -60,7 +69,7 @@ def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120)):
     for i in range(n):
         fc+=f"[{c}][{11+i}]overlay=x='392+max(0,1-mod(t,5)/0.35)*1528':y=869:enable='lt(t,{E})*eq(mod(floor(t/5),{n}),{i})'[h{i}];";c=f'h{i}'
     fc+=f"[{c}][5]overlay=0:869:enable='lt(t,{E})*lt(mod(t,1.6),0.8)'[l1];[l1][6]overlay=0:869:enable='lt(t,{E})*gte(mod(t,1.6),0.8)'[l2];[l2][8]overlay=x='392+max(0,1-(t-{E})/0.35)*1528':y=869:enable='gte(t,{E})'[l3];[l3][7]overlay=0:869:enable='gte(t,{E})'[l4];"
-    fc+=f"[l4][9]overlay=x='330-mod(170*(t+{T0}),{L})':y=986[t1];[t1][10]overlay=0:984[t2];"
+    fc+=f"[l4][9]overlay=x='330-mod(170*(t+{T0}),{L})':y=986[t1];[t1][10]overlay=0:984[k0];[k0][{12+n}]overlay=0:984:enable='between(mod(t,12),4,8)'[k1];[k1][{13+n}]overlay=0:984:enable='gte(mod(t,12),8)'[k2];[k2][{11+n}]overlay={VW-172}:{VH-206}[t2];"
     fc+=f"[t2]drawbox=x={VW+4}:y=60:w=380:h=216:color=0xFFD63C:t=5:enable='gte(t,{E})*lt(mod(t,0.6),0.3)'"+cd(D,gaps or ())+f",format=yuv420p[vo];"
     fc+=f"[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st={D-0.15:.3f}:d=0.15,apad[a0];[2:a]volume=0.55[s];[a0][s]amix=2:duration=first:normalize=0,alimiter=limit=0.9[ao]"
     go(inp,fc,test or D,name)
