@@ -1,0 +1,34 @@
+#!/bin/sh
+# Bharat Setu live v2: sends ready-made slots without re-encoding. New names in list2.txt play first.
+U=https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/live-bulletin
+W=/tmp/w; rm -rf $W; mkdir -p $W; cd $W || exit 1
+get(){ curl -fsSL --retry 5 -m 120 "$U/$1?x=$(date +%s)"; }
+touch played
+stop_at(){ get stop_at.txt 2>/dev/null | tr -cd 0-9; }
+END=${END:-$(stop_at)}; [ -n "$END" ] || END=$(( $(date +%s)+10800 ))
+echo "stop at $(date -d @$END)"
+( n=0; last=
+  while :; do
+    while [ "$(ls | grep -c '\.ts$')" -ge ${AHEAD:-3} ]; do sleep 1; done
+    get list2.txt > l.new 2>/dev/null && [ -s l.new ] && mv l.new l
+    f=$(grep -vxFf played l | head -1)
+    [ -n "$f" ] || { : > played; [ "$(wc -l < l)" -gt 1 ] && echo "$last" >> played; f=$(grep -vxFf played l | head -1); }
+    if curl -fsSL --retry 5 -m 300 -o p.tmp "$U/$f"; then mv p.tmp $n.ts; n=$((n+1)); last=$f; echo "queued $f" >&2; else sleep 3; fi
+    echo "$f" >> played
+  done ) &
+DL=$!
+until [ -f 1.ts ]; do sleep 1; done
+feed(){ n=$(ls | grep '\.ts$' | sort -n | head -1); n=${n%.ts}
+  while :; do while [ ! -f $n.ts ]; do sleep 0.2; done; cat $n.ts || return; rm -f $n.ts; n=$((n+1)); done; }
+OUT="${TESTOUT:-rtmps://a.rtmps.youtube.com:443/live2/$STREAM_KEY}"
+echo "LIVE START v2"
+( while sleep 20; do echo "$(date +%T) $(grep -E '^(out_time|speed)=' pr 2>/dev/null | tail -2 | tr '\n' ' ')"
+  s=$(stop_at); [ -z "$TESTOUT" ] && [ -n "$s" ] && [ "$(date +%s)" -ge "$s" ] && { echo "STOP TIME"; pkill ffmpeg; }; done ) &
+MON=$!
+while [ $(date +%s) -lt $END ]; do
+  L=$((END-$(date +%s)))
+  feed | ffmpeg -hide_banner -loglevel error -nostats -progress pr -readrate 1 -f mpegts -i pipe:0 -map 0:v:0 -map 0:a:0 -t $L -c copy -bsf:a aac_adtstoasc -flvflags no_duration_filesize -f flv "$OUT" 2>&1 | sed 's#live2/[^ ]*#live2/***#g'
+  s=$(stop_at); [ -n "$s" ] && END=$s
+  sleep 1
+done
+kill $DL $MON 2>/dev/null; echo "FINISHED"
