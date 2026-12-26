@@ -438,3 +438,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Dwarkadhish temple, Dwarka (given by the user, 26 Dec 2026)
 - `assets/places/dwarkadhish_mandir_dwarka_gate.jpg`: outside view, shikhar with flag, main gate with name board, queue railings (960x1280, vertical)
+- `assets/places/dwarka_mandir_crowd_police_source_unknown.webp`: devotees crowd and police among carved pillars, given by the user for the Dwarka story on 26 Dec 2026; source not known, looks like a video still, ask before using
