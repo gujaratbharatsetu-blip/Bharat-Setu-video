@@ -4,6 +4,8 @@ U=https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/liv
 W=/tmp/w; rm -rf $W; mkdir -p $W; cd $W || exit 1
 get(){ curl -fsSL --retry 5 -m 120 "$U/$1?x=$(date +%s)"; }
 touch played
+# only between 09:55 and 23:00 Indian time
+M=$(( ($(date +%s)+19800)%86400/60 )); if [ -z "$TESTOUT" ] && { [ $M -lt 595 ] || [ $M -ge 1380 ]; }; then echo "outside live hours"; exit 0; fi
 stop_at(){ get stop_at.txt 2>/dev/null | tr -cd 0-9; }
 END=${END:-$(stop_at)}; [ -n "$END" ] || END=$(( $(date +%s)+10800 ))
 [ "$(date +%s)" -lt "$END" ] || { echo "no live today"; exit 0; }
