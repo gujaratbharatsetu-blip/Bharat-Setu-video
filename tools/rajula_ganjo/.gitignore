@@ -1,0 +1,6 @@
+raw
+*.wav
+*.mp4
+st_*
+tt.jpg
+__pycache__

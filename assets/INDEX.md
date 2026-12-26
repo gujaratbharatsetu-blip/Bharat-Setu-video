@@ -397,3 +397,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/babarkot_sinh_*`, `assets/posters/babarkot_sinh_whatsapp_plate.jpg`; reporter Rasid Sumra (રિપોર્ટર, અમરેલી). The man in the clip is unidentified: use only for this story
 - `videos/2026-12-26-babarkot-sinh/`: 16:9 (89 s), 12 s Short, 10 s Instagram. Long video: https://youtu.be/SdehxzGYcjk
 - `tools/babarkot_sinh/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: phone with REC and hearts, "this or that" card, 3-step case card, 1 to 7 years counter. Map pin for Jafrabad coast is (692,896)
+
+## Rajula (Amreli) ganja case, rickshaw and CCTV chase, 26 Dec 2026
+- `assets/thumbnails/rajula_ganjo_*`, `assets/posters/rajula_ganjo_whatsapp_plate.jpg`; reporter Rasid Sumra (રિપોર્ટર). Accused, not convicted: keep the word "આરોપી", use the picture only for this story. Weight is not stated (source figure did not match the value)
+- `tools/rajula_ganjo/`: builder (`mk.py` writes `k.py`; `k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: Una to Rajula rickshaw route map, rupee counters, tracking ring, `riksha.jpg` (name and plate blurred). Rajula map pin (726,864), Una (643,911)
