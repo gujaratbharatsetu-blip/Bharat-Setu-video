@@ -21,3 +21,4 @@ s_ladi.ts
 h_battery.ts
 h_putlu.ts
 h_hadka.ts
+s_battery.ts
