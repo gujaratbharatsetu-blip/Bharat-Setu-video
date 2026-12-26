@@ -68,16 +68,17 @@ def go(inp,fc,D,name):
     o=S+name+'.ts';subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',fc,'-map','[vo]','-map','[ao]','-t',f'{D:.3f}']+ENC+['-muxdelay','0','-muxpreload','0','-f','mpegts',o+'.tmp'],check=True);os.replace(o+'.tmp',o)
 BIG='highpass=f=70,equalizer=f=140:t=q:w=1:g=4,equalizer=f=320:t=q:w=1:g=-3,equalizer=f=2900:t=q:w=1:g=5,acompressor=threshold=-24dB:ratio=6:attack=4:release=90:makeup=5,aecho=0.85:0.6:38|75:0.22|0.12,loudnorm=I=-10:TP=-1:LRA=5'
 def alarm(path,T,v0,v1):
-    """explosions, war drums, siren and brass; quieter between v0 and v1 while the anchor speaks"""
+    """deep drums, siren and brass, no explosions; quieter between v0 and v1 while the anchor speaks"""
     r=44100;N=int(T*r);o=np.zeros(N);bed=np.zeros(N);rs=np.random.default_rng(7)
     def add(b,x,at,g):
         i=int(at*r);n=min(len(x),N-i)
         if n>0:b[i:i+n]+=x[:n]*g
     def lp(x,k):
         w=np.hanning(k);return np.convolve(x,w/w.sum(),'same')
-    def boom(d=2.0):
-        u=np.arange(int(d*r))/r;ph=2*np.pi*np.cumsum(34+95*np.exp(-u*9))/r;n=rs.standard_normal(len(u))
-        return np.tanh(2.6*(np.sin(ph)*np.exp(-u*2.0)+lp(n,60)*3.2*np.exp(-u*2.6)+n*.55*np.exp(-u*22)))
+    def boom(d=1.6):
+        """deep drum hit, no explosion noise"""
+        u=np.arange(int(d*r))/r;ph=2*np.pi*np.cumsum(48+60*np.exp(-u*18))/r
+        return np.sin(ph)*np.exp(-u*3.6)+lp(rs.standard_normal(len(u)),14)*.5*np.exp(-u*45)
     def crash():
         u=np.arange(int(1.6*r))/r;return (rs.standard_normal(len(u))-lp(rs.standard_normal(len(u)),9))*np.exp(-u*3.4)
     def drum(f=70):
@@ -85,11 +86,11 @@ def alarm(path,T,v0,v1):
     def brass(fs,d,dec=2.4):
         z=np.arange(int(d*r))/r;x=sum(((q*k*z)%1-.5) for q in fs for k in(.997,1,1.004));x=lp(x,26);return x/np.abs(x).max()*np.minimum(z/.012,1)*np.exp(-z*dec)
     hits=[0,.6,1.2,1.8]
-    for h in hits:add(o,boom(),h,.9);add(o,crash(),h,.30)
+    for h in hits:add(o,boom(),h,.9);add(o,crash(),h,.07)
     m=[(73.4,146.8,220,293.7),(73.4,146.8,220,293.7),(77.8,155.6,233.1,311.1),(77.8,155.6,233.1,311.1),(87.3,174.6,261.6,349.2)]
     for h,c in zip(hits,m):add(o,brass(c,1.3),h,.55)
     e=v1+.05
-    for h in(e,e+.32,e+.64):add(o,boom(),h,1.0);add(o,crash(),h,.34)
+    for h in(e,e+.32,e+.64):add(o,boom(),h,1.0);add(o,crash(),h,.09)
     add(o,brass((73.4,146.8,220,293.7,440),2.0,1.5),e+.64,.7)
     t=np.arange(N)/r;sir=np.sin(2*np.pi*np.cumsum(760+330*np.sin(2*np.pi*1.7*t))/r);sir=np.tanh(2*sir)*.16*np.clip(t/.3,0,1);bed+=sir*np.where(t<2.3,1,.35)
     b=60/150
@@ -97,7 +98,7 @@ def alarm(path,T,v0,v1):
         x=k*b/2;add(bed,drum(62 if k%8 in(0,3,6) else 96),x,.62 if k%8 in(0,3,6) else .26)
     for q in range(int(max(0,v0-.1)),int(T)+1,2):add(bed,brass((73.4,110,146.8),1.9,1.0),q,.20)
     n=np.arange(int(1.0*r))/r;ris=rs.standard_normal(len(n))*n**3
-    add(o,ris,max(0,e-1.0),.35)
+    add(o,ris,max(0,e-1.0),.12)
     duck=np.interp(t,[0,v0-.1,v0+.08,v1-.05,v1+.05,T],[1,1,.40,.40,1,1])
     x=np.tanh((o+bed)*1.15*duck);x*=.95/np.abs(x).max();x[-4000:]*=np.linspace(1,0,4000)
     with wave.open(path,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((x*32767).astype('<i2').tobytes())

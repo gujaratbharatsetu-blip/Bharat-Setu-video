@@ -4,6 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from slot import *
 from tv3 import *
+from brk import splash
 RAW='https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/'
 PUB=os.environ.get('PUB','.')            # checkout of live-bulletin
 SINCE=max(os.environ.get('SINCE',''),time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-12*3600)))
@@ -66,7 +67,7 @@ def draw(st,i):
     """renders story i with the right coming stories"""
     s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0;j=i
     for _ in n:
-        j=(j+1)%len(st);t+=9*len(st[j]['pre']);g.append(t);t+=st[j]['to']-st[j]['ss']
+        j=(j+1)%len(st);t+=10.5*len(st[j]['pre']);g.append(t);t+=st[j]['to']-st[j]['ss']
     ticker([(x['pl'],x['a'],x['b']) for x in st])
     story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g)
     return n,[x['k'] for x in st]
@@ -74,8 +75,8 @@ def make(v,p):
     k=re.sub(r'\W','_',v['id']);a,b=heads(v);D=dur(p);c=intro(p);pl,di=place(v)
     a=re.sub('^'+pl+r'\s*[:,]\s*','',a);b=re.sub(r'^[\s,|]*'+pl+r'[\s,|]*$','',b) or (pl+(', જિ. '+di if di else ''))
     vo=[HERE+f'voice/{x}.mp3' for x in (di,pl,'all') if x and os.path.exists(HERE+f'voice/{x}.mp3')]
-    splash('b_'+k,pl,di,a,vo[0] if vo else None)
     ss=round(c[1],2) if c and c[0]>3 else 0
+    splash('b_'+k,pl,di,a,vo[0],p,ss)
     pip(p,ss+3,OUT+k+'.mp4');sh('cp',OUT+k+'.mp4',PUB+f'/tv/pip/{k}.mp4')
     s=dict(k='t_'+k,pre=['b_'+k],src=p.replace(RP,''),h=0,ss=ss,to=round(D-5.35,2),a=a,b=b,pl=pl+(', '+di if di else ''),rep=v.get('b'),p=v['p'],pip=f'pip/{k}.mp4',lab='બ્રેકિંગ ન્યૂઝ')
     st=[s]+load();s['nx'],s['tk']=draw(st,0);return s
