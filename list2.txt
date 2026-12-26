@@ -36,3 +36,4 @@ h_bagdana.ts
 h_ajidem.ts
 h_khada.ts
 t_bagdana.ts
+t_ajidem.ts
