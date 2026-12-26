@@ -102,7 +102,7 @@ def poll(t,today):
     try: p=json.load(open(HERE+'/poll.json',encoding='utf-8'))
     except FileNotFoundError: return
     if not p.get('o'): return
-    u=f"{DB}/poll/{p['id']}"; op=today<=p['until']
+    u=f"{DB}/poll/{p['id']}"; op=today[:10]<=p['until'] if len(p['until'])==10 else today<p['until']
     try: f=call(u,t)['fields']
     except urllib.error.HTTPError as e:
         if e.code!=404: raise
@@ -142,7 +142,7 @@ def main(vids):
         # needs the "Firebase Rules Admin" role, which is given only while the rules change; until then the old rules stay
         try: rules(t); st['rules']=h; write(t,'private/state',st); print('access rules updated')
         except Exception as e: print('access rules not updated yet:',e)
-    try: poll(t,ist.strftime('%Y-%m-%d'))
+    try: poll(t,ist.strftime('%Y-%m-%dT%H:%M'))
     except Exception as e: print('vote:',type(e).__name__,e)
     try: bhav(t,int(ist.strftime('%Y%m%d')))
     except Exception as e: print('gold price:',type(e).__name__,e)
