@@ -30,3 +30,11 @@ t_choki.ts
 t_babra.ts
 t_jafpani.ts
 t_bhayavadar.ts
+t_manthan.ts
+t_hadka.ts
+t_khada.ts
+t_netra.ts
+t_dungar.ts
+t_shiyalbet.ts
+t_panchvati.ts
+t_ajidem.ts

@@ -57,7 +57,9 @@ def place(v):
     for e,w in EN.items():
         if re.search(r'\b'+e+r'\b',g):return w,d
     return (d or 'ગુજરાત'),''
-def cut_ok():return time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-48*3600))   # nothing older than two days
+def cut_ok():
+    """today and the two days before it, by the Indian calendar"""
+    m=(int(time.time())+19800)//86400*86400-19800-2*86400;return time.strftime('%Y-%m-%dT%H:%M',time.gmtime(m))
 def load():return json.load(open(PUB+'/tv/stories.json'))
 def slots(st):return [x for s in st for x in s['pre']+[s['k']]]
 def src(p):
