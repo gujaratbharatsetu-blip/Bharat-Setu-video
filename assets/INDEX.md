@@ -392,3 +392,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Gondal school photo session in the cold, 26 Dec 2026
 - `assets/thumbnails/gondal_school_thandi_thumbnail_16x9.jpg`, `gondal_school_thandi_cover_9x16.jpg`, `gondal_school_thandi_whatsapp_plate.jpg`: parent cut-out, school building (school not named)
 - `tools/gondal_school_thandi/`: builder with ringing phone, shivering children and photo-frame graphics; reuse in school or cold-weather stories
+
+## Babarkot (Jafrabad, Amreli) lion teased with a stick, 26 Dec 2026
+- `assets/thumbnails/babarkot_sinh_*`, `assets/posters/babarkot_sinh_whatsapp_plate.jpg`; reporter Rasid Sumra (રિપોર્ટર, અમરેલી). The man in the clip is unidentified: use only for this story
+- `tools/babarkot_sinh/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: phone with REC and hearts, "this or that" card, 3-step case card, 1 to 7 years counter. Map pin for Jafrabad coast is (692,896)
