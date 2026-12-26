@@ -1,0 +1,10 @@
+name: mandi reach test
+on: {push: {branches: [mandi-test]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u t.py
