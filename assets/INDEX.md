@@ -372,3 +372,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-26-dhoraji-kachro/`: 16:9 (102 s), Short, Instagram and X highlights 9:16. Long video: https://youtu.be/dIwGVPrGSvc
 - `tools/dhoraji_kachro_bhag2/`: builder (`build.py st|go`, `short.py yt|ig`, `thumb.py`), `voice.mp3`; reusable graphics: rupee counter, municipal register, general meeting hands, balance scale, garbage = gold, blank answer form
 - assets/rajkot_vyo_katha/: Harsh Sanghvi cut-out, ashirvad photo, thumbnail, covers and plate (Rajkot VYO katha, 26 Dec 2026)
+- `assets/graphics/mandir_chhatra_gold.png`, `talwar_sword.png`, `rupee_notes.png`: drawn graphics (temple chhatra, sword, rupee notes), transparent; reuse in any temple or theft story
+- `assets/people/mota_pithadiya_cctv_isam_cutout.png`: unidentified man from the Mota Pithadiya temple CCTV (24 Dec 2026), for this story only
+- `assets/posters/mota_pithadiya_whatsapp_plate.jpg`, `tools/mota_pithadiya_mandir_chori/`: Mota Pithadiya temple theft story, plate and full build scripts
