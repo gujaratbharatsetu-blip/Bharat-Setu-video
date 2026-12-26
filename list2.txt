@@ -24,7 +24,7 @@ h_battery.ts
 h_putlu.ts
 h_hadka.ts
 t_battery.ts
-s_putlu.ts
+t_putlu.ts
 s_hadka.ts
 h_akhilesh.ts
 h_navagam.ts
