@@ -285,3 +285,4 @@ if __name__=='__main__':
     mi=[m for m in ms if 'મંત્રી' in m.get('r','')]; assert len(mi)==26,len(mi)
     print(c,'talukas',sum(len(d['t']) for d in ds.values()),'people',sum(d['q'] for k,d in ds.items() if k!='વાવ-થરાદ'),'reserved',len(nums(SC)),len(nums(ST)))
     json.dump({'at':DATE,'m':ms,'l':ls,'r':rs,'d':ds},open(root+'/diary.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    import subprocess,sys; subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'profile.py')],check=True) # the leaders' own pages
