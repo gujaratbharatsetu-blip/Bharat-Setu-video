@@ -1133,12 +1133,13 @@
 "p": "2026-12-25T11:55",
 "pip": "pip/bagdana.mp4",
 "nx": [
-"t_atul",
-"t_choki",
-"t_babra"
+"t_EC1g5L9KnZ4",
+"t_vH_W_YMB9Ko",
+"t_SdehxzGYcjk"
 ],
 "lab": "મોટા સમાચાર",
 "tk": [
+"t_EC1g5L9KnZ4",
 "t_vH_W_YMB9Ko",
 "t_SdehxzGYcjk",
 "t_ROU6_Jze4RY",
@@ -1164,8 +1165,17 @@
 "t_choki",
 "t_babra",
 "t_jafpani",
-"t_bhayavadar"
-]
+"t_bhayavadar",
+"t_manthan",
+"t_hadka",
+"t_khada",
+"t_netra",
+"t_dungar",
+"t_shiyalbet",
+"t_panchvati",
+"t_ajidem"
+],
+"top": true
 },
 {
 "k": "t_atul",
