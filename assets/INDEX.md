@@ -414,3 +414,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/music/josh_dhol_beat_75s.mp3`: energetic dhol and beat bed (use at about 0.15)
 - `assets/thumbnails/patrakar_joie_chhe_*`, `assets/posters/patrakar_joie_chhe_whatsapp_plate.jpg`
 - `tools/patrakar_joie_chhe/`: builder (`build.py h|v go`), `voice.mp3`; reusable: district map with count-up, team wall, press card, WhatsApp number panel, wall of thumbnails
+
+## New Year 2027 (AI generated, 26 Dec 2026): reuse, do not regenerate
+- `assets/generated/2026-12-26-newyear/family_2027.jpg`: Gujarati family cheering before glowing "2027", haveli, kites and fireworks (720x1280); used on the app opening screen until 2 Jan 2027
