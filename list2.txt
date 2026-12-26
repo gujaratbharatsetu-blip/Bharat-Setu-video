@@ -12,7 +12,7 @@ h_velakot.ts
 h_shiyalbet.ts
 h_settlement.ts
 t_velakot.ts
-s_shiyalbet.ts
+t_shiyalbet.ts
 s_settlement.ts
 h_dungar.ts
 h_patang.ts
