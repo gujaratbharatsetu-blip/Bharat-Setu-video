@@ -11,7 +11,7 @@ t_dipdo.ts
 h_velakot.ts
 h_shiyalbet.ts
 h_settlement.ts
-s_velakot.ts
+t_velakot.ts
 s_shiyalbet.ts
 s_settlement.ts
 h_dungar.ts
