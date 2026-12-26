@@ -1,0 +1,38 @@
+# While a live is running (until stop_at.txt), puts every new long YouTube video into it. Ends at once when no live is running.
+name: Live new videos
+on:
+  schedule: [{cron: '11,41 * * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['.github/workflows/live.yml']}
+permissions: {contents: write, actions: write}
+concurrency: {group: live-new, cancel-in-progress: false}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - id: on
+        env: {R: 'https://raw.githubusercontent.com/${{ github.repository }}/live-bulletin'}
+        run: |
+          END=$(curl -fsSL "$R/stop_at.txt?x=$RANDOM" | tr -cd 0-9)
+          if [ "$(date +%s)" -lt "$((${END:-0}-600))" ]; then echo run=1 >> $GITHUB_OUTPUT; until curl -fsSL "$R/tv/ready.txt?x=$RANDOM"; do sleep 30; done; fi
+      - if: steps.on.outputs.run
+        uses: actions/checkout@v4
+        with: {ref: live-bulletin, path: pub, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tv/\n/list2.txt\n/stop_at.txt"}
+      - if: steps.on.outputs.run
+        uses: actions/checkout@v4
+        with: {ref: main, path: repo, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tools/fonts/\n/assets/brand/"}
+      - if: steps.on.outputs.run
+        run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libraqm0; pip install -q numpy pillow
+      - if: steps.on.outputs.run
+        run: |
+          git -C pub config user.name "Bharat Setu"; git -C pub config user.email "bharatsetu@users.noreply.github.com"
+          mkdir -p out/g out/s
+          REPO=$PWD/repo/ PUB=$PWD/pub SLOT_OUT=$PWD/out/ SFX=$PWD/pub/tv/sfx.wav SINCE=2026-12-26T09:49 python3 -u pub/tv/auto.py
+      # GitHub stops a job after six hours, so the next one is started while the live goes on
+      - if: always() && !cancelled() && steps.on.outputs.run
+        env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: |
+          sleep 60
+          END=$(curl -fsSL "https://raw.githubusercontent.com/$GH_REPO/live-bulletin/stop_at.txt?x=$RANDOM" | tr -cd 0-9)
+          if [ "$(date +%s)" -lt "$((END-600))" ]; then gh workflow run live.yml --ref main; fi
