@@ -49,3 +49,4 @@ h_babra.ts
 t_manthan.ts
 t_choki.ts
 t_babra.ts
+t_jafpani.ts
