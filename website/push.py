@@ -170,7 +170,7 @@ def main(vids):
     sent=st['sent'].split()
     for m in json.load(open(HERE+'/notify.json',encoding='utf-8')):
         # marked as sent only once a phone has received it
-        if m['id'] not in sent and ist.strftime('%Y-%m-%d')<=m['until']:
+        if m['id'] not in sent and m.get('from','')<=ist.strftime('%Y-%m-%dT%H:%M') and ist.strftime('%Y-%m-%d')<=m['until']:
             if send(t,k,{x:m[x] for x in('title','body','url','image','tag') if m.get(x)}): sent.append(m['id']); st['sent']=' '.join(sent[-40:]); write(t,'private/state',st)
     vs=json.load(open(vids,encoding='utf-8')); day=ist.strftime('%Y-%m-%d')
     if st.get('dg')!=day:

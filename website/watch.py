@@ -31,7 +31,7 @@ def yards(fire):
     tried=time.time(); new,out,un=mandi.fetch(old); j=json.dumps(new,ensure_ascii=False,separators=(',',':'))
     call(f'{DB}/poll/mandi',fire,'PATCH',{'fields':{'at':{'integerValue':str(int(time.time()))},'j':{'stringValue':j}}})
     d=[v['d'] for v in new['y'].values()]; print(ist().strftime('%H:%M'),'market yards',{k:d.count(k) for k in sorted(set(d))},'left out',len(out),'unknown',sorted(un),flush=True)
-tried=0
+tried=0; told=set(); WISH=[m for m in json.load(open(sys.path[0]+'/notify.json',encoding='utf-8')) if m.get('from')]
 def ist(): return datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)
 def main():
     seen={v['id'] for v in json.load(open(sys.argv[1],encoding='utf-8'))}; tok=token(); fire=token('https://www.googleapis.com/auth/cloud-platform'); on=''; was=None; end=time.time()+MIN*60; bad=0; n=0; done=set(); morning=0
@@ -39,6 +39,10 @@ def main():
         if ist().hour==8 and ist().minute<20 and not morning:
             try: subprocess.run(['gh','workflow','run','website.yml','--ref','main'],check=True); morning=1
             except Exception as e: print('morning',e,flush=True)
+        for m in WISH: # a message of notify.json with a time of its own: push.py sends it, once
+            if m['id'] not in told and 0<=(ist().replace(tzinfo=None)-datetime.strptime(m['from'],'%Y-%m-%dT%H:%M')).total_seconds()<1500:
+                try: subprocess.run(['gh','workflow','run','website.yml','--ref','main'],check=True); told.add(m['id']); print('message due:',m['id'],flush=True)
+                except Exception as e: print('message',e,flush=True)
         try: weather(fire)
         except Exception as e: print('weather',type(e).__name__,e,flush=True)
         try: yards(fire)
