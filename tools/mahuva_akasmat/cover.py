@@ -1,0 +1,12 @@
+exec(open('thumb.py').read().split("W,H=1920,1080")[0])
+W,H=1080,1920;im=Image.new("RGB",(W,H),"white")
+bg=en(Image.open("glass.png").convert("RGB").crop((0,140,478,720)).resize((1080,1310),Image.LANCZOS),1.15);im.paste(bg,(0,120))
+m=Image.new("L",(W,H));m.paste(Image.linear_gradient("L").rotate(180).resize((W,260)),(0,440));ImageDraw.Draw(m).rectangle((0,0,W,440),fill=255);im.paste((255,255,255),mask=m)
+P=Image.open("/home/claude/repo/assets/people/police_officer_back_symbolic_cutout.png").convert("RGBA");P=P.crop(P.getchannel("A").point(lambda v:255*(v>90)).getbbox());w=470;p=P.resize((w,int(P.height*w/P.width)),Image.LANCZOS);x,y=590,560
+q=Image.new("L",(W,H));q.paste(p.getchannel("A"),(x,y));im.paste("white",mask=q.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2)));im.paste(p,(x,y),p)
+d=ImageDraw.Draw(im);d.rectangle((0,1270,W,H),fill="white");d.rectangle((0,1262,W,1274),fill=RED);logo(im,300,-26,200);d=ImageDraw.Draw(im)
+t=lambda x,y,s,f,c,a="mm":d.text((x,y),s,font=f,fill=c,anchor=a,stroke_width=12,stroke_fill="white")
+t(40,285,"મહુવા",F(180),RED,"lm");t(46,430,"કરમદિયા-બગદાણા માર્ગ",F(56,0),DK,"lm");t(46,505,"જિ. ભાવનગર",F(56,0),DK,"lm")
+f=F(34,0);s="પ્રતીકાત્મક ફોટો";w=d.textlength(s,f)+30;d.rounded_rectangle((W-w-20,1200,W-20,1252),8,fill=(30,30,36));d.text((W-20-w/2,1228),s,font=f,fill="white",anchor="mm")
+s="કાર અહીં છે...";t(W/2,1360,s,fit(d,s,125,W-90),DK);s="ડ્રાઈવર ક્યાં?";t(W/2,1525,s,fit(d,s,190,W-80),RED);s="અડફેટે લીધો 18 વર્ષનો યુવાન";t(W/2,1655,s,fit(d,s,68,W-90),GR);rep(d,W/2,1730,1,.95)
+im.save("2_YouTube_Short_Mahuva_Akasmat_Cover.jpg",quality=93)

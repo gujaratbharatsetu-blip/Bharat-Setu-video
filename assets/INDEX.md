@@ -401,3 +401,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Rajula (Amreli) ganja case, rickshaw and CCTV chase, 26 Dec 2026
 - `assets/thumbnails/rajula_ganjo_*`, `assets/posters/rajula_ganjo_whatsapp_plate.jpg`; reporter Rasid Sumra (રિપોર્ટર). Accused, not convicted: keep the word "આરોપી", use the picture only for this story. Weight is not stated (source figure did not match the value)
 - `tools/rajula_ganjo/`: builder (`mk.py` writes `k.py`; `k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: Una to Rajula rickshaw route map, rupee counters, tracking ring, `riksha.jpg` (name and plate blurred). Rajula map pin (726,864), Una (643,911)
+
+## Mahuva: Karmadiya-Bagdana road accident, 26 Dec 2026
+- `videos/2026-12-26-mahuva-akasmat/`: 16:9 (75 s), 10 s Short, 10 s Instagram. Long video: https://youtu.be/vH_W_YMB9Ko
+- `assets/thumbnails/mahuva_akasmat_*`, `assets/posters/mahuva_akasmat_whatsapp_plate.jpg`; reporter Abbas Ravjani, Mahuva taluka reporter
+- `tools/mahuva_akasmat/`: real-footage-only builder (user asked for no cartoons), two-panel split for tall night clips, rear number-plate blur by keyframes; `short.py yt|ig`. Original logo (death story)

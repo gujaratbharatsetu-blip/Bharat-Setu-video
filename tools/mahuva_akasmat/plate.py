@@ -1,0 +1,12 @@
+exec(open('thumb.py').read().split("W,H=1920,1080")[0])
+W,H=1080,1920;im=Image.new("RGB",(W,H),"white");d=ImageDraw.Draw(im);d.rectangle((0,0,W,16),fill=RED);logo(im,340,370,34)
+def ph(n,box,w,h,b=1.1): p=Image.open(n).convert("RGB").crop(box);return en(p.resize((w,h),Image.LANCZOS),b)
+p=Image.new("RGB",(1000,700),"white");p.paste(ph("glass.png",(0,150,478,660),655,700,1.15),(0,0));p.paste(ph("bike.png",(150,130,478,466),337,345,1.25),(663,0));p.paste(ph("pol.png",(300,40,1010,767-40),337,347,1.05),(663,353))
+m=Image.new("L",p.size);ImageDraw.Draw(m).rounded_rectangle((0,0,999,699),26,fill=255);im.paste(p,(40,370),m);d=ImageDraw.Draw(im)
+f=F(40,0);s="કરમદિયા-બગદાણા માર્ગ, તા. મહુવા, જિ. ભાવનગર";pill(d,60,332,78,s,fit(d,s,40,900,0))
+s="કાર અહીં છે, ડ્રાઈવર ક્યાં?";d.text((W/2,1160),s,font=fit(d,s,96,W-90),fill=DK,anchor="mm")
+s="કારચાલક ફરાર!";d.text((W/2,1290),s,font=fit(d,s,150,W-90),fill=RED,anchor="mm")
+for i,s in enumerate(["રોંગ સાઈડની કારે બાઈકસવારને અડફેટે લીધો","જનકસિંહ ગોહિલ (ઉં.વ. 18), ગામ સેવડીવદર","સારવાર દરમિયાન મોત, 23 ડિસેમ્બર રાતની ઘટના"]):
+    y=1412+i*72;d.ellipse((70,y-11,92,y+11),fill=RED);d.text((116,y+3),s,font=fit(d,s,48,W-170,0),fill=GR,anchor="lm")
+rep(d,W/2,1635,1,.95);d.rectangle((0,H-120,W,H),fill=RED);s="પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ";d.text((W/2,H-58),s,font=fit(d,s,50,W-80,0),fill="white",anchor="mm")
+im.save("4_WhatsApp_Plate_Mahuva_Akasmat.jpg",quality=94)
