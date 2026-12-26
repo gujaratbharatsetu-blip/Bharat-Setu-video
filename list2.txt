@@ -10,3 +10,4 @@ h_settlement.ts
 s_velakot.ts
 s_shiyalbet.ts
 s_settlement.ts
+h_dungar.ts
