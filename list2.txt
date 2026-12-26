@@ -31,3 +31,4 @@ s_akhilesh.ts
 s_navagam.ts
 s_jaliya.ts
 h_bagdana.ts
+h_ajidem.ts
