@@ -439,3 +439,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Dwarkadhish temple, Dwarka (given by the user, 26 Dec 2026)
 - `assets/places/dwarkadhish_mandir_dwarka_gate.jpg`: outside view, shikhar with flag, main gate with name board, queue railings (960x1280, vertical)
 - `assets/places/dwarka_mandir_crowd_police_source_unknown.webp`: devotees crowd and police among carved pillars, given by the user for the Dwarka story on 26 Dec 2026; source not known, looks like a video still, ask before using
+- `tools/app_ad/`: BHARAT SETU app marketing ad (34 s, 9:16): `ad.html` (animation), `film.py wa|ig|yt START END`, `audio.py`, `voice.mp3` (reuse, do not regenerate), `s/` real app screens; final files in `videos/2026-12-26-app-ad/`; cover `assets/thumbnails/app_ad_cover_9x16.jpg`
