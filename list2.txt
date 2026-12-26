@@ -15,3 +15,4 @@ s_settlement.ts
 h_dungar.ts
 h_patang.ts
 h_ladi.ts
+s_dungar.ts
