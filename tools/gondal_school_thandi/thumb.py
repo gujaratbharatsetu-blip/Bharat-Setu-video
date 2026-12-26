@@ -1,0 +1,27 @@
+src=open("/home/claude/repo/tools/dhoraji_kachro_bhag2/thumb.py").read()
+import subprocess
+base=subprocess.run(["git","-C","/home/claude/repo","show","HEAD:tools/ajidem_settlement/thumb.py"],capture_output=True,text=True).stdout
+exec(base.split('man=Image.open')[0].replace('"નયન રાવરાણી","રાજકોટ";','"ચિરાગ સોલંકી","જેતપુર તાલુકા પત્રકાર";'));exec(base[base.index("def put("):base.index("def circ(")]);exec(src[src.index("def tx("):src.index("FI=")])
+P=Image.open("par_cut.png");P=P.crop(P.getbbox());P=ImageEnhance.Brightness(P).enhance(1.08).filter(ImageFilter.UnsharpMask(4,90,2))
+subprocess.run("ffmpeg -v error -y -ss 2 -i raw/g1.mp4 -frames:v 1 g.png",shell=True);G=Image.open("g.png").convert("RGB").crop((0,415,720,850))
+W,H=1920,1080;im=Image.new("RGB",(W,H),"white");k=H/G.height;g=en(G.resize((int(G.width*k),H),Image.LANCZOS),1.05).filter(ImageFilter.GaussianBlur(3));im.paste(g.crop((g.width-1240,0,g.width,H)),(680,0))
+m=np.zeros((H,W),np.uint8);m[:]=np.clip((1060-np.arange(W))/260,0,1)*255;im.paste((255,255,255),mask=Image.fromarray(m))
+put(im,P,1250,935,75,.8);logo(im,330,-20,14);d=ImageDraw.Draw(im);t=tx(d)
+em=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",109)
+def emo(c,s,x,y,a=0):
+    q=Image.new("RGBA",(140,140));ImageDraw.Draw(q).text((70,70),c,font=em,embedded_color=True,anchor="mm");q=q.crop(q.getbbox());q=q.resize((s,int(s*q.height/q.width)),Image.LANCZOS).rotate(a,Image.BICUBIC,expand=True);im.paste(q,(x,y),q)
+t(50,140,"ગોંડલ",F(200),RED);t(56,285,"જિ. રાજકોટ",F(62,0),DK)
+s="ફોટો સેશન કે";t(50,460,s,fit(d,s,165,880),DK);s="ઠંડીની સજા?";t(50,660,s,fit(d,s,230,890),RED);s="સ્કૂલ સામે વાલીનો આક્ષેપ";t(56,835,s,fit(d,s,84,900),DK);rep(d,56,915)
+emo("🥶",250,1625,360,-8);emo("📸",225,1655,800,8)
+im.save("1_YouTube_Long_Thumbnail_Gondal_School_Thandi.jpg",quality=93)
+def bott(im,a,b): fd=Image.new("L",(W,H));fd.paste(Image.linear_gradient("L").resize((W,b-a)),(0,a));ImageDraw.Draw(fd).rectangle((0,b,W,H),fill=255);im.paste((255,255,255),mask=fd)
+W,H=1080,1920;im=Image.new("RGB",(W,H),"white");k=1330/G.height;g=en(G.resize((int(G.width*k),1330),Image.LANCZOS),1.05).filter(ImageFilter.GaussianBlur(3));im.paste(g.crop((700,0,700+W,1330)),(0,0))
+put(im,P,1240,130,470,.85);bott(im,1170,1290);logo(im,300,-26,200);d=ImageDraw.Draw(im);t=tx(d);t(40,290,"ગોંડલ",F(190),RED);t(46,430,"જિ. રાજકોટ",F(60,0),DK)
+emo("🥶",230,810,760,-8);emo("📸",210,40,800,8);d=ImageDraw.Draw(im);t=tx(d)
+s="ફોટો સેશન કે";t(W/2,1335,s,fit(d,s,128,W-90),DK,"mm");s="ઠંડીની સજા?";t(W/2,1530,s,fit(d,s,178,W-70),RED,"mm");s="સ્કૂલ સામે વાલીનો આક્ષેપ";t(W/2,1665,s,fit(d,s,80,W-110),DK,"mm");rep(d,W/2,1735,1,.95);im.save("2_YouTube_Short_Cover_Gondal_School_Thandi.jpg",quality=93)
+im=Image.new("RGB",(W,H),"white");d=ImageDraw.Draw(im);d.rectangle((0,0,W,16),fill=RED);k=640/G.height;p=en(G.resize((int(G.width*k),640),Image.LANCZOS),1.05).filter(ImageFilter.GaussianBlur(2));p=p.crop((0,0,1000,640));put(p,P,760,215,45,.75)
+m=Image.new("L",p.size);ImageDraw.Draw(m).rounded_rectangle((0,0,999,639),26,fill=255);im.paste(p,(40,390),m);logo(im,350,365,36);emo("🥶",190,810,800,-8);emo("📸",180,75,815,8);d=ImageDraw.Draw(im);pill(d,60,352,78,"ગોંડલ, જિ. રાજકોટ",F(44,0))
+s="ફોટો સેશન કે";d.text((W/2,1105),s,font=fit(d,s,112,W-90),fill=DK,anchor="mm");s="ઠંડીની સજા?";d.text((W/2,1295),s,font=fit(d,s,172,W-90),fill=RED,anchor="mm")
+for i,s in enumerate(["ઠંડીમાં બાળકોને ખુલ્લા ગ્રાઉન્ડમાં રાખ્યાનો વાલીનો આક્ષેપ","3થી 4 વિદ્યાર્થીઓ બીમાર પડ્યાં હોવાની માહિતી","સ્કૂલનો પક્ષ હજી મળ્યો નથી"]):
+    y=1430+i*76;d.ellipse((70,y-11,92,y+11),fill=RED);d.text((116,y+3),s,font=fit(d,s,50,W-170,0),fill=GR,anchor="lm")
+rep(d,W/2,1645,1,.95);d.rectangle((0,H-120,W,H),fill=RED);s="પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ";d.text((W/2,H-58),s,font=fit(d,s,50,W-80,0),fill="white",anchor="mm");im.save("4_WhatsApp_Plate_Gondal_School_Thandi.jpg",quality=94)

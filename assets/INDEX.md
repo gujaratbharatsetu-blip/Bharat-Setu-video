@@ -388,3 +388,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Long video: https://youtu.be/dazJWSfJcN0 ; part 1: https://youtu.be/LKhI2TKxIBc ; reporter Rajak Naya (Gir Somnath). Bail decision due Monday 28 Dec (part 3). Accused, not convicted: keep the word "આરોપી"; surname is Ratadiya (રાતડીયા), not Bharwad
 - `videos/2026-12-26-ghodavadi-bhag2/`: 16:9 (132 s), 11 s Short, 10 s Instagram; `assets/thumbnails/ghodavadi_bhag2_*`, `assets/posters/ghodavadi_bhag2_whatsapp_plate.jpg`
 - `tools/ghodavadi_bhag2/`: builder (`k.py 169|yt|ig`, `thumb.py`); reusable: calendar with stamp, case-step cards, question and answer bubbles, phone with REC, chair vs common man
+
+## Gondal school photo session in the cold, 26 Dec 2026
+- `assets/thumbnails/gondal_school_thandi_thumbnail_16x9.jpg`, `gondal_school_thandi_cover_9x16.jpg`, `gondal_school_thandi_whatsapp_plate.jpg`: parent cut-out, school building (school not named)
+- `tools/gondal_school_thandi/`: builder with ringing phone, shivering children and photo-frame graphics; reuse in school or cold-weather stories
