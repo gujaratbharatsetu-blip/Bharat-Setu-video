@@ -1,4 +1,11 @@
-opening_2512_1.ts
+opening_2612_1.ts
+atul.ts
+putlu.ts
+settlement.ts
+jaliya.ts
+bagdana.ts
+battery.ts
+velakot.ts
 bhayavadar.ts
 dipdo.ts
 navagam.ts
@@ -17,10 +24,3 @@ dungar.ts
 shiyalbet.ts
 panchvati.ts
 ajidem.ts
-chhatadiya.ts
-timbi.ts
-vijpadi.ts
-mayur.ts
-rcc.ts
-sinhbal.ts
-gondal.ts
