@@ -18,7 +18,7 @@ h_dungar.ts
 h_patang.ts
 h_ladi.ts
 t_dungar.ts
-s_patang.ts
+t_patang.ts
 s_ladi.ts
 h_battery.ts
 h_putlu.ts
