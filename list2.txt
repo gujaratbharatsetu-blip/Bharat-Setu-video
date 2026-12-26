@@ -25,3 +25,4 @@ s_battery.ts
 s_putlu.ts
 s_hadka.ts
 h_akhilesh.ts
+h_navagam.ts
