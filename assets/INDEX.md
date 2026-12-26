@@ -417,3 +417,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## New Year 2027 (AI generated, 26 Dec 2026): reuse, do not regenerate
 - `assets/generated/2026-12-26-newyear/family_2027.jpg`: Gujarati family cheering before glowing "2027", haveli, kites and fireworks (720x1280); used on the app opening screen until 2 Jan 2027
+
+## Dhoraji (Rajkot) protest against the film KING, 26 Dec 2026
+- `assets/dhoraji_king/`: film posters sent by the owner; `king_trailer_review_dpiff.jpg` carries the DPIFF logo, so do not use it in videos
+- `assets/people/shahrukh_khan_king_cutout.png`, `assets/thumbnails/dhoraji_king_*`, `assets/posters/dhoraji_king_whatsapp_plate.jpg`; reporter Indrajit Sayriya (રિપોર્ટર)
+- `videos/2026-12-26-dhoraji-king/`: 16:9 (103 s), 12 s Short, 11 s Instagram. Original logo
+- `tools/dhoraji_king/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3`; reusable: film strip with scissors, step cards, "this or that" card. Dhoraji map pin (521,716)
