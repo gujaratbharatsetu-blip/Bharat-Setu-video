@@ -1,3 +1,4 @@
 h_kachro.ts
 h_ig.ts
 h_dipdo.ts
+s_kachro.ts
