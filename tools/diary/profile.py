@@ -43,5 +43,5 @@ if __name__=='__main__':
         i,g,e,a,d,y,w,h,o=l.split('|'); b[i]={'g':int(g),'e':E[e],'a':int(a),'d':int(d),'y':int(y),'w':int(w),'h':h.split(', '),'o':o,'k':N.get(i,0),**({'c':C[i]} if i in C else {})}
     mins={m['i'] for m in j['m'] if 'મંત્રી' in m.get('r','')}; assert set(b)==mins,(set(b)^mins); assert set(N)==set(C) and sum(N.values())==10
     avg=sum(x['a'] for x in b.values())/26/1e7; print('average crore',avg,'crorepatis',sum(x['a']>=1e7 for x in b.values()),'with debts',sum(x['d']>0 for x in b.values())); assert int(avg*100)==1112 and sum(x['a']>=1e7 for x in b.values())==23 and sum(x['d']>0 for x in b.values())==18 # the three totals ADR gives
-    from mla import rows; b.update(rows(set(b))); print('pages with affidavit figures',len(b))
+    from mla import rows; import mp; b.update(rows(set(b))); b.update(mp.rows()); print('pages with affidavit figures',len(b))
     j['b']=b; json.dump(j,open(f,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
