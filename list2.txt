@@ -33,3 +33,4 @@ s_jaliya.ts
 h_bagdana.ts
 h_ajidem.ts
 h_khada.ts
+s_bagdana.ts
