@@ -632,23 +632,27 @@
 "p": "2026-12-25T08:00",
 "pip": "pip/dipdo.mp4",
 "nx": [
-"t_velakot",
-"t_settlement",
-"t_patang"
+"t_VzU_IPExQxM",
+"t_EC1g5L9KnZ4",
+"t_vH_W_YMB9Ko"
 ],
 "lab": "મોટા સમાચાર",
 "tk": [
+"t_VzU_IPExQxM",
+"t_EC1g5L9KnZ4",
+"t_vH_W_YMB9Ko",
+"t_SdehxzGYcjk",
+"t_ROU6_Jze4RY",
+"t_dazJWSfJcN0",
 "t_02LMpKsMRqM",
 "t_tmvZk_EddtU",
 "t_UTbGdNnZRKs",
 "t_vyo",
 "t_kachro",
-"t_ig",
 "t_dipdo",
 "t_velakot",
 "t_settlement",
 "t_patang",
-"t_ladi",
 "t_battery",
 "t_putlu",
 "t_akhilesh",
@@ -656,12 +660,11 @@
 "t_jaliya",
 "t_bagdana",
 "t_atul",
-"t_manthan",
 "t_choki",
-"t_babra",
-"t_jafpani",
 "t_bhayavadar"
-]
+],
+"top": true,
+"no": null
 },
 {
 "k": "t_velakot",
