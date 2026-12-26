@@ -6,3 +6,4 @@ s_ig.ts
 s_dipdo.ts
 h_velakot.ts
 h_shiyalbet.ts
+h_settlement.ts
