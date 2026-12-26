@@ -375,3 +375,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/graphics/mandir_chhatra_gold.png`, `talwar_sword.png`, `rupee_notes.png`: drawn graphics (temple chhatra, sword, rupee notes), transparent; reuse in any temple or theft story
 - `assets/people/mota_pithadiya_cctv_isam_cutout.png`: unidentified man from the Mota Pithadiya temple CCTV (24 Dec 2026), for this story only
 - `assets/posters/mota_pithadiya_whatsapp_plate.jpg`, `tools/mota_pithadiya_mandir_chori/`: Mota Pithadiya temple theft story, plate and full build scripts
+
+- `assets/people/jaimin_pathak_liliya_cutout.png`: advocate Jaimin Pathak (Liliya), cut-out from his bite, 26 Dec 2026
+- `assets/stock/liliya_khado_{water,tape,warn,pull}.jpg`: Liliya Mota pit, bike and rescue photos (plates blurred), 26 Dec 2026; builder in `tools/liliya_khado/`
