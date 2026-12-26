@@ -39,4 +39,5 @@ t_bagdana.ts
 t_ajidem.ts
 t_khada.ts
 h_atul.ts
+h_panchvati.ts
 t_atul.ts
