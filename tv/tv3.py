@@ -7,10 +7,10 @@ HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 TEAM={'rasid':('રસીદ સુમરા','જિલ્લાના મુખ્ય પત્રકાર','અમરેલી'),'nayan':('નયન રાવરાણી','જિલ્લાના મુખ્ય પત્રકાર','રાજકોટ'),'indrajit':('ઇન્દ્રજીત સાયરીયા','સહયોગી પત્રકાર','રાજકોટ'),'chirag':('ચિરાગ સોલંકી','જેતપુર તાલુકાના પત્રકાર','રાજકોટ'),'rajak':('રજાક નાયા','જિલ્લાના મુખ્ય પત્રકાર','ગીર સોમનાથ'),'abbas':('અબ્બાસ રવજાણી','મહુવા તાલુકાના પત્રકાર','ભાવનગર')}
 PW=384
 def rname(r):return TEAM[r][0] if r in TEAM else 'ન્યૂઝ ડેસ્ક'
-def side(name,nxt,rep):
+def side(name,nxt,rep,top=False):
     """nxt=[(place,a,b,reporter),...] up to three coming stories"""
     im=Image.new('RGB',(PW,VH),(247,247,249));d=ImageDraw.Draw(im)
-    d.rectangle((0,0,PW,60),fill=RED);d.text((192,32),'હવે પછી જુઓ',font=f(HD,38),fill='white',anchor='mm')
+    d.rectangle((0,0,PW,60),fill=RED);d.text((192,32),'આ સમાચાર પણ જુઓ' if top else 'હવે પછી જુઓ',font=f(HD,38),fill='white',anchor='mm')
     d.rectangle((0,60,PW,276),fill=(20,20,24))
     full=lambda q:q[1]+(' '+q[2] if q[1].endswith(',') else '')
     q=nxt[0];d.text((16,278),pn(q[0]),font=fit(pn(q[0]),HD,38,205),fill=RED);y=328
@@ -20,7 +20,8 @@ def side(name,nxt,rep):
         y=452+i*110;d.line((14,y,370,y),fill=(205,205,212),width=2)
         d.text((16,y+2),pn(q[0]),font=fit(pn(q[0]),HD,31,205),fill=RED)
         d.text((16,y+42),full(q),font=fit(full(q),HD,29,354),fill=GR);d.text((16,y+76),'અહેવાલ: '+rname(q[3]),font=f(TX,25),fill=NAVY)
-    for y in(284,458,568):d.rounded_rectangle((232,y,374,y+38),8,fill=NAVY)
+    if not top:
+        for y in(284,458,568):d.rounded_rectangle((232,y,374,y+38),8,fill=NAVY)
     d.rectangle((0,676,PW,VH),fill=(255,255,255));d.rectangle((0,676,PW,720),fill=RED);d.text((192,699),'આ સમાચારના પત્રકાર' if rep in TEAM else 'અહેવાલ',font=f(TX,33),fill='white',anchor='mm')
     n,t1,t2=TEAM.get(rep,('ભારત સેતુ','ન્યૂઝ ડેસ્ક',''))
     ph=HERE+f'rep/{rep}.webp';x=18
@@ -44,7 +45,7 @@ def cd(D,gaps):
     return o
 def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120)):
     """one story with the v3 side panel; last 8 s announce the next one"""
-    D=round((to-ss)*30)/30;L=int(open(G+'ticker.len').read());side(name,nxt,rep)
+    D=round((to-ss)*30)/30;L=int(open(G+'ticker.len').read());side(name,nxt,rep,gaps is None)
     label(lab,RED,name+'_l1.png');label(lab,NAVY,name+'_l2.png');label('હવે પછી',NAVY,name+'_l3.png')
     rn=TEAM.get(rep);ls=[(a,RED),(b,GR)]+([('અહેવાલ: '+rn[0]+', '+rn[2],NAVY)] if rn else [])+[('તમારા ગામનું નામ ચેટમાં લખો',NAVY)]
     q=nxt[0];nt=pn(q[0])+': '+q[1]+(' '+q[2] if q[1].endswith(',') else '')
@@ -53,14 +54,14 @@ def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120)):
     ims=[G+name+'_side.png',G+'bgb.png',G+name+'_l1.png',G+name+'_l2.png',G+name+'_l3.png',G+name+'_nx.png',G+'ticker.png',G+'tk.png']+[G+f'{name}_h{i}.png' for i in range(n)]
     inp=['-ss',f'{ss:.3f}','-t',f'{D:.3f}','-i',src,'-stream_loop','-1','-i',pipf,'-i',os.environ.get('SFX','/home/claude/live/sfx.wav')]
     for p in ims:inp+=['-i',p]
-    E=D-8
+    E=D-8 if gaps else D+99   # without times nothing is announced as next
     fc=f"[0:v]fps=30,scale={VW}:{VH}:flags=bilinear,setsar=1,fade=t=in:st=0:d=0.3:color=white,pad={W}:{H}:0:0,format=yuv420p[v];[v][3]overlay={VW}:0[a];[1:v]setpts=PTS-STARTPTS[pp];[a][pp]overlay={VW+6}:62:shortest=0[a1];[a1][4]overlay=0:{VH}[c0];"
     c='c0'
     for i in range(n):
         fc+=f"[{c}][{11+i}]overlay=x='392+max(0,1-mod(t,5)/0.35)*1528':y=869:enable='lt(t,{E})*eq(mod(floor(t/5),{n}),{i})'[h{i}];";c=f'h{i}'
     fc+=f"[{c}][5]overlay=0:869:enable='lt(t,{E})*lt(mod(t,1.6),0.8)'[l1];[l1][6]overlay=0:869:enable='lt(t,{E})*gte(mod(t,1.6),0.8)'[l2];[l2][8]overlay=x='392+max(0,1-(t-{E})/0.35)*1528':y=869:enable='gte(t,{E})'[l3];[l3][7]overlay=0:869:enable='gte(t,{E})'[l4];"
     fc+=f"[l4][9]overlay=x='330-mod(170*(t+{T0}),{L})':y=986[t1];[t1][10]overlay=0:984[t2];"
-    fc+=f"[t2]drawbox=x={VW+4}:y=60:w=380:h=216:color=0xFFD63C:t=5:enable='gte(t,{E})*lt(mod(t,0.6),0.3)'"+cd(D,gaps)+f",format=yuv420p[vo];"
+    fc+=f"[t2]drawbox=x={VW+4}:y=60:w=380:h=216:color=0xFFD63C:t=5:enable='gte(t,{E})*lt(mod(t,0.6),0.3)'"+cd(D,gaps or ())+f",format=yuv420p[vo];"
     fc+=f"[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.08,afade=t=out:st={D-0.15:.3f}:d=0.15,apad[a0];[2:a]volume=0.55[s];[a0][s]amix=2:duration=first:normalize=0,alimiter=limit=0.9[ao]"
     go(inp,fc,test or D,name)
     return D

@@ -61,17 +61,43 @@ def cut_ok():
     """today and the two days before it, by the Indian calendar"""
     m=(int(time.time())+19800)//86400*86400-19800-2*86400;return time.strftime('%Y-%m-%dT%H:%M',time.gmtime(m))
 def load():return json.load(open(PUB+'/tv/stories.json'))
-def slots(st):return [x for s in st for x in s['pre']+[s['k']]]
+OLD=5            # older stories after each round of today's
+def groups(st):
+    """today's stories, newest first, and the older ones in blocks of OLD"""
+    d=time.strftime('%Y-%m-%dT%H:%M',time.gmtime((int(time.time())+19800)//86400*86400-19800));q=sorted(st,key=lambda s:s['p'],reverse=True)
+    a=[s for s in q if s['p']>=d];a=a if len(a)>=6 else q[:8];ka={s['k'] for s in a};b=[s for s in st if s['k'] not in ka]
+    return a,[b[i:i+OLD] for i in range(0,len(b),OLD)]
+def rot():
+    try:return json.load(open(PUB+'/tv/rot.json'))
+    except Exception:return dict(i=0,t=time.time())
+def slots(st):
+    a,b=groups(st);return [x for s in a+(b[rot()['i']%len(b)] if b else []) for x in s['pre']+[s['k']]]
+def length(st):
+    a,b=groups(st);return sum(s['to']-s['ss']+8.6*len(s['pre']) for s in a+(b[rot()['i']%len(b)] if b else []))
+def turn():
+    """once per round the next block of older stories takes its place after today's"""
+    r=rot();st=load()
+    if time.time()-r['t']<length(st):return
+    def ch(z):
+        json.dump(dict(i=r['i']+1,t=time.time()),open(PUB+'/tv/rot.json','w'));return z
+    save(ch,[],'Next older stories')
 def src(p):
     return take(p)
-def want(st,i):return [st[(i+j)%len(st)]['k'] for j in(1,2,3)]
+def want(st,i):
+    """the three stories that follow for certain, or None at the end of a block"""
+    a,b=groups(st)
+    for g in [a]+b:
+        k=[s['k'] for s in g]
+        if st[i]['k'] in k:
+            n=k[k.index(st[i]['k'])+1:][:3];return n if len(n)==3 else None
+def others(st,i):return [s['k'] for s in groups(st)[0] if s['k']!=st[i]['k']][:3]
 def draw(st,i):
     """renders story i with the right coming stories"""
-    s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0;j=i
-    for _ in n:
-        j=(j+1)%len(st);t+=8.6*len(st[j]['pre']);g.append(t);t+=st[j]['to']-st[j]['ss']
-    ticker([(x['pl'],x['a'],x['b']) for x in st])
-    story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g)
+    s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0
+    for k in n or []:t+=8.6*len(by[k]['pre']);g.append(t);t+=by[k]['to']-by[k]['ss']
+    s['top']=not n;n=n or others(st,i)
+    ticker([(x['pl'],x['a'],x['b']) for x in sorted(st,key=lambda x:x['p'],reverse=True)[:20]])
+    story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g or None)
     return n,[x['k'] for x in st]
 def make(v,p):
     k=re.sub(r'\W','_',v['id']);a,b=heads(v);D=dur(p);c=intro(p);pl,di=place(v)
@@ -104,13 +130,15 @@ def tidy(st):
 def refresh():
     """one story whose side panel, label or ticker is out of date is drawn again"""
     st=load();ks={s['k'] for s in st};h=time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-24*3600))
-    for i,s in enumerate(st):
+    a,b=groups(st);od=[x['k'] for g in [a]+b[rot()['i']%max(1,len(b)):]+b for x in g]
+    for i,s in sorted(enumerate(st),key=lambda z:od.index(z[1]['k'])):   # what plays next is put right first
         lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or s['lab'][0]=='બ') else 'મોટા સમાચાર'
-        if s['nx']!=want(st,i) or s['lab']!=lab or len(set(s['tk'])-ks)>3:
+        w=want(st,i);bad=(s.get('top') or s['nx']!=w) if w else (not s.get('top') or not set(s['nx'])<=ks)
+        if bad or s['lab']!=lab or len(set(s['tk'])-ks)>12:
             s['lab']=lab;n,tk=draw(st,i)
             def ch(z):
                 for q in z:
-                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk)
+                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk,top=s['top'])
                 return z
             save(ch,[s['k']],'Redrawn '+s['k']);print('redrawn',s['k'],flush=True);return True
 def git(*a):return sh('git','-C',PUB,*a)
@@ -121,7 +149,7 @@ def main():
     while time.time()<T_END and time.time()<int(re.sub(r'\D','',get(RAW+'live-bulletin/stop_at.txt')) or 0)-240:
         try:
             git('pull','-q')
-            if slots(tidy(load()))!=slots(load()):save(tidy,[],'Old stories leave the live')
+            if [s['k'] for s in tidy(load())]!=[s['k'] for s in load()] or slots(tidy(load()))!=slots(load()):save(tidy,[],'Old stories leave the live')
             done=open(PUB+'/tv/done.txt').read().split();new=[v for v in json.loads(get(RAW+'gh-pages/videos.json')) if not v.get('s') and v['id'] not in done and v['p']>=SINCE]
             for v in sorted(new,key=lambda v:v['p']):
                 p=find(v);print(v['id'],v['t'],p,flush=True)
@@ -130,6 +158,7 @@ def main():
                 def add(z):
                     open(PUB+'/tv/done.txt','a').write(v['id']+'\n');return [s]+[q for q in z if q['k']!=s['k']]
                 if save(add,s['pre']+[s['k']],'New story in the live: '+v['id']):print('IN LIVE',flush=True)
+            turn()
             if refresh():continue
         except Exception as e:print('again later:',repr(e)[:300],flush=True)
         time.sleep(60)
