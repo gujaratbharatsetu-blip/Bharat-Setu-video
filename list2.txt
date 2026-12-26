@@ -5,7 +5,7 @@ b_kachro.ts
 h_kachro.ts
 h_ig.ts
 h_dipdo.ts
-s_kachro.ts
+t_kachro.ts
 s_ig.ts
 s_dipdo.ts
 h_velakot.ts
