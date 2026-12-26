@@ -440,3 +440,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/places/dwarkadhish_mandir_dwarka_gate.jpg`: outside view, shikhar with flag, main gate with name board, queue railings (960x1280, vertical)
 - `assets/places/dwarka_mandir_crowd_police_source_unknown.webp`: devotees crowd and police among carved pillars, given by the user for the Dwarka story on 26 Dec 2026; source not known, looks like a video still, ask before using
 - `tools/app_ad/`: BHARAT SETU app marketing ad (34 s, 9:16): `ad.html` (animation), `film.py wa|ig|yt START END`, `audio.py`, `voice.mp3` (reuse, do not regenerate), `s/` real app screens; final files in `videos/2026-12-26-app-ad/`; cover `assets/thumbnails/app_ad_cover_9x16.jpg`
+
+## Dwarka temple rule, question to the SP, 27 Dec 2026
+- `assets/people/morari_bapu_cutout.png`, `kirtidan_gadhvi_cutout.png`, `rahulbhai_dwarka_cutout.png`; `assets/thumbnails/dwarka_sp_savaal_16x9.jpg`
+- `tools/dwarka_sp_savaal/`: builder (`k.py 169|yt|ig`), `voice.mp3`; reusable: moving/stopped clock, studio cards with cut-outs, side panel for vertical clips, original logo
