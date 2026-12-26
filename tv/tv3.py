@@ -66,27 +66,55 @@ def story(name,src,ss,to,lab,a,b,nxt,rep,pipf,T0=0,test=None,gaps=(0,60,120)):
     return D
 def go(inp,fc,D,name):
     o=S+name+'.ts';subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',fc,'-map','[vo]','-map','[ao]','-t',f'{D:.3f}']+ENC+['-muxdelay','0','-muxpreload','0','-f','mpegts',o+'.tmp'],check=True);os.replace(o+'.tmp',o)
-def alarm(path,T=7):
-    r=44100;t=np.arange(int(T*r))/r;o=np.zeros_like(t);rs=np.random.default_rng(3)
-    def add(x,at,g):
-        i=int(at*r);n=min(len(x),len(o)-i);o[i:i+n]+=x[:n]*g
-    u=np.arange(int(1.4*r))/r
-    hit=np.sin(2*np.pi*(48*u+38*(1-np.exp(-u*18))/18*2))*np.exp(-u*3.2)+0.45*rs.standard_normal(len(u))*np.exp(-u*16)
-    def stab(fr,d):
-        z=np.arange(int(d*r))/r;s=sum(np.sign(np.sin(2*np.pi*q*z*k))*0.25+np.sin(2*np.pi*q*z*k)*.6 for q in fr for k in(1,1.004));e=np.minimum(z/0.008,1)*np.exp(-z*3.5);x=s*e/len(fr)
-        k=np.exp(-np.arange(200)/14);k/=k.sum();return np.convolve(x,k)[:len(x)]
-    for a in(0,.38,.76):add(hit,a,.95)
-    A=(146.8,220,293.7,349.2);B=(116.5,174.6,233.1,293.7)
-    for i,a in enumerate((0,.38,.76,1.14)):add(stab(A if i<3 else B,.9),a,.42)
-    for a in(2.0,4.6):add(hit,a,1.0);add(stab(B,1.3),a,.42)
-    n=np.arange(int(.9*r))/r;ris=rs.standard_normal(len(n))*(n/.9)**2;add(ris,1.1,.22);add(ris,3.7,.22)
-    for k in range(int((T-2.2)/.2)):
-        z=np.arange(int(.08*r))/r;add(np.sin(2*np.pi*(1174 if k%4==0 else 880)*z)*np.exp(-z*45),2.2+k*.2,.10)
-    o=np.tanh(o*1.25);o*=.92/np.abs(o).max();o[-3000:]*=np.linspace(1,0,3000)
-    with wave.open(path,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((o*32767).astype('<i2').tobytes())
+BIG='highpass=f=70,equalizer=f=140:t=q:w=1:g=4,equalizer=f=320:t=q:w=1:g=-3,equalizer=f=2900:t=q:w=1:g=5,acompressor=threshold=-24dB:ratio=6:attack=4:release=90:makeup=5,aecho=0.85:0.6:38|75:0.22|0.12,loudnorm=I=-10:TP=-1:LRA=5'
+def alarm(path,T,v0,v1):
+    """explosions, war drums, siren and brass; quieter between v0 and v1 while the anchor speaks"""
+    r=44100;N=int(T*r);o=np.zeros(N);bed=np.zeros(N);rs=np.random.default_rng(7)
+    def add(b,x,at,g):
+        i=int(at*r);n=min(len(x),N-i)
+        if n>0:b[i:i+n]+=x[:n]*g
+    def lp(x,k):
+        w=np.hanning(k);return np.convolve(x,w/w.sum(),'same')
+    def boom(d=2.0):
+        u=np.arange(int(d*r))/r;ph=2*np.pi*np.cumsum(34+95*np.exp(-u*9))/r;n=rs.standard_normal(len(u))
+        return np.tanh(2.6*(np.sin(ph)*np.exp(-u*2.0)+lp(n,60)*3.2*np.exp(-u*2.6)+n*.55*np.exp(-u*22)))
+    def crash():
+        u=np.arange(int(1.6*r))/r;return (rs.standard_normal(len(u))-lp(rs.standard_normal(len(u)),9))*np.exp(-u*3.4)
+    def drum(f=70):
+        u=np.arange(int(.45*r))/r;return np.sin(2*np.pi*(f*u+3.2*(1-np.exp(-u*26))))*np.exp(-u*8)+.35*rs.standard_normal(len(u))*np.exp(-u*60)
+    def brass(fs,d,dec=2.4):
+        z=np.arange(int(d*r))/r;x=sum(((q*k*z)%1-.5) for q in fs for k in(.997,1,1.004));x=lp(x,26);return x/np.abs(x).max()*np.minimum(z/.012,1)*np.exp(-z*dec)
+    hits=[0,.6,1.2,1.8]
+    for h in hits:add(o,boom(),h,.9);add(o,crash(),h,.30)
+    m=[(73.4,146.8,220,293.7),(73.4,146.8,220,293.7),(77.8,155.6,233.1,311.1),(77.8,155.6,233.1,311.1),(87.3,174.6,261.6,349.2)]
+    for h,c in zip(hits,m):add(o,brass(c,1.3),h,.55)
+    e=v1+.05
+    for h in(e,e+.32,e+.64):add(o,boom(),h,1.0);add(o,crash(),h,.34)
+    add(o,brass((73.4,146.8,220,293.7,440),2.0,1.5),e+.64,.7)
+    t=np.arange(N)/r;sir=np.sin(2*np.pi*np.cumsum(760+330*np.sin(2*np.pi*1.7*t))/r);sir=np.tanh(2*sir)*.16*np.clip(t/.3,0,1);bed+=sir*np.where(t<2.3,1,.35)
+    b=60/150
+    for k in range(int((T-.1)/(b/2))):
+        x=k*b/2;add(bed,drum(62 if k%8 in(0,3,6) else 96),x,.62 if k%8 in(0,3,6) else .26)
+    for q in range(int(max(0,v0-.1)),int(T)+1,2):add(bed,brass((73.4,110,146.8),1.9,1.0),q,.20)
+    n=np.arange(int(1.0*r))/r;ris=rs.standard_normal(len(n))*n**3
+    add(o,ris,max(0,e-1.0),.35)
+    duck=np.interp(t,[0,v0-.1,v0+.08,v1-.05,v1+.05,T],[1,1,.40,.40,1,1])
+    x=np.tanh((o+bed)*1.15*duck);x*=.95/np.abs(x).max();x[-4000:]*=np.linspace(1,0,4000)
+    with wave.open(path,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((x*32767).astype('<i2').tobytes())
+    return hits+[e,e+.32,e+.64]
+def burst(path,R,seed):
+    im=Image.new('RGBA',(W//2,H//2));d=ImageDraw.Draw(im);rs=np.random.default_rng(seed)
+    for sc,c in((1,(255,120,20,235)),(.72,(255,205,50,245)),(.42,(255,255,235,255))):
+        p=[]
+        for i in range(56):
+            a=i/56*2*np.pi;q=R*sc*(1 if i%2 else .55)*(.75+.5*rs.random());p.append((W/4+np.cos(a)*q*1.35,H/4+np.sin(a)*q))
+        d.polygon(p,fill=c)
+    im.resize((W,H),Image.LANCZOS).save(path)
 def splash(name,place,dist,a,voice=None):
-    T=7;st=Image.new('RGB',(W+400,H),(190,12,28));d=ImageDraw.Draw(st)
-    for x in range(-1200,W+1600,400):d.polygon([(x,H),(x+200,H),(x+200+620,0),(x+620,0)],fill=(212,20,38))
+    v0=2.35;vd=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',voice])) if voice else 2.6
+    v1=v0+vd;T=round((v1+2.3)*30)/30;hits=alarm(G+'alarm.wav',T,v0,v1)
+    st=Image.new('RGB',(W+400,H),(190,12,28));d=ImageDraw.Draw(st)
+    for x in range(-1200,W+1600,400):d.polygon([(x,H),(x+200,H),(x+820,0),(x+620,0)],fill=(212,20,38))
     st.save(G+name+'_bg.png')
     for k,(bgc,fc) in enumerate((((255,255,255),RED),((255,214,60),(150,0,14)))):
         p=Image.new('RGBA',(W,H));d=ImageDraw.Draw(p);d.rectangle((0,300,W,740),fill=bgc+(255,));d.text((960,530),'બ્રેકિંગ ન્યૂઝ',font=fit('બ્રેકિંગ ન્યૂઝ',HD,330,1780),fill=fc,anchor='mm');p.save(G+f'{name}_b{k}.png')
@@ -98,10 +126,15 @@ def splash(name,place,dist,a,voice=None):
         q='જિલ્લો: '+dist;ft=f(HD,64);w=ft.getlength(q);d.rounded_rectangle((960-w/2-40,735,960+w/2+40,835),16,fill=NAVY);d.text((960,787),q,font=ft,fill='white',anchor='mm')
     p.save(G+name+'_p.png')
     p=Image.new('RGBA',(W,H));d=ImageDraw.Draw(p);d.rectangle((0,870,W,1050),fill=(255,255,255,255));d.text((960,963),a,font=fit(a,HD,110,1820),fill=RED,anchor='mm');p.save(G+name+'_a.png')
-    alarm(G+'alarm.wav',T)
+    for i,R in enumerate((190,330,470)):burst(G+f'x{i}.png',R,i)
     inp=[]
-    for q in('_bg','_b0','_b1','_p','_a'):inp+=['-loop','1','-framerate','30','-t',str(T),'-i',G+name+q+'.png']
-    inp+=['-i',G+'alarm.wav']+(['-i',voice] if voice else [])
-    fc=f"[0]crop={W}:{H}:x='mod(t*220,400)':y=0,format=yuv420p[b];[b][1]overlay=0:0:enable='lt(t,2)*lt(mod(t,0.38),0.19)'[c];[c][2]overlay=0:0:enable='lt(t,2)*gte(mod(t,0.38),0.19)'[d];[d][3]overlay=x='-{W}*pow(max(0,1-(t-2)/0.3),2)':y=0:enable='gte(t,2)'[e];[e][4]overlay=x=0:y='220*pow(max(0,1-(t-4.6)/0.25),2)':enable='gte(t,4.6)'[g];[g]fade=t=in:st=0:d=0.1:color=white,fade=t=in:st=2:d=0.12:color=white:enable='between(t,2,2.2)',format=yuv420p[vo];"
-    fc+=("[6]aresample=44100,volume=1.5,adelay=2150:all=1,apad[vv];[5]volume='if(gte(t,2.1)*lt(t,5.5),0.28,0.95)':eval=frame[m];[m][vv]amix=2:duration=first:normalize=0,alimiter=limit=0.95,aformat=channel_layouts=stereo[ao]" if voice else "[5]volume=0.95,aformat=channel_layouts=stereo[ao]")
+    for q in('_bg','_b0','_b1','_p','_a'):inp+=['-i',G+name+q+'.png']
+    for i in range(3):inp+=['-i',G+f'x{i}.png']
+    inp+=['-f','lavfi','-t',str(T),'-i',f'color=black:s={W}x{H}:r=30','-i',G+'alarm.wav']+(['-i',voice] if voice else [])
+    en=lambda lo,hi:'+'.join(f'between(t,{h+lo:.3f},{h+hi:.3f})' for h in hits)
+    S='+'.join(f'gte(t,{h:.3f})*exp(-7*max(0,t-{h:.3f}))' for h in hits)
+    fc=f"[8][0]overlay=x='-mod(t*220,400)':y=0,format=yuv420p[b];[b][1]overlay=0:0:enable='lt(t,2.2)*lt(mod(t,1.2),0.6)'[c];[c][2]overlay=0:0:enable='lt(t,2.2)*gte(mod(t,1.2),0.6)'[d];[d][3]overlay=x='-{W}*pow(max(0,1-(t-2.2)/0.25),2)':y=0:enable='gte(t,2.2)'[e];[e][4]overlay=x=0:y='220*pow(max(0,1-(t-{v1:.2f})/0.22),2)':enable='gte(t,{v1:.2f})'[g];"
+    fc+=f"[g][5]overlay=0:0:enable='{en(0,.066)}'[g1];[g1][6]overlay=0:0:enable='{en(.067,.133)}'[g2];[g2][7]overlay=0:0:enable='{en(.134,.2)}'[g3];"
+    fc+=f"[g3]scale=1996:1123,crop={W}:{H}:x='38+34*sin(t*83)*min(1,{S})':y='21+19*cos(t*97)*min(1,{S})',format=yuv420p[vo];"
+    fc+=(f"[10]aresample=44100,volume=1.25,adelay={int(v0*1000)}:all=1,apad[vv];[9]volume=0.9[m];[m][vv]amix=2:duration=first:normalize=0,alimiter=limit=0.8:level=0,aformat=channel_layouts=stereo[ao]" if voice else "[9]volume=0.8,aformat=channel_layouts=stereo[ao]")
     go(inp,fc,T,name);return T
