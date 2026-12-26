@@ -432,3 +432,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/morari_bapu_portrait.jpg`: calm portrait, best for news cards
 - `assets/people/morari_bapu_speaking.jpg`: speaking, hand raised
 - `assets/people/morari_bapu_katha_smiling.jpg`: at katha, smiling
+
+## Kirtidan Gadhvi photo (given by the user, 26 Dec 2026)
+- `assets/people/kirtidan_gadhvi_mic.jpg`: folk singer, at the microphone, yellow scarf (640x480)
