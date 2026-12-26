@@ -41,3 +41,4 @@ t_khada.ts
 h_atul.ts
 h_panchvati.ts
 t_atul.ts
+t_panchvati.ts
