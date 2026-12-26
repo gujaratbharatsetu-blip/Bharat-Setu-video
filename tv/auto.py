@@ -6,7 +6,7 @@ from slot import *
 from tv3 import *
 RAW='https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/'
 PUB=os.environ.get('PUB','.')            # checkout of live-bulletin
-SINCE=os.environ.get('SINCE','')
+SINCE=max(os.environ.get('SINCE',''),time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-12*3600)))
 sh=lambda *a,**k:subprocess.run(a,capture_output=True,text=True,**k)
 def get(u):return urllib.request.urlopen(u+f'?x={int(time.time())}',timeout=40).read().decode()
 def dur(p):return float(sh('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p).stdout or 0)
