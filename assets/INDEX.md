@@ -458,3 +458,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/places/lathi_bhavani_garden_path.jpg`: garden path, morning; `lathi_tapnu_night.jpg`: people around a bonfire at night, own footage; `assets/people/ehmadbhai_shaikh_lathi_cutout.png`: trader Ehmadbhai Shaikh, background removed
 - `assets/thumbnails/lathi_thandi_*`, `assets/posters/lathi_thandi_whatsapp_plate.jpg`; no reporter named in the source
 - `tools/lathi_thandi/`: builder (`k.py 169|yt|ig`, `thumb.py`, `cut.py`), `voice.mp3` (reuse, do not regenerate); reusable: 60-walker crowd that fades to 8-10, ringing alarm and bed, day tiles with snowflakes, cold wave map. Lathi map pin (719,717)
+
+## King film row, Ekaldham (Bharudia, Kutch), 27 Dec 2026
+- `assets/people/yogi_devnath_bapu_*`: Mahant of Ekaldham, frame and cut-out from our own footage; `assets/places/ekaldham_bharudia_mandir*.jpg`: temple outside and inside, sent by the editor
+- `assets/posters/king_film_*`: film company's posters and publicity pictures (not our own), sent by the editor
+- `assets/thumbnails/king_ekaldham_*`, `assets/posters/king_ekaldham_whatsapp_plate.jpg`; reporter N. Vishwakarma, Kutch district reporter
+- `tools/king_ekaldham/`: builder (`build.py`, `short.py yt|ig`, `page.py`, `plate.py`, `cut.py`), `voice.mp3` (reuse, do not regenerate; it speaks the old reporter name); reusable: film strip cut by scissors, two-panel question, timeline. Ekaldham map pin approx (515,305)
