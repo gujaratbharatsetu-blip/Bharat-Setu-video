@@ -246,7 +246,7 @@
 "rep": null,
 "p": "2026-12-27T11:58",
 "pip": "pip/JeZoyXUVRjQ.mp4",
-"lab": "બ્રેકિંગ ન્યૂઝ",
+"lab": "મોટા સમાચાર",
 "top": false,
 "no": 5,
 "nx": [
@@ -255,6 +255,9 @@
 "t_lFDDR6hCZGU"
 ],
 "tk": [
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
+"t_p9ZVT2NwOhE",
 "t_A3_hDTPgY8U",
 "t_JeZoyXUVRjQ",
 "t__5of_oPPu1I",
@@ -285,7 +288,8 @@
 "t_choki",
 "t_akhilesh",
 "t_patang"
-]
+],
+"look": 4
 },
 {
 "k": "t__5of_oPPu1I",
