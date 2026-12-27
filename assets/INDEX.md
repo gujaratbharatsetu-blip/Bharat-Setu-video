@@ -498,3 +498,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-27-jetpur-pradushan-pinddaan/`: long 16:9 (138.7 s), Short 12.9 s, Instagram 11.8 s, thumbnail, cover, WhatsApp plate
 - `assets/photos/jetpur_pradushan_pinddaan/clip_*.jpg`: Bhadar river dark water with white foam (584), ritual frames (own footage); `assets/people/jetpur_pinddaan_priest_cutout.png`: use for this story only
 - `tools/jetpur_pradushan_pinddaan/k.py`: reusable scenes: garlanded photo frame, factory-to-sea pipeline, Jetpur-Porbandar route map, under-the-sea with drawn whale shark, ZLD closed loop. `voice.mp3` + `tail.mp3`: reuse, do not regenerate
+
+- `assets/brand/cta_youtube.wav`: Short ending voice "નીચેની લિંક પર ક્લિક કરો અને જુઓ પૂરો અહેવાલ" (3.1 s), reuse in every YouTube Short
+- `assets/brand/cta_instagram.wav`: Reel ending voice "બાયોમાં આપેલી લિંક પર ક્લિક કરો અને જુઓ પૂરો અહેવાલ" (3.55 s), reuse in every Instagram video
+- Ending builder and samples: `tools/ending_sample/ending.py` (`yt` or `ig`)
