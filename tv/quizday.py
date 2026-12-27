@@ -2,7 +2,7 @@
 import re,sys,os,time,json,subprocess
 os.environ.setdefault('PUB','.');import auto,googly as g
 DAY0=(1798396200+19800)//86400   # 28 Dec 2026
-SAD=re.compile('akasmat|accident|mot[-_]|maut|death|hatya|murder|aapghat|suicide|dushkarm|rape|sushasan|shraddhanjali|અકસ્માત|મોત|મૃત|હત્યા|આપઘાત|દુષ્કર્મ|ખૂન|શ્રદ્ધાંજલિ|નિધન',re.I)
+SAD=re.compile('akasmat|accident|mot[-_]|maut|death|hatya|murder|aapghat|suicide|dushkarm|rape|sushasan|shraddhanjali|અકસ્માત|મોત|મૃત|હત્યા|આપઘાત|દુષ્કર્મ|ખૂન|શ્રદ્ધાંજલિ|નિધન|ઢળી|ભોગ',re.I)
 def main():
     B=json.load(open(g.Q+'bank.json'));d=max(0,(int(time.time())+19800)//86400-DAY0);n=6;b=[B[(d*n+i)%len(B)] for i in range(n)]
     st=sorted(auto.load(),key=lambda s:s['p'],reverse=True);cl=[]
