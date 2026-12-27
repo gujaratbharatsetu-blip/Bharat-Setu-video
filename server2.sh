@@ -22,8 +22,25 @@ echo "stop at $(date -d @$END)"
   done ) &
 DL=$!
 until [ -f 1.ts ]; do sleep 1; done
+# sched.txt: "HHMM file file": these files play together between two stories, at the first change after that Indian time
+mkdir -p sch
+min(){ echo $(( ($(date +%s)+19800)%86400/60 )); }
+( while :; do
+    get sched.txt > sch/l.new 2>/dev/null && mv sch/l.new sch/l
+    [ -f sch/l ] && while read -r t fs; do
+      case "$t" in [0-2][0-9][0-5][0-9]) ;; *) continue;; esac
+      d=$(( (1${t%??}-100)*60+1${t#??}-100-$(min) )); [ $d -le 10 ] && [ $d -ge -${LATE:-10} ] && [ ! -e sch/$t ] && [ ! -e sch/$t.done ] || continue
+      rm -rf sch/$t.p; mkdir -p sch/$t.p; i=1; ok=1
+      for f in $fs; do curl -fsSL --retry 5 -m 200 -o sch/$t.p/$i.ts "$V/$f" || ok=; i=$((i+1)); done
+      [ -n "$ok" ] && mv sch/$t.p sch/$t && echo "ready $t $fs" >&2
+    done < sch/l
+    sleep ${POLL:-40}
+  done ) &
+SCH=$!
+due(){ for q in sch/[0-9][0-9][0-9][0-9]; do [ -d "$q" ] || continue; t=${q#sch/}; x=$(( $(min)-(1${t%??}-100)*60-1${t#??}+100 )); [ $x -ge 0 ] || continue
+    if [ $x -le 12 ]; then echo "quiz $t" >&2; for z in $q/*.ts; do cat $z || return 1; done; fi; mv $q $q.done; rm -f $q.done/*; return 0; done; }
 feed(){ n=$(ls | grep '\.ts$' | sort -n | head -1); n=${n%.ts}
-  while :; do while [ ! -f $n.ts ]; do sleep 0.2; done; cat $n.ts || return; rm -f $n.ts; n=$((n+1)); done; }
+  while :; do while [ ! -f $n.ts ]; do sleep 0.2; done; due || return; cat $n.ts || return; rm -f $n.ts; n=$((n+1)); done; }
 OUT="${TESTOUT:-rtmps://a.rtmps.youtube.com:443/live2/$STREAM_KEY}"
 echo "LIVE START v2"
 ( while sleep 20; do echo "$(date +%T) $(grep -E '^(out_time|speed)=' pr 2>/dev/null | tail -2 | tr '\n' ' ')"
@@ -35,4 +52,4 @@ while [ $(date +%s) -lt $END ]; do
   s=$(stop_at); [ -n "$s" ] && END=$s
   sleep 1
 done
-kill $DL $MON 2>/dev/null; echo "FINISHED"
+kill $DL $MON $SCH 2>/dev/null; echo "FINISHED"
