@@ -514,3 +514,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Khapat soil mining allegation (Una, Gir Somnath), 28 Dec 2026, reporter Rajak Naya
 - `assets/photos/khapat_mati/`: own clip (33 s; usable parts about 2-4 s, 9-10 s, 30-33 s) and still of tractor with loaded trolley. Allegation only, not proven
+
+## Leaders' photos in the app (Gujarat Diary): look here first for any MLA or MP
+- `website/neta/<id>.webp` (260x260, use as a small card only), names, seats and districts in `website/diary.json` ("f": 1 means a photo exists). Una: m93 Kalubhai Rathod; Somnath m90; Talala m91; Kodinar m92; CM m41
