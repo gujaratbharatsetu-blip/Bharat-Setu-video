@@ -81,10 +81,10 @@ def main():
     T0=time.time();day=(int(T0)+19800)//86400*86400-19800;b=z.today();pick=z.picker(8);done=set();C=None
     if os.environ.get('CHECK'):
         print('YouTube key:',ask('channels',part='statistics',id=CH)['items'][0]['statistics'].get('subscriberCount'),'subscribers');assert say(line('Ramesh Patel','Rajula'),'t.mp3');print('voice key: works',os.path.getsize('t.mp3'))
-        v=[x['id']['videoId'] for x in ask('search',part='id',eventType='live',type='video',q='gujarati news live',maxResults=8)['items']]   # any public live: can its chat be read with the key?
+        v=[x['id']['videoId'] for x in ask('search',part='id',eventType='live',type='video',q='aaj tak live',order='viewCount',maxResults=10)['items']]   # any public live: can its chat be read with the key?
         c=[x['liveStreamingDetails'].get('activeLiveChatId') for x in ask('videos',part='liveStreamingDetails',id=','.join(v))['items']];c=[x for x in c if x]
-        for x in c[:3]:
-            try:r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=x,maxResults=2000);print('chat works:',len(r['items']),'messages');break
+        for x in c[:5]:
+            try:r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=x,maxResults=2000);n=len(r['items']);time.sleep(12);r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=x,pageToken=r['nextPageToken']);print('chat works:',n,'messages, then',len(r['items']),'types',{i['snippet']['type'] for i in r['items']})
             except Exception as e:print('chat error',e)
         return
     for i in range(1,7):
