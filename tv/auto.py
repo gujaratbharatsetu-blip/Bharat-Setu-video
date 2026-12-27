@@ -39,7 +39,8 @@ def find(v):
     gw={z for z in map(gsk,re.findall('[\u0A80-\u0AFF]+',v['t'])) if len(z)>=3}
     score=lambda x:len([z for z in w if z in x.lower()])+2*len(gw&{sk(q) for q in re.findall('[a-z]{4,}',x.lower())})
     days=sorted({x.split('/')[1][:10] for x in fs if x.startswith('videos/')})[-3:]
-    c=[(score(x),x) for x in fs if '/' not in x or x.split('/')[1][:10] in days]
+    used={z['src'] for z in load()}   # a file that already runs as another story is never this one
+    c=[(score(x),x) for x in fs if x not in used and ('/' not in x or x.split('/')[1][:10] in days)]
     for n,x in sorted(c,reverse=True):
         if not n:break
         if '/' not in x and n<2:continue
