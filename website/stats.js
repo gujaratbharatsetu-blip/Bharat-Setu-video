@@ -1,6 +1,6 @@
 // Visitor counting (Google Analytics, property "Bharat Setu Website"). Only counts are sent: never names, numbers or anything typed in a form.
 // The automatic "enhanced measurement" is switched off in Analytics on purpose, because it would send the WhatsApp links with the form text in them.
-{const ID='G-T1T1T72VWJ',LIVE=location.hostname==='bharatsetunews.com';
+{const ID='G-T1T1T72VWJ',LIVE=location.hostname==='app.bharatsetunews.com';
 const APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 window.dataLayer=window.dataLayer||[];const g=function(){dataLayer.push(arguments)};
 window.stat=(n,o)=>{if(LIVE)g('event',n,o||{})};

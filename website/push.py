@@ -81,7 +81,7 @@ def send(t,k,m):
         name,s=x; o=m(places(s['p'])) if callable(m) else m
         if not o: return 'other district'
         try:
-            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'].partition('.')[0],'auth':s['a']}},json.dumps(o,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://bharatsetunews.com'},ttl=43200,headers={'Urgency':'high'},timeout=20,requests_session=ses); ok.append(name.split('/')[-1]); return 'sent'
+            webpush({'endpoint':s['e'],'keys':{'p256dh':s['p'].partition('.')[0],'auth':s['a']}},json.dumps(o,ensure_ascii=False).encode(),vapid_private_key=k['priv'],vapid_claims={'sub':'https://app.bharatsetunews.com'},ttl=43200,headers={'Urgency':'high'},timeout=20,requests_session=ses); ok.append(name.split('/')[-1]); return 'sent'
         except WebPushException as e:
             c=getattr(e.response,'status_code',0)
             if c in(404,410): call('https://firestore.googleapis.com/v1/'+name,t,'DELETE'); return 'gone'
@@ -138,7 +138,7 @@ def messages(t,k,q=None):
         ok=send(t,k,{'title':m['h'],'body':m['b'],'url':m['l'],'tag':'m-'+m['id']}); mark(t,m['id'],{'n':len(ok),'g':' '.join(hashlib.sha256((p+m['id']).encode()).hexdigest()[:12] for p in ok[:20000])})
 def bhav(t,day):
     """Keeps yesterday's last gold and silver price (rupees per gram x 10000, without duty) for the arrows in the app: poll/bhav."""
-    r=urllib.request.Request('https://xaus.com/api/v1/spot?currency=INR&compact=1',headers={'User-Agent':'BharatSetuNews/1.0 (+https://bharatsetunews.com/)'})
+    r=urllib.request.Request('https://xaus.com/api/v1/spot?currency=INR&compact=1',headers={'User-Agent':'BharatSetuNews/1.0 (+https://app.bharatsetunews.com/)'})
     j=json.loads(urllib.request.urlopen(r,timeout=20).read()); c=[round(j[x]*j['fx_rate']/31.1034768*1e4) for x in('spot_usd_oz','silver_usd_oz')]
     if not(1e6<c[0]*1.0<1e9 and 1e5<c[1]<5e7): raise ValueError(c)
     try: f={k:int(v['integerValue']) for k,v in call(f'{DB}/poll/bhav',t)['fields'].items()}

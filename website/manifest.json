@@ -8,8 +8,8 @@
  "categories": [
   "news"
  ],
- "start_url": "app.html",
- "scope": "app",
+ "start_url": "./",
+ "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#b20e1c",
@@ -42,7 +42,7 @@
  "shortcuts": [
   {
    "name": "મારા જિલ્લાના સમાચાર",
-   "url": "app.html#district",
+   "url": "./#district",
    "icons": [
     {
      "src": "icon-192.png",
@@ -53,7 +53,7 @@
   },
   {
    "name": "વીડિયો",
-   "url": "app.html#videos",
+   "url": "./#videos",
    "icons": [
     {
      "src": "icon-192.png",
@@ -64,7 +64,7 @@
   },
   {
    "name": "સમાચાર મોકલો",
-   "url": "app.html#send",
+   "url": "./#send",
    "icons": [
     {
      "src": "icon-192.png",
