@@ -32,7 +32,7 @@ def lid(im,x,y,rx,ry,col,a=0,k=1.):
     else:cv2.line(q,(int((r-rx)*s),yy),(int((r+rx)*s),yy),(28,20,18),int(3*s),cv2.LINE_AA)
     im[y-r:y+r,x-r:x+r]=cv2.resize(q,(2*r,2*r),interpolation=cv2.INTER_AREA)
 def bl(t,o=0,per=3.1):
-    q=(t+o)%per;return 1. if .05<q<.15 else (.6 if q<.2 else 0)
+    q=(t+o)%per;return 1. if q<.13 else 0
 def tk(t,on):   # how open the mouth is while speaking, 0..1
     if not on:return 0.
     v=.55*abs(S(t*11.3))+.35*abs(S(t*7.1+1))+.2*S(t*17);return min(1,max(0,v))
@@ -50,26 +50,29 @@ def cot(t,lion=0,crow=0,sleep=0):
     fl=S(t*9.5) if crow else S(t*3)*.35
     rot(im,1560,110,120,120,1420,235,-9*fl);rot(im,1060,95,75,75,1190,180,9*fl);mv(im,1380,220,260,210,3*S(t*3.1),9*S(t*4.7) if crow else 5*S(t*2))
     rot(im,1270,830,45,60,1235,900,9*S(t*2.4));br=S(t*(1.5 if sleep else 2.1));mv(im,760,760,210,130,0,-5*br);rot(im,540,600,170,150,470,760,1.6*S(t*1.1)+(2.2*S(t*5.3) if lion else 0));return im
-def yard(t,lion=0,ram=0,wife=0,crow=0):
+def yard(t,lion=0,ram=0,wife=0,crow=0,bare=0):
     im=P['yard'].copy();o=tk(t,lion)
-    mv(im,497,352,46,34,0,-17*(1-o));lid(im,436,232,24,26,YEL,-6,bl(t,.7));lid(im,521,223,17,20,YEL,-6,bl(t,.7))
-    r=tk(t,ram);mv(im,872,440,38,26,0,-7+17*r);lid(im,868,327,13,18,SK,8,bl(t,2.0,2.7));lid(im,921,350,19,20,SK,12,bl(t,2.0,2.7))
+    if not bare:
+        mv(im,497,352,46,34,0,-17*(1-o));lid(im,436,232,24,26,YEL,-6,bl(t,.7));lid(im,521,223,17,20,YEL,-6,bl(t,.7))
+        r=tk(t,ram);mv(im,872,440,38,26,0,-7+17*r);lid(im,868,327,13,18,SK,8,bl(t,2.0,2.7));lid(im,921,350,19,20,SK,12,bl(t,2.0,2.7))
     w=tk(t,wife);
     if wife:
         s=4;p=cv2.resize(im[360:410,1230:1295],None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC);h=2+8*w;cv2.ellipse(p,(int(31*s),int((23+h*.6)*s)),(int((14-2*w)*s),int(h*s)),4,0,360,(46,30,110),-1,cv2.LINE_AA);cv2.ellipse(p,(int(31*s),int((23+h*1.0)*s)),(int(8*s),int(max(1,h*.4)*s)),4,0,360,(110,110,232),-1,cv2.LINE_AA);im[360:410,1230:1295]=cv2.resize(p,(65,50),interpolation=cv2.INTER_AREA)
         mv(im,1255,420,40,22,0,7*w)
     lid(im,1237,321,15,20,SKW,-6,bl(t,1.5,3.6));lid(im,1303,336,20,19,SKW,-6,bl(t,1.5,3.6))
     mv(im,1645,440,34,28,-6,-24*(1-tk(t,crow)));lid(im,1617,338,15,19,BLU,0,bl(t,.2,2.4));lid(im,1667,359,23,25,BLU,0,bl(t,.2,2.4))
-    a=(5*S(t*7.5)) if lion else 1.2*S(t*2);rot(im,650,450,95,85,565,500,a)
-    rot(im,480,240,170,170,460,410,(2.2*S(t*4.9) if lion else 1.*S(t*1.6)));rot(im,900,330,95,110,900,470,(2.6*S(t*5.2) if ram else 1.2*S(t*1.3+1)));rot(im,1270,320,105,120,1290,460,(2.2*S(t*4.4) if wife else 1.1*S(t*1.2)))
-    rot(im,1640,360,105,110,1700,520,(4*S(t*6.2) if crow else 2*S(t*1.9)));rot(im,1390,480,50,48,1400,560,1.6*S(t*1.7));rot(im,100,690,50,60,150,750,9*S(t*2.2))
+    if not bare:
+        a=(5*S(t*7.5)) if lion else 1.2*S(t*2);rot(im,650,450,95,85,565,500,a)
+        rot(im,480,240,170,170,460,410,(2.2*S(t*4.9) if lion else 1.*S(t*1.6)));rot(im,900,330,95,110,900,470,(2.6*S(t*5.2) if ram else 1.2*S(t*1.3+1)))
+    rot(im,1270,320,105,120,1290,460,(4*S(t*4.4) if wife else 2*S(t*1.2)));mv(im,1330,470,120,75,5*S(t*2.1),-7*abs(S(t*2.1)))
+    rot(im,1640,360,105,110,1700,520,(4*S(t*6.2) if crow else 2*S(t*1.9)));rot(im,1390,480,50,48,1400,560,1.6*S(t*1.7));0 if bare else rot(im,100,690,50,60,150,750,9*S(t*2.2))
     mv(im,1500,110,260,70,6*S(t*1.4),3*S(t*2.1));mv(im,450,520,110,80,0,-3*S(t*2));return im
 def board(t,lion=1,crow=0):
     im=P['board'].copy();mv(im,548,450,46,32,0,-17*(1-tk(t,lion)));lid(im,484,342,20,23,YEL,-6,bl(t,.5));lid(im,560,321,15,18,YEL,-6,bl(t,.5))
     mv(im,277,392,26,20,-4,-12*(1-tk(t,crow)));lid(im,250,342,18,20,BLU,0,bl(t,1.4,2.6));lid(im,290,311,12,16,BLU,0,bl(t,1.4,2.6))
-    rot(im,930,460,190,150,720,520,2.6*S(t*2.7));rot(im,510,330,165,150,520,500,1.7*S(t*4.3) if lion else .8*S(t*1.5));rot(im,250,380,85,110,290,540,3*S(t*2.9));rot(im,215,770,40,50,300,820,10*S(t*2.3));return im
+    rot(im,510,330,165,150,520,500,1.7*S(t*4.3) if lion else .8*S(t*1.5));rot(im,250,380,85,110,290,540,4*S(t*2.9));rot(im,150,480,38,42,190,500,16*S(t*5.3));rot(im,205,670,60,60,330,620,8*S(t*3.7) if lion else 2*S(t*1.7));rot(im,215,770,40,50,300,820,10*S(t*2.3));return im
 def kago(t,crow=1):
-    im=P['kago'].copy();mv(im,1480,480,95,62,-6,-62*(1-tk(t*.9,crow))*(1 if crow else 1));rot(im,980,480,150,95,1330,540,3.4*S(t*8));mv(im,1500,760,300,200,0,7*S(t*11));rot(im,1520,300,240,220,1560,560,2.4*S(t*5.7));mv(im,300,180,240,120,6*S(t*1.3),4*S(t*1.9));return im
+    im=P['kago'].copy();mv(im,1480,480,95,62,-6,-62*(1-tk(t*.9,crow))*(1 if crow else 1));mv(im,1500,760,300,200,0,7*S(t*11));rot(im,1520,300,240,220,1560,560,2.4*S(t*5.7));mv(im,300,180,240,120,6*S(t*1.3),4*S(t*1.9));return im
 def duop(t,lion=0,crow=0,im=None):
     im=P['duo'].copy() if im is None else im.copy();lid=globals()['lid'] if im.ndim==3 else (lambda *a:None);mv(im,772,350,46,32,0,-17*(1-tk(t,lion)) if lion else 0);lid(im,706,221,24,26,YEL,-6,bl(t,.9));lid(im,797,202,17,20,YEL,-6,bl(t,.9))
     mv(im,1262,524,40,26,-4,-16*(1-tk(t,crow)) if crow else 0);lid(im,1222,419,25,28,BLU,0,bl(t,.1,2.5));lid(im,1292,392,16,21,BLU,0,bl(t,.1,2.5))
