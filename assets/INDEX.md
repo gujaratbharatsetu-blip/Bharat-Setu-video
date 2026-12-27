@@ -465,3 +465,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/king_ekaldham_*`, `assets/posters/king_ekaldham_whatsapp_plate.jpg`; reporter N. Vishwakarma, Kutch district reporter
 - `tools/king_ekaldham/`: builder (`build.py`, `short.py yt|ig`, `page.py`, `plate.py`, `cut.py`), `voice.mp3` (reuse, do not regenerate; it speaks the old reporter name); reusable: film strip cut by scissors, two-panel question, timeline. Ekaldham map pin approx (515,305)
 - `assets/places/fatepura_zalod_road_kaam_bike.jpg`: Fatepura (Dahod) Zalod road RCC work, workers digging, bike passing, from user, 27 Dec 2026
+- `assets/people/jasvantsinh_bhabhor_mp_dahod.jpg`: Jasvantsinh Bhabhor, MP Dahod (portrait, white background), from user, 27 Dec 2026
