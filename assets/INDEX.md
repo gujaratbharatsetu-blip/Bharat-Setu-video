@@ -504,4 +504,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Ending builder and samples: `tools/ending_sample/ending.py` (`yt` or `ig`)
 
 ## YouTube thumbnail style, final (owner's choice, 28 Dec 2026)
-- Every thumbnail uses the white style: copy `tools/jafrabad_medical_camp/thumb.py`. Do not use `tools/thumb_new/thumb.py` (footage style).
+- Every thumbnail: white left side with the text, real footage behind on the right, cut-out person in front. Call `white()` in `tools/thumb_white/thumb.py` (example: `tools/jetpur_pradushan_pinddaan/thumb_white.py`). Do not use `tools/thumb_new/thumb.py` (footage style).

@@ -1,4 +1,4 @@
-"""NOT IN USE since 28 Dec 2026: the owner chose the white style for every thumbnail, see tools/jafrabad_medical_camp/thumb.py.
+"""NOT IN USE since 28 Dec 2026: the owner chose the white style for every thumbnail, see tools/thumb_white/thumb.py.
 BHARAT SETU YouTube thumbnail, style approved by the owner on 27 Dec 2026: real footage behind, cut-out person with white edge,
 red place tag, white line, red line in a white box, original logo.
 bg=frame('video.mp4',19,(0,0,1315,740)); th(bg,'person_cutout.png',960,800,'place','line 1','line 2','out.jpg',by=1090)
