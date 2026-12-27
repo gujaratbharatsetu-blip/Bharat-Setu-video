@@ -315,33 +315,22 @@ const gtxt=()=>BV?'10 ગ્રામ '+rs(BV.g*10,10):'આજનો લાઈ�
 const PC={'ભાજપ':'#f07d1a','કોંગ્રેસ':'#1f7fd1','આપ':'#11a7a0','સપા':'#c2185b','અપક્ષ':'#7b8190'},house=a=>{const p=[],R=[60,76,92,108,124,140,156],T=R.reduce((x,y)=>x+y,0);let left=182;R.forEach((r,k)=>{const n=k===R.length-1?left:Math.round(182*r/T);left-=n;for(let i=0;i<n;i++){const t=Math.PI*(1-i/(n-1));p.push([t,170+r*Math.cos(t),168-r*Math.sin(t)])}});p.sort((x,y)=>y[0]-x[0]);
  const o=Object.keys(PC).flatMap(k=>a.filter(m=>m.p===k)),d=E('div',{className:'hs'});d.innerHTML='<svg viewBox="0 0 340 178" role="img" aria-label="182 બેઠકમાં પક્ષ પ્રમાણે ધારાસભ્યો">'+p.map(([,x,y],i)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5.600" fill="'+PC[o[i].p]+'" style="animation-delay:'+i*4+'ms"/>').join('')+'<text x="170" y="164">182</text></svg>';
  d.append(E('p',{},...Object.keys(PC).map(k=>E('span',{},E('i',{style:'background:'+PC[k]}),k+' '+a.filter(m=>m.p===k).length))));return d};
-// The Uttarayan card: the photo is the "moon" (ચાંદ) of a big paper kite over the roofs of the pol
-const ukite=(g,lg,tx,nm,sb)=>{const W=1080,poly=(a,f)=>{g.fillStyle=f;g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()},
- q=g.createLinearGradient(0,0,0,1735);[[0,'#0b5fa5'],[.4,'#2f9bdc'],[.74,'#a9def5'],[.86,'#ffe9b8'],[1,'#ffcf7a']].forEach(([a,c])=>q.addColorStop(a,c));g.fillStyle=q;g.fillRect(0,0,W,1735);
- const cl=(x,y,k)=>{g.fillStyle='rgba(255,255,255,.55)';g.beginPath();for(const[a,b,c]of[[0,0,50],[58,-22,62],[128,-4,52],[180,12,34]]){g.moveTo(x+a*k+c*k,y+b*k);g.arc(x+a*k,y+b*k,c*k,0,7)}g.rect(x-20*k,y+8*k,200*k,38*k);g.fill()};cl(-60,520,1);cl(880,640,1.1);cl(60,1240,.8);
- // a kite: two colours, spine, bow and tail
- const kt=(x,y,z,a,c1,c2,big)=>{const w=z*.94;g.save();g.translate(x,y);g.rotate(a);if(big){g.shadowColor='rgba(4,30,70,.35)';g.shadowBlur=50;g.shadowOffsetY=26}poly([[0,-z],[w,0],[0,z],[-w,0]],c1);g.shadowColor='transparent';poly([[0,-z],[w,0],[0,0]],c2);poly([[0,z],[-w,0],[0,0]],c2);
-  g.strokeStyle='rgba(80,40,10,.55)';g.lineWidth=Math.max(2,z*.013);g.beginPath();g.moveTo(0,-z);g.lineTo(0,z);g.moveTo(-w,0);g.quadraticCurveTo(0,-z*.86,w,0);g.stroke();poly([[0,z*.9],[z*.17,z*1.2],[-z*.17,z*1.2]],c1);g.restore()};
- g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;for(const[a,b,c,d,e,f]of[[150,410,230,900,60,1600],[945,430,850,980,1010,1620],[960,1190,900,1400,800,1610]]){g.beginPath();g.moveTo(a,b);g.quadraticCurveTo(c,d,e,f);g.stroke()}
- kt(150,400,78,-.3,'#ffd21f','#e2571e');kt(945,420,88,.28,'#17a05d','#fff3c4');kt(960,1180,62,-.2,'#7b2fbf','#ffd21f');
- // the big kite's own string runs down to the roof
- g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.moveTo(540,1210);g.quadraticCurveTo(330,1330,112,1530);g.stroke();
- kt(540,735,490,0,'#d4145a','#ffc91f',1);
- const X=540,Y=735,R=276;g.fillStyle='#fff';g.beginPath();g.arc(X,Y,R+16,0,7);g.fill();g.save();g.beginPath();g.arc(X,Y,R,0,7);g.clip();g.fillStyle='#fff';g.fillRect(X-R,Y-R,2*R,2*R);
- if(CD.p){const a=CD.p.width,b=CD.p.height,m=Math.min(a,b);g.drawImage(CD.p,(a-m)/2,b>a?(b-m)*.25:0,m,m,X-R,Y-R,2*R,2*R)}else g.drawImage(lg,X-235,Y-176,470,352);g.restore();
- // roofs, with people flying kites
- const rf=(x,y,w,c)=>{g.fillStyle=c;g.fillRect(x,y,w,1735-y);g.fillRect(x-10,y-14,w+20,18);for(let i=x+6;i<x+w-10;i+=34)g.fillRect(i,y-38,12,26);g.fillRect(x-10,y-46,w+20,10)};
- const man=(x,y,k,c)=>{g.save();g.translate(x,y);g.scale(k,1);g.fillStyle=g.strokeStyle=c;g.beginPath();g.arc(0,-92,15,0,7);g.fill();g.beginPath();g.roundRect(-15,-74,30,50,10);g.fill();g.lineWidth=11;g.lineCap='round';g.beginPath();g.moveTo(-8,-28);g.lineTo(-9,0);g.moveTo(8,-28);g.lineTo(11,0);g.moveTo(10,-66);g.lineTo(34,-98);g.moveTo(10,-60);g.lineTo(38,-74);g.stroke();g.restore()};
- rf(0,1668,250,'#8c3b1e');rf(262,1690,300,'#6d2a17');rf(575,1660,230,'#8c3b1e');rf(818,1684,262,'#6d2a17');man(74,1626,1,'#3a1208');man(176,1626,-1,'#3a1208');man(905,1642,1,'#3a1208');man(1010,1642,-1,'#3a1208');
- g.shadowColor='rgba(4,30,70,.45)';g.shadowBlur=14;tx('ઉત્તરાયણની હાર્દિક શુભેચ્છા',165,86,900,'#fff');g.shadowColor='transparent';
- tx(nm,sb?1432:1455,92,900,'#10245e');if(sb)tx(sb,1512,48,700,'#8a1030')};
+// The Uttarayan card: the round photo stands where the string of the big kite ends, so the person seems to fly it. The picture (ny/ut.webp) has to be covered by the circle: do not move or shrink it
+const ukite=(g,lg,ph,tx,nm,sb)=>{const W=1080,X=470,Y=950,R=388;g.drawImage(ph,0,0,W,1300);
+ let q;
+ g.fillStyle='#fff';g.fillRect(0,1290,W,630);g.fillStyle='#e3a72c';g.fillRect(0,1282,W,12);
+ g.save();g.shadowColor='rgba(30,10,0,.5)';g.shadowBlur=40;g.shadowOffsetY=10;q=g.createLinearGradient(X-R,Y-R,X+R,Y+R);q.addColorStop(0,'#ffe9a6');q.addColorStop(.5,'#d9971f');q.addColorStop(1,'#ffdf83');g.fillStyle=q;g.beginPath();g.arc(X,Y,R+20,0,7);g.fill();g.restore();
+ g.save();g.beginPath();g.arc(X,Y,R,0,7);g.clip();g.fillStyle='#fff';g.fillRect(X-R,Y-R,2*R,2*R);
+ if(CD.p){const a=CD.p.width,b=CD.p.height,m=Math.min(a,b);g.drawImage(CD.p,(a-m)/2,b>a?(b-m)*.25:0,m,m,X-R,Y-R,2*R,2*R)}else g.drawImage(lg,X-300,Y-225,600,449);g.restore();
+ tx('ઉત્તરાયણની હાર્દિક શુભેચ્છા',1462,82,900,'#b20e1c');tx(nm,sb?1590:1615,88,900,'#10245e');if(sb)tx(sb,1668,48,700,'#8a5a00');
+ g.fillStyle='#f3f4f8';g.fillRect(0,1735,W,185)};
 // ---- New Year greeting card with the person's own name, line and photo. It is drawn on the phone itself; nothing is sent anywhere
 const CD={n:'',v:'',p:null,s:0},cimg=u=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=x;i.src=u}),
- cdraw=async c=>{const my=cdraw.k=(cdraw.k||0)+1,g=c.getContext('2d'),W=1080,H=1920,[lg,ph]=await Promise.all([cimg('logo.webp'),CD.s||UT?null:cimg('ny/2027.webp'),document.fonts.load('900 60px "Noto Sans Gujarati"','શુ'),document.fonts.load('700 60px "Noto Sans Gujarati"','શુ2')]);if(my!==cdraw.k)return;
+ cdraw=async c=>{const my=cdraw.k=(cdraw.k||0)+1,g=c.getContext('2d'),W=1080,H=1920,[lg,ph]=await Promise.all([cimg('logo.webp'),UT?cimg('ny/ut.webp'):CD.s?null:cimg('ny/2027.webp'),document.fonts.load('900 60px "Noto Sans Gujarati"','શુ'),document.fonts.load('700 60px "Noto Sans Gujarati"','શુ2')]);if(my!==cdraw.k)return;
   const F='"Noto Sans Gujarati",system-ui,sans-serif',tx=(t,y,z,w,f,m=W-110)=>{g.font=w+' '+z+'px '+F;const k=g.measureText(t).width;if(k>m)g.font=w+' '+Math.floor(z*m/k)+'px '+F;g.fillStyle=f;g.textAlign='center';g.fillText(t,W/2,y)};
   const foot=()=>{g.drawImage(lg,150,1744,223,167);g.textAlign='left';g.fillStyle='#5b6070';g.font='700 34px '+F;g.fillText('તમારું કાર્ડ બનાવો, મફત',410,1808);g.fillStyle='#b20e1c';g.font='800 42px '+F;g.fillText('app.bharatsetunews.com',410,1868)};
   g.clearRect(0,0,W,H);const nm=CD.n.trim()||'તમારું નામ',sb=CD.v.trim();
-  if(UT){ukite(g,lg,tx,nm,sb);g.fillStyle='#fff';g.fillRect(0,1735,W,185);foot();return}
+  if(UT){ukite(g,lg,ph,tx,nm,sb);foot();return}
   if(!CD.s){g.drawImage(ph,0,30,720,900,0,0,W,1350);g.fillStyle='#fff';g.fillRect(0,1330,W,590);g.fillStyle='#e3a72c';g.fillRect(0,1322,W,12);
    tx('નવા વર્ષની હાર્દિક શુભેચ્છા',1435,78,900,'#b20e1c');tx('2027 સુખ, શાંતિ અને સફળતા આપે',1508,44,600,'#26262e');tx(nm,sb?1618:1645,80,900,'#10245e');if(sb)tx(sb,1690,46,700,'#8a5a00');
    g.fillStyle='#f3f4f8';g.fillRect(0,1735,W,185);foot()}
