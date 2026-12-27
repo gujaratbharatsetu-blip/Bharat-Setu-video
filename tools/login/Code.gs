@@ -36,6 +36,7 @@ const mob = m => { m = String(m || '').replace(/\D/g, '').slice(-10); if (!/^[6-
 const sms = (p, d) => { const k = PR.getProperty('SM_KEY'); if (!k) throw 'off';
   const r = UrlFetchApp.fetch('https://api.startmessaging.com/otp/' + p, { method: 'post', contentType: 'application/json', headers: { 'X-API-Key': k }, payload: JSON.stringify(d), muteHttpExceptions: true });
   let j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {} return { ok: r.getResponseCode() < 300, c: r.getResponseCode(), j: j, s: r.getContentText() }; };
+const GN = ['લાઈટ', 'પીવાનું પાણી', 'રસ્તો', 'ગટર અને સફાઈ', 'દવાખાનું', 'શાળા', 'એસ.ટી. બસ'];
 const A = {
   otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; const C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
     const all = PR.getProperty('DAY') === d ? +PR.getProperty('DAYN') : 0, one = +C.get('n' + m) || 0;
@@ -74,7 +75,8 @@ const A = {
     const d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy');
     // Visitor counts of the website and the app, left there every five minutes by tools/stats
     let web = null; try { web = JSON.parse(tab('આંકડા').getRange('A1').getValue()); } catch (e) {}
-    return { web: web, msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
+    let G = []; try { G = tab('ગામ').getDataRange().getDisplayValues().slice(1).filter(x => x[16]); } catch (e) {}
+    return { web: web, gam: { n: G.length, today: G.filter(x => x[0].indexOf(d) === 0).length, r: G.slice(-500).reverse().map(x => x.slice(0, 16)) }, msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
       list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0, b: x[4] ? 1 : 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
   // Links a phone's notifications (only the hash of its delivery address) to the person logged in on it, so that the owner can see whom a message reached
   dev(q) { const w = who(q.t), p = String(q.p || ''); if (!/^[0-9a-f]{64}$/.test(p)) throw 'bad'; const t = tab('લોકો'), v = t.getDataRange().getValues(); if (!v[0][4]) t.getRange(1, 5).setValue('ફોન');
@@ -87,7 +89,18 @@ const A = {
     const sent = (msgs().filter(x => x.id === q.id)[0] || {}).s || 0, joined = x => { const a = String(x).match(/^(\d\d?)[-\/.](\d\d?)[-\/.](\d{4}),? (\d\d?):(\d\d)/); return a ? Date.UTC(+a[3], a[2] - 1, +a[1], +a[4], +a[5]) - 198e5 : 0; }; let late = 0;
     tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]).forEach(x => { let k = 0; String(x[4] || '').split(' ').filter(Boolean).forEach(p => { const c = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, p + q.id)).slice(0, 12); if (g.indexOf(c) >= 0) { used[c] = 1; k++; } }); if (k) yes.push({ n: x[0], m: x[1] }); else if (sent && joined(x[2]) > sent) late++; else no.push({ n: x[0], m: x[1], off: x[4] ? 0 : 1 }); });
     return { yes: yes, no: no, late: late, more: g.length - Object.keys(used).length }; },
-  del(q) { const w = who(q.t); ['લાઈક', 'લોકો'].forEach(n => { const t = tab(n), v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
+  // The village report card: one row for each person, replaced when they answer again. g = answers 0 (good), 1, 2 (bad), -1 (does not know); m = marks for the sarpanch or municipality
+  gam(q) { const w = who(q.t), v = text(q.v, 40), d = text(q.d, 30), k = text(q.k, 40), a = Array.isArray(q.g) ? q.g : [], m = q.m, x = text(q.x, 200);
+    if (v.length < 2 || d.length < 2 || k.length < 2 || a.length !== 7 || a.some(z => [0, 1, 2, -1].indexOf(z) < 0) || a.every(z => z < 0) || !Number.isInteger(m) || m < 0 || m > 10) throw 'bad';
+    const S = SpreadsheetApp.openById(PR.getProperty('SHEET')); let t = S.getSheetByName('ગામ');
+    if (!t) { t = S.insertSheet('ગામ'); t.getRange('A:T').setNumberFormat('@'); t.appendRow(['ક્યારે', 'નામ', 'મોબાઇલ', 'ગામ', 'તાલુકો', 'જિલ્લો'].concat(GN, ['સરપંચ/પાલિકા', 'કુલ ગુણ', 'સૌથી મોટો પ્રશ્ન', 'કોડ'])); t.setFrozenRows(1); }
+    const known = a.filter(z => z >= 0), s = Math.round((known.reduce((n, z) => n + [10, 5, 0][z], 0) + m) * 100 / (known.length * 10 + 10));
+    const row = [now(), w.n, w.m, v, k, d].concat(a.map(z => z < 0 ? '-' : String([10, 5, 0][z])), [String(m), String(s), x, w.u]), all = t.getDataRange().getDisplayValues(), i = all.findIndex((r, n) => n && r[16] === w.u);
+    if (i > 0) { t.getRange(i + 1, 1, 1, row.length).setValues([row]); all[i] = row; } else { t.appendRow(row); all.push(row); }
+    // The average of a village or district is told only when five people have answered
+    const av = f => { const r = all.slice(1).filter(f); return r.length < 5 ? null : { n: r.length, s: Math.round(r.reduce((n, z) => n + (+z[14] || 0), 0) / r.length) }; };
+    return { s: s, gv: av(r => r[3] === v && r[4] === k && r[5] === d), gd: av(r => r[5] === d) }; },
+  del(q) { const w = who(q.t); ['લાઈક', 'ગામ', 'લોકો'].forEach(n => { const t = tab(n); if (!t) return; const v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : n === 'ગામ' ? 16 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
 };
 function doPost(e) { let o; const L = LockService.getScriptLock();
   try { L.waitLock(20000); const q = JSON.parse(e.postData.contents); if (!Object.prototype.hasOwnProperty.call(A, q.a)) throw 'bad'; o = Object.assign({ ok: 1 }, A[q.a](q)); }
