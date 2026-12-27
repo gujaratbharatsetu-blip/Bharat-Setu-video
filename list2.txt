@@ -7,6 +7,6 @@ t__5of_oPPu1I.ts
 t_9XKOp_jUA_8.ts
 t_lFDDR6hCZGU.ts
 t_vEGAMQZvZRk.ts
-t_02LMpKsMRqM.ts
-t_tmvZk_EddtU.ts
-t_UTbGdNnZRKs.ts
+t_vyo.ts
+t_kachro.ts
+t_atul.ts
