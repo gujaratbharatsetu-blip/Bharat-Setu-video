@@ -11,7 +11,12 @@ RAW='https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/
 PUB=os.environ.get('PUB','.')            # checkout of live-bulletin
 SINCE=max(os.environ.get('SINCE',''),time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-12*3600)))
 sh=lambda *a,**k:subprocess.run(a,capture_output=True,text=True,**k)
-def get(u):return urllib.request.urlopen(u+f'?x={int(time.time())}',timeout=40).read().decode()
+def get(u):
+    for t in range(8):   # GitHub sometimes answers 503 for a moment
+        try:return urllib.request.urlopen(u+f'?x={int(time.time())}',timeout=40).read().decode()
+        except Exception:
+            if t==7:raise
+            time.sleep(5+5*t)
 def dur(p):return float(sh('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p).stdout or 0)
 def fr(p,t=40):
     o=subprocess.run(['ffmpeg','-v','error','-t',str(t),'-i',p,'-vf','fps=10,scale=64:36','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True).stdout
