@@ -1,0 +1,40 @@
+# Builds the Play Store app (unsigned) from playstore/twa.py. Started by hand, or by a change to playstore/build.txt. The signing key is never in this repository.
+name: Play Store app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [playstore/build.txt]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            playstore
+            website/manifest.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Build
+        run: |
+          set -e
+          mkdir -p playstore/build; read -r URL CODE NAME < playstore/build.txt
+          python3 playstore/twa.py "$URL" "$CODE" "$NAME"
+          npm install -g @bubblewrap/cli@1.28.1
+          mkdir -p ~/.bubblewrap; echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          mkdir -p "$ANDROID_HOME/tools"
+          cd playstore/build
+          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json < /dev/null
+          chmod +x gradlew; ./gradlew --no-daemon bundleRelease assembleRelease
+          mkdir out; find app/build/outputs -name '*.aab' -exec cp {} out/app.aab \; ; find app/build/outputs -name '*.apk' -exec cp {} out/app.apk \;
+          ls -la out; grep -n "SdkVersion" app/build.gradle
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/aapt2" dump badging out/app.apk | head -30
+      - uses: actions/upload-artifact@v4
+        with: { name: playstore, path: playstore/build/out, retention-days: 5 }
