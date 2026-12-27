@@ -491,3 +491,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Limdi (Dahod) poshdoda seizure, 27 Dec 2026, reporter Kishor Dabgar
 - `videos/2026-12-27-limdi-poshdoda/` (long 114.8 s, Short 11.5 s, IG 10.4 s); `tools/limdi_poshdoda/k.py` has reusable scenes: road seen from above (chase, toll plaza), case counter, 50 kg law gauge, sender/receiver, chess
 - `assets/people/limdi_police_poshdoda_team_accused_1.jpg`, `_2.jpg`: Limdi police team, two accused, Swift, sealed sacks (own photos). For this case only.
+
+## Jetpur pollution pind-daan at Kerali (Bhadar river), 27 Dec 2026, reporter Chirag Solanki
+- `videos/2026-12-27-jetpur-pradushan-pinddaan/`: long 16:9 (138.7 s), Short 12.9 s, Instagram 11.8 s, thumbnail, cover, WhatsApp plate
+- `assets/photos/jetpur_pradushan_pinddaan/clip_*.jpg`: Bhadar river dark water with white foam (584), ritual frames (own footage); `assets/people/jetpur_pinddaan_priest_cutout.png`: use for this story only
+- `tools/jetpur_pradushan_pinddaan/k.py`: reusable scenes: garlanded photo frame, factory-to-sea pipeline, Jetpur-Porbandar route map, under-the-sea with drawn whale shark, ZLD closed loop. `voice.mp3` + `tail.mp3`: reuse, do not regenerate
