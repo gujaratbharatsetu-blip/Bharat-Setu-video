@@ -1,0 +1,20 @@
+# Makes the day's quiz slots of the live over fresh pictures, every day at 14:20 Indian time and whenever tools/live/quiz.txt changes.
+name: Live quiz
+on:
+  schedule: [{cron: '50 8 * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['tools/live/quiz.txt']}
+permissions: {contents: write}
+concurrency: {group: live-quiz}
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: live-bulletin, path: pub, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tv/\n"}
+      - uses: actions/checkout@v4
+        with: {ref: main, path: repo, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tools/fonts/\n/assets/brand/"}
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libraqm0; pip install -q numpy pillow
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', NAMES: '0'}
+        run: mkdir -p out/g out/s; REPO=$PWD/repo/ PUB=$PWD/pub SLOT_OUT=$PWD/out/ SFX=$PWD/pub/tv/sfx.wav python3 -u pub/tv/quizday.py
