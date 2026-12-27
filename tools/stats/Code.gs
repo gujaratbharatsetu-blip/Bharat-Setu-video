@@ -1,4 +1,4 @@
-/* ભારત સેતુ આંકડા: reads the visitor counts of the website and the app from Google Analytics every half hour and leaves them, as one line of JSON, in the tab "આંકડા" of the private sheet. The login script (tools/login) hands them to the admin app.
+/* ભારત સેતુ આંકડા: reads the visitor counts of the website and the app from Google Analytics every five minutes and leaves them, as one line of JSON, in the tab "આંકડા" of the private sheet. The login script (tools/login) hands them to the admin app.
    A separate project on purpose: the login must never wait for, or lose its permission because of, Analytics.
    Script property SHEET holds the id of the sheet. Run setup() once. */
 const GA = 'properties/571607022', SITE = 'ભારત સેતુ વેબસાઇટ', OLD = 'વેબસાઇટ';  // the website is told apart from the app by its page title
@@ -18,6 +18,6 @@ function update() {
   const s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET')); (s.getSheetByName('આંકડા') || s.insertSheet('આંકડા')).getRange('A1').setValue(JSON.stringify(out)); return out;
 }
 function setup() {
-  const o = update(); ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t)); ScriptApp.newTrigger('update').timeBased().everyMinutes(30).create();
+  const o = update(); ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t)); ScriptApp.newTrigger('update').timeBased().everyMinutes(5).create();
   console.log('OK ' + JSON.stringify(o));
 }
