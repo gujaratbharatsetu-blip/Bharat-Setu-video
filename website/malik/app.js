@@ -47,7 +47,7 @@ let old=0;const load=async()=>{if(!me){sign();return}$('re').hidden=false;
  if(!j.ok){if(j.e==='owner'||j.e==='login'){old=0;localStorage.removeItem('bsadmc');sign(j.e==='owner'?'આ નંબર માલિકનો નથી. માલિકના નંબરથી લૉગિન કરો.':'ફરી લૉગિન કરો.')}else throw 0;return}
  show(j,v);keep(j,v);old=Date.now();shist(j.msgs||[]);
  $('s').textContent='છેલ્લે તાજું કર્યું: '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · આજે મોકલેલા SMS: '+N(j.sms)}catch{$('s').textContent=(old?'આ '+was()+' ના આંકડા છે. ':'')+'ઇન્ટરનેટ જોઈને "તાજું કરો" દબાવો.'}finally{$('re').disabled=0;$('re').textContent='તાજું કરો'}};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('in').hidden=false;$('in').firstChild.onclick=()=>{$('in').hidden=true;e.prompt()}});$('re').onclick=load;load();const again=()=>{if(!document.hidden&&me&&!$('re').disabled&&!document.querySelector('form')&&!MS.contains(document.activeElement)&&w2.hidden)load()};addEventListener('visibilitychange',again);
-// While the page is open it renews itself every two minutes, but not under someone who is reading further down
-setInterval(()=>{if(scrollY<300)again()},12e4);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('in').hidden=false;$('in').firstChild.onclick=()=>{$('in').hidden=true;e.prompt()}});$('re').onclick=load;load();const again=()=>{if(me&&!$('re').disabled&&!document.querySelector('form')&&!MS.contains(document.activeElement)&&w2.hidden)load()};addEventListener('visibilitychange',()=>{if(!document.hidden)again()});addEventListener('online',again);
+// Renews itself every two minutes, also in the background for as long as the phone lets it run, but not under someone who is reading further down
+setInterval(()=>{if(document.hidden||scrollY<300)again()},12e4);
 }
