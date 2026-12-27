@@ -517,3 +517,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Leaders' photos in the app (Gujarat Diary): look here first for any MLA or MP
 - `website/neta/<id>.webp` (260x260, use as a small card only), names, seats and districts in `website/diary.json` ("f": 1 means a photo exists). Una: m93 Kalubhai Rathod; Somnath m90; Talala m91; Kodinar m92; CM m41
+
+## King film, Anjar (Kutch) cinema visit, 28 Dec 2026, reporter N. Vishwakarma
+- `videos/2026-12-28-anjar-king/`: long 16:9 (100.6 s), Short 14.7 s, Instagram 15.1 s, thumbnail, covers, WhatsApp plate
+- `assets/people/anjar_hindu_yuva_sangathan_member_cutout.png`: man in saffron scarf from our own footage, name not known; use for this story only
+- `tools/anjar_king/`: builder (`k.py`, `short.py yt|ig`, `thumb.py`, `cover.py`), source clips `sa.mp4` (Sanelite), `st.mp4` (Stellar), `voice.mp3` (reuse, do not regenerate); reusable: two portrait clips side by side in 16:9, two-panel cards, city problem tiles. Run in a folder with /home/claude/repo pointing to this repo and voice.wav made by tools/voice_clean.sh. Anjar map pin (434,411)
