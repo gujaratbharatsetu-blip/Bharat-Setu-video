@@ -74,7 +74,8 @@ def slot(i,q,M,pick,done,speak=say):
     v=dict(q['v'],f=g.Q+q['id']+'.mp3');w=winner(M,q['o'],q['ans'],done);os.makedirs('q',exist_ok=True);f=f'q/a{i}.ts';last=i==6
     if w:
         ok=speak(line(*w[1:]),'q/name.mp3');g.answer(q['o'],q['ans'],v,pick(2),f,w[1],w[2],'q/name.mp3' if ok else None,last=last);done.add(w[0])
-    else:g.answer(q['o'],q['ans'],v,pick(2),f,none=any(choice(x[3],q['o']) is not None for x in M),last=last)   # "nobody was right" is said only when somebody did answer
+    elif any(choice(x[3],q['o']) is not None for x in M):g.answer(q['o'],q['ans'],v,pick(2),f,none=True,last=last)
+    else:g.answer(q['o'],q['ans'],v,pick(2),f,last=last,silent=2-i%2)   # nobody wrote: two lines in turn
     return f,w
 def main():
     import quizday as z

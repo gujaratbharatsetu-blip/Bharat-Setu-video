@@ -125,9 +125,9 @@ def question(q,o,v,cl,out):
             if n not in sm:sm[n]=pre(small(n))
             blend(fr,sm[n],C-65,16)
     render(D,cl,S,draw,out);return D
-def answer(o,ans,v,cl,out,name=None,gam=None,nv=None,none=False,last=False):
+def answer(o,ans,v,cl,out,name=None,gam=None,nv=None,none=False,last=False,silent=0):
     """nv: voice file with the winner's name; none: nobody answered"""
-    t1=3.7;S0=pcm(v['f'],v['a'][0],v['a'][1],VC);la=len(S0)/SR;t2=t1+.35+la+.45;X=pcm(nv,0,None,VC) if nv else pcm(Q+'nobody.mp3',0,4.42 if last else None,VC) if none else np.zeros((1,2),'f4');lx=len(X)/SR;D=round(max(t2+lx+2.2,t1+9)*30)/30
+    nv=Q+f'silent{silent}.mp3' if silent else nv;t1=3.7;S0=pcm(v['f'],v['a'][0],v['a'][1],VC);la=len(S0)/SR;t2=t1+.35+la+.45;X=pcm(nv,0,None,VC) if nv else pcm(Q+'nobody.mp3',0,4.42 if last else None,VC) if none else np.zeros((1,2),'f4');lx=len(X)/SR;D=round(max(t2+lx+2.2,t1+9)*30)/30
     S=np.zeros((int(D*SR),2),'f4');put(S,ramp(pcm(Q+'suspense.mp3',24,24+t1+.15),.05,.12),0,.45);w=pcm(Q+'win.mp3',0,D-t1);w=ramp(w,.005,min(1.2,len(w)/SR/3));m=np.zeros_like(S);put(m,w,t1);S+=m*duck(D,[(t1+.35,t1+.35+la),(t2,t2+lx)],.9,.36)
     put(S,pcm(Q+'common.mp3',15.3,18.3 if NAMES else 16.62,VC),.5);put(S,S0,t1+.35);put(S,X,t2)
     ti=pre(title());op=[[pre(option(i,x,0)),pre(option(i,x,1 if i==ans else 2))] for i,x in enumerate(o)];hd=pre(qtext('કોણ નીકળ્યું ગામનું ચતુર?' if NAMES else 'તમે શું જવાબ આપ્યો હતો?'));ok=pre(qtext('સાચો જવાબ'))
@@ -135,7 +135,7 @@ def answer(o,ans,v,cl,out,name=None,gam=None,nv=None,none=False,last=False):
     if name:d.text((c,122),'પહેલો સાચો જવાબ આપનાર',font=f(40),fill=GR,anchor='mm');d.text((c,202 if gam else 235),name,font=fit(name,88 if gam else 104,B-A-20),fill=RED,anchor='mm')
     if name and gam:box(k,int(c)-180,268,360,72,36,NAVY);ImageDraw.Draw(k).text((c,307),gam,font=fit(gam,52,320),fill=Y,anchor='mm')
     if not name:
-        for i,l in enumerate(('આખું ગામ સૂઈ ગયું?','કાલે ફરી મળીશું!' if last else 'આગલો સવાલ પકડો!') if none else ('તમારો સાચો પડ્યો?','નવા સવાલ આવતી કાલે' if last else 'આગલો સવાલ કલાક પછી')):d.text((c,165+i*88),l,font=fit(l,62,B-A-20),fill=(RED,NAVY)[i],anchor='mm')
+        for i,l in enumerate((('શરમાઈ ગયા?','કોમેન્ટ કરો, નામ ચમકાવો!'),('લખ્યું કેમ નહીં?','આગલી વાર ઝડપ રાખજો!'))[silent-1] if silent else ('આખું ગામ સૂઈ ગયું?','કાલે ફરી મળીશું!' if last else 'આગલો સવાલ પકડો!') if none else ('તમારો સાચો પડ્યો?','નવા સવાલ આવતી કાલે' if last else 'આગલો સવાલ કલાક પછી')):d.text((c,165+i*88),l,font=fit(l,62,B-A-20),fill=(RED,NAVY)[i],anchor='mm')
     wn=pre(k);s=layer(NX,700);d=ImageDraw.Draw(s);c=NX//2;h='અભિનંદન!' if name else 'સાચો જવાબ';d.text((c,300),h,font=fit(h,90,270),fill=Y,anchor='mm')
     for i,l in enumerate(('નવા સવાલ','આવતી કાલે','ફરી મળીશું') if last else ('આગલો','સવાલ','કલાક પછી')):d.text((c,450+i*74),l,font=f(52),fill=WH,anchor='mm')
     sd=pre(s);s=layer(NX,700);d=ImageDraw.Draw(s)
