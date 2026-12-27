@@ -214,7 +214,7 @@ let NY=null;{const t=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolka
 let LV=null,LVT=0;const lvc=()=>{if(!LV)return E('span',{id:'lv',hidden:true});const h=head(LV.t);return E('a',{id:'lv',className:'lv',href:'https://www.youtube.com/watch?v='+LV.id,target:'_blank',rel:'noopener',onclick:()=>window.stat?.('live_open',{content_id:LV.id})},E('img',{src:'https://i.ytimg.com/vi/'+LV.id+'/mqdefault.jpg',alt:'',width:320,height:180}),E('span',{},E('i',{},'LIVE'),E('b',{},h),E('em',{},'લાઈવ જુઓ')))},
 lvget=async()=>{if(document.hidden||Date.now()-LVT<12e4)return;LVT=Date.now();const f=(await(await fetch(PF+'/poll/live',{cache:'no-store'})).json()).fields,i=f?.id?.stringValue||'',o=/^[\w-]{11}$/.test(i)&&Date.now()/1e3-f.at.integerValue<2400?{id:i,t:f.t.stringValue}:null;if((o&&o.id+o.t)===(LV&&LV.id+LV.t))return;LV=o;$('lv')?.replaceWith(lvc())};
 // ---- Send the whole app to friends
-const APPWA='https://wa.me/?text='+encodeURIComponent('*ભારત સેતુ ન્યૂઝ એપ* 📱\nગુજરાતના ગામ, તાલુકા અને જિલ્લાના સમાચાર, તરત તમારા ફોનમાં. મફત છે.\n\nફોનમાં નાખો 👉 https://bharatsetunews.com/app/'),
+const APPWA='https://wa.me/?text='+encodeURIComponent('*ભારત સેતુ ન્યૂઝ એપ* 📱\nગુજરાતના ગામ, તાલુકા અને જિલ્લાના સમાચાર, તરત તમારા ફોનમાં. મફત છે.\n\nફોનમાં નાખો 👉 https://app.bharatsetunews.com'),
 apps=()=>E('a',{className:'sa',href:APPWA,target:'_blank',rel:'noopener',onclick:()=>window.stat?.('app_share')},E('img',{src:'icon-192.png',alt:'',width:56,height:56,loading:'lazy'}),E('span',{},E('b',{},'એપ ગમી? મિત્રોને મોકલો'),E('small',{},'ગામના ગ્રુપમાં પણ મૂકો')),E('em',{},'WhatsApp'));
 let ASK=0;try{ASK=+localStorage.bsa||0}catch{}
 const cnt=()=>{const c={};L().forEach(v=>v.d.forEach(d=>c[d]=(c[d]||0)+1));return Object.keys(c).sort((a,b)=>c[b]-c[a])};
