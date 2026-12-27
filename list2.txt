@@ -10,6 +10,6 @@ t_UTbGdNnZRKs.ts
 t_vyo.ts
 t_kachro.ts
 t_atul.ts
-t_akhilesh.ts
-t_navagam.ts
-t_jaliya.ts
+t_bagdana.ts
+t_choki.ts
+t_bhayavadar.ts
