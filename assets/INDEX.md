@@ -487,3 +487,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-27-jafrabad-medical-camp/` (જાફરાબાદ, અમરેલી: સ્વ. કરણભાઈ ભગવાનભાઈ બારૈયાની સ્મૃતિમાં નિઃશુલ્ક મેડિકલ નિદાન કેમ્પ; 16:9 77 s, Short, Instagram, thumbnail, cover, WhatsApp plate), reporter Rasid Sumra
 - `assets/photos/jafrabad_medical_camp/camp_1..5.jpg`: camp photos from the reporter; `assets/people/karanbhai_baraiya_banner_jafrabad.png`: camp banner with Late Karanbhai Baraiya's portrait
 - `tools/jafrabad_medical_camp/`: builder (doctor grid card, tiles card, bill graphic with ₹0) and voice.mp3
+
+## Limdi (Dahod) poshdoda seizure, 27 Dec 2026, reporter Kishor Dabgar
+- `videos/2026-12-27-limdi-poshdoda/` (long 114.8 s, Short 11.5 s, IG 10.4 s); `tools/limdi_poshdoda/k.py` has reusable scenes: road seen from above (chase, toll plaza), case counter, 50 kg law gauge, sender/receiver, chess
+- `assets/people/limdi_police_poshdoda_team_accused_1.jpg`, `_2.jpg`: Limdi police team, two accused, Swift, sealed sacks (own photos). For this case only.
