@@ -1479,12 +1479,21 @@
 "p": "2026-12-25T11:34",
 "pip": "pip/velakot.mp4",
 "nx": [
-"t_VzU_IPExQxM",
-"t_EC1g5L9KnZ4",
-"t_vH_W_YMB9Ko"
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
+"t_p9ZVT2NwOhE"
 ],
 "lab": "મોટા સમાચાર",
 "tk": [
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
+"t_p9ZVT2NwOhE",
+"t_A3_hDTPgY8U",
+"t_JeZoyXUVRjQ",
+"t__5of_oPPu1I",
+"t_9XKOp_jUA_8",
+"t_lFDDR6hCZGU",
+"t_vEGAMQZvZRk",
 "t_VzU_IPExQxM",
 "t_EC1g5L9KnZ4",
 "t_vH_W_YMB9Ko",
@@ -1496,22 +1505,23 @@
 "t_UTbGdNnZRKs",
 "t_vyo",
 "t_kachro",
-"t_dipdo",
-"t_velakot",
-"t_settlement",
-"t_patang",
-"t_battery",
+"t_atul",
 "t_putlu",
-"t_akhilesh",
-"t_navagam",
+"t_settlement",
 "t_jaliya",
 "t_bagdana",
-"t_atul",
+"t_battery",
+"t_velakot",
+"t_bhayavadar",
+"t_dipdo",
+"t_navagam",
 "t_choki",
-"t_bhayavadar"
+"t_akhilesh",
+"t_patang"
 ],
 "top": true,
-"no": null
+"no": null,
+"look": 4
 },
 {
 "k": "t_bhayavadar",

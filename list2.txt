@@ -15,3 +15,4 @@ t_kachro.ts
 t_atul.ts
 t_bagdana.ts
 t_battery.ts
+t_velakot.ts
