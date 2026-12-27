@@ -188,7 +188,7 @@
 "rep": "kishor",
 "p": "2026-12-27T12:11",
 "pip": "pip/A3_hDTPgY8U.mp4",
-"lab": "બ્રેકિંગ ન્યૂઝ",
+"lab": "મોટા સમાચાર",
 "top": false,
 "no": 6,
 "nx": [
@@ -197,6 +197,9 @@
 "t_9XKOp_jUA_8"
 ],
 "tk": [
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
+"t_p9ZVT2NwOhE",
 "t_A3_hDTPgY8U",
 "t_JeZoyXUVRjQ",
 "t__5of_oPPu1I",
@@ -227,7 +230,8 @@
 "t_choki",
 "t_akhilesh",
 "t_patang"
-]
+],
+"look": 4
 },
 {
 "k": "t_JeZoyXUVRjQ",
