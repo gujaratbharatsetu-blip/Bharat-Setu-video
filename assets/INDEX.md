@@ -502,3 +502,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/brand/cta_youtube.wav`: Short ending voice "નીચેની લિંક પર ક્લિક કરો અને જુઓ પૂરો અહેવાલ" (3.1 s), reuse in every YouTube Short
 - `assets/brand/cta_instagram.wav`: Reel ending voice "બાયોમાં આપેલી લિંક પર ક્લિક કરો અને જુઓ પૂરો અહેવાલ" (3.55 s), reuse in every Instagram video
 - Ending builder and samples: `tools/ending_sample/ending.py` (`yt` or `ig`)
+
+## YouTube thumbnail style, final (owner's choice, 28 Dec 2026)
+- Every thumbnail uses the white style: copy `tools/jafrabad_medical_camp/thumb.py`. Do not use `tools/thumb_new/thumb.py` (footage style).
