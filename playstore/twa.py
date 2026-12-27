@@ -1,4 +1,5 @@
 """Writes twa-manifest.json for bubblewrap from the website's own manifest. usage: twa.py https://host/path/ versionCode versionName"""
+# Before the first upload: the Android manifest must take only links that begin with /app (android:pathPrefix), or the app also opens every link to the website.
 import json,sys,urllib.request,urllib.parse
 u,code,name=sys.argv[1:4]; p=urllib.parse.urlparse(u); m=json.load(open('website/manifest.json',encoding='utf8'))
 pic=lambda f:urllib.parse.urljoin(u,f)

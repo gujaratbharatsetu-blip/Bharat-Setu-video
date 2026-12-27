@@ -13,5 +13,5 @@ addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}
 // The channel's tune: a page that is open plays it. A phone that is asleep rings with its own sound, browsers allow no other.
 const tune=c=>c.postMessage('tune');
 addEventListener('push',e=>e.waitUntil(clients.matchAll({type:'window'}).then(l=>{const c=l.find(c=>c.visibilityState==='visible'&&c.url.startsWith(registration.scope));if(c)tune(c)})));
-addEventListener('notificationclick',e=>{e.notification.close();const U=new URL(e.notification.data.url,registration.scope),u=U.href;
- e.waitUntil((async()=>{if(u.startsWith(registration.scope)){const w=(await clients.matchAll({type:'window'})).find(c=>c.url.startsWith(registration.scope));if(w){if(u.includes('#'))await w.navigate(u).catch(()=>{});tune(w);return w.focus()}U.searchParams.set('n','1')}return clients.openWindow(U.href)})())});
+addEventListener('notificationclick',e=>{e.notification.close();const U=new URL(e.notification.data.url,registration.scope);if(U.href.startsWith(registration.scope)&&/\/(index\.html)?$/.test(U.pathname))U.pathname=new URL('app.html',registration.scope).pathname;const u=U.href,A=new URL('app.html',registration.scope).href;
+ e.waitUntil((async()=>{if(u.startsWith(registration.scope)){const w=(await clients.matchAll({type:'window'})).find(c=>c.url.startsWith(A));if(w){if(u.includes('#'))await w.navigate(u).catch(()=>{});tune(w);return w.focus()}U.searchParams.set('n','1')}return clients.openWindow(U.href)})())});

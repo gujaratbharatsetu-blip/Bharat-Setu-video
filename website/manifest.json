@@ -9,7 +9,7 @@
   "news"
  ],
  "start_url": "app.html",
- "scope": "./",
+ "scope": "app",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#b20e1c",
