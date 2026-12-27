@@ -8,12 +8,12 @@ VH2=811;SY=VH2;SH=139;TY=950;TH=130;LW=430
 WHT=(255,255,255);YEL=(255,214,60);DK=(150,0,16);NIGHT=(30,30,38);GOLD=(255,196,20)
 # n: name in the corner; m: place label; h: headline strip and its two text colours; t: ticker; c: corner; p: panel, its head and text; left: panel on the left
 LOOKS={1:dict(n='સવારના સમાચાર',m=(RED,WHT),h=(WHT,RED,GR),t=(RED,WHT),c=(YEL,DK),p=((247,247,249),NAVY,RED,GR),left=0),
-2:dict(n='બપોરના સમાચાર',m=(YEL,NAVY),h=(NAVY,WHT,YEL),t=(WHT,NAVY),c=(RED,WHT),p=((234,240,252),RED,NAVY,GR),left=1),
+2:dict(n='તાજા સમાચાર',m=(YEL,NAVY),h=(NAVY,WHT,YEL),t=(WHT,NAVY),c=(RED,WHT),p=((234,240,252),RED,NAVY,GR),left=1),
 3:dict(n='સાંજના સમાચાર',m=(DK,YEL),h=(GOLD,DK,(40,30,20)),t=(RED,WHT),c=(WHT,RED),p=((255,248,226),DK,DK,(60,48,36)),left=0),
 4:dict(n='રાતના સમાચાર',m=(RED,WHT),h=(NIGHT,WHT,YEL),t=(RED,WHT),c=(YEL,DK),p=(NIGHT,RED,YEL,(238,238,242)),left=1)}
 def look(t=None):
     h=time.gmtime((t or time.time())+19800).tm_hour
-    return 1 if 5<=h<13 else 2 if h<17 and h>=13 else 3 if 17<=h<20 else 4
+    return 1 if 5<=h<13 else 2 if 13<=h<18 else 3 if 18<=h<20 else 4   # the live runs 16:00-22:30
 def pill(t,bg,c,w,h,s,name):
     p=Image.new('RGB',(w,h),bg);ImageDraw.Draw(p).text((w/2,h*.53),t,font=fit(t,HD,s,w-36),fill=c,anchor='mm');p.save(G+name)
 def big(t,c,name,bg=WHT):
