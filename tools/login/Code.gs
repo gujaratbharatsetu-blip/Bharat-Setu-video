@@ -83,8 +83,10 @@ const A = {
   got(q) { boss(q.t); if (!/^[0-9a-f]{16}$/.test(q.id)) throw 'bad';
     const r = UrlFetchApp.fetch('https://firestore.googleapis.com/v1/projects/bharat-setu-website/databases/(default)/documents/poll/m-' + q.id, { muteHttpExceptions: true }), f = r.getResponseCode() === 200 ? JSON.parse(r.getContentText()).fields : {};
     if (!f.g) return { old: 1 }; const g = f.g.stringValue.split(' ').filter(Boolean), used = {}, yes = [], no = [];
-    tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]).forEach(x => { let k = 0; String(x[4] || '').split(' ').filter(Boolean).forEach(p => { const c = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, p + q.id)).slice(0, 12); if (g.indexOf(c) >= 0) { used[c] = 1; k++; } }); (k ? yes : no).push({ n: x[0], m: x[1] }); });
-    return { yes: yes, no: no, more: g.length - Object.keys(used).length }; },
+    // Who joined only after the message went out is left out of "no"; off marks a person with no phone linked for notifications
+    const sent = (msgs().filter(x => x.id === q.id)[0] || {}).s || 0, joined = x => { const a = String(x).match(/^(\d\d?)[-\/.](\d\d?)[-\/.](\d{4}),? (\d\d?):(\d\d)/); return a ? Date.UTC(+a[3], a[2] - 1, +a[1], +a[4], +a[5]) - 198e5 : 0; }; let late = 0;
+    tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]).forEach(x => { let k = 0; String(x[4] || '').split(' ').filter(Boolean).forEach(p => { const c = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, p + q.id)).slice(0, 12); if (g.indexOf(c) >= 0) { used[c] = 1; k++; } }); if (k) yes.push({ n: x[0], m: x[1] }); else if (sent && joined(x[2]) > sent) late++; else no.push({ n: x[0], m: x[1], off: x[4] ? 0 : 1 }); });
+    return { yes: yes, no: no, late: late, more: g.length - Object.keys(used).length }; },
   del(q) { const w = who(q.t); ['લાઈક', 'લોકો'].forEach(n => { const t = tab(n), v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
 };
 function doPost(e) { let o; const L = LockService.getScriptLock();
