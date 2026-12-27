@@ -1,3 +1,5 @@
+b__5of_oPPu1I.ts
+t__5of_oPPu1I.ts
 b_O8czfHQ_L4s.ts
 t_O8czfHQ_L4s.ts
 b_9XKOp_jUA_8.ts
@@ -13,7 +15,6 @@ t_dazJWSfJcN0.ts
 t_02LMpKsMRqM.ts
 t_tmvZk_EddtU.ts
 t_UTbGdNnZRKs.ts
-t_vyo.ts
 t_akhilesh.ts
 t_navagam.ts
 t_jaliya.ts
