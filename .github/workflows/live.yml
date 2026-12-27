@@ -3,7 +3,6 @@ name: Live new videos
 on:
   schedule: [{cron: '11,41 * * * *'}]
   workflow_dispatch:
-  push: {branches: [main], paths: ['.github/workflows/live.yml']}
 permissions: {contents: write, actions: write}
 concurrency: {group: live-new, cancel-in-progress: false}
 jobs:
@@ -15,7 +14,8 @@ jobs:
         env: {R: 'https://raw.githubusercontent.com/${{ github.repository }}/live-bulletin'}
         run: |
           END=$(curl -fsSL "$R/stop_at.txt?x=$RANDOM" | tr -cd 0-9)
-          if [ "$(date +%s)" -lt "$((${END:-0}-600))" ]; then echo run=1 >> $GITHUB_OUTPUT; until curl -fsSL "$R/tv/ready.txt?x=$RANDOM"; do sleep 30; done; fi
+          START=$(curl -fsSL "$R/start_at.txt?x=$RANDOM" | tr -cd 0-9 || true)
+          if [ "$(date +%s)" -lt "$((${END:-0}-600))" ] && [ "$(date +%s)" -ge "$((${START:-0}-6000))" ]; then echo run=1 >> $GITHUB_OUTPUT; until curl -fsSL "$R/tv/ready.txt?x=$RANDOM"; do sleep 30; done; fi
       - if: steps.on.outputs.run
         uses: actions/checkout@v4
         with: {ref: live-bulletin, path: pub, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tv/\n/list2.txt\n/stop_at.txt"}
@@ -25,6 +25,7 @@ jobs:
       - if: steps.on.outputs.run
         run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libraqm0; pip install -q numpy pillow
       - if: steps.on.outputs.run
+        env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
         run: |
           git -C pub config user.name "Bharat Setu"; git -C pub config user.email "bharatsetu@users.noreply.github.com"
           mkdir -p out/g out/s
