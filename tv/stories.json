@@ -768,11 +768,13 @@
 "pip": "pip/ROU6_Jze4RY.mp4",
 "lab": "મોટા સમાચાર",
 "nx": [
-"t_p9ZVT2NwOhE",
-"t_A3_hDTPgY8U",
-"t_JeZoyXUVRjQ"
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
+"t_p9ZVT2NwOhE"
 ],
 "tk": [
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
 "t_p9ZVT2NwOhE",
 "t_A3_hDTPgY8U",
 "t_JeZoyXUVRjQ",
@@ -806,7 +808,8 @@
 "t_patang"
 ],
 "top": true,
-"no": null
+"no": null,
+"look": 4
 },
 {
 "k": "t_dazJWSfJcN0",
