@@ -534,7 +534,7 @@
 "rep": "indrajit",
 "p": "2026-12-26T18:09",
 "pip": "pip/VzU_IPExQxM.mp4",
-"lab": "બ્રેકિંગ ન્યૂઝ",
+"lab": "મોટા સમાચાર",
 "top": false,
 "no": null,
 "nx": [
@@ -543,6 +543,9 @@
 "t_SdehxzGYcjk"
 ],
 "tk": [
+"t_8gSED1zJskE",
+"t_5LZFhn5jslY",
+"t_p9ZVT2NwOhE",
 "t_A3_hDTPgY8U",
 "t_JeZoyXUVRjQ",
 "t__5of_oPPu1I",
@@ -573,7 +576,8 @@
 "t_choki",
 "t_akhilesh",
 "t_patang"
-]
+],
+"look": 4
 },
 {
 "k": "t_EC1g5L9KnZ4",
