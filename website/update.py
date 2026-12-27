@@ -103,7 +103,7 @@ def live(tok,last=''):
     if not on: return '',''
     i=max(on,key=lambda i:i.get('liveStreamingDetails',{}).get('actualStartTime','')); return i['id'],i['snippet']['title']
 # Reporters: page name -> how their name is written in video descriptions
-REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani','kishor':r'કિશોર\S*\s+(?:બાબુ\S*\s+)?ડબગર|Kishor\S*\s+(?:Babu\S*\s+)?Dabgar'}
+REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','indrajit':r'(?:ઇ|ઈ)ન્દ્રજી?િ?ત\S*\s+સાય\S+|Indrajit\S*\s+Say\S+','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani','kishor':r'કિશોર\S*\s+(?:બાબુ\S*\s+)?ડબગર|Kishor\S*\s+(?:Babu\S*\s+)?Dabgar','narsinh':r'નરસ(?:િં|ીં|િ|ી)\S*\s+(?:હરિ\S*\s+)?સુથાર|Narsin\S*\s+(?:Hari\S*\s+)?Suthar'}
 def details(tok,vs):
     """Adds to each video: l = length in seconds, b = reporter named in the text, r = place among this week's ten most viewed long videos."""
     seen={}; de={}
