@@ -29,7 +29,7 @@ min(){ echo $(( ($(date +%s)+19800)%86400/60 )); }
     get sched.txt > sch/l.new 2>/dev/null && mv sch/l.new sch/l
     [ -f sch/l ] && while read -r t fs; do
       case "$t" in [0-2][0-9][0-5][0-9]) ;; *) continue;; esac
-      d=$(( (1${t%??}-100)*60+1${t#??}-100-$(min) )); [ $d -le 10 ] && [ $d -ge -${LATE:-10} ] && [ ! -e sch/$t ] && [ ! -e sch/$t.done ] || continue
+      d=$(( (1${t%??}-100)*60+1${t#??}-100-$(min) )); [ $d -le 4 ] && [ $d -ge -${LATE:-10} ] && [ ! -e sch/$t ] && [ ! -e sch/$t.done ] || continue
       rm -rf sch/$t.p; mkdir -p sch/$t.p; i=1; ok=1
       for f in $fs; do curl -fsSL --retry 5 -m 200 -o sch/$t.p/$i.ts "$V/$f" || ok=; i=$((i+1)); done
       [ -n "$ok" ] && mv sch/$t.p sch/$t && echo "ready $t $fs" >&2
