@@ -169,7 +169,7 @@ else:
     for q in S_:
         for x in q.times: put(S["whoosh"],O+x,.7);put(S["stamp"],O+x+.15,.8)
 subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ac","2","-ar",str(SR),"-i","-","-af","alimiter=limit=0.85:level=0",f"mix_{MODE}.wav"],input=M.tobytes())
-out={"169":"1_YouTube_Long_Vankiya_Reti_Chori_16x9.mp4","yt":"2_YouTube_Short_Vankiya_Reti_Chori_9x16.mp4","ig":"3_Instagram_Vankiya_Reti_Chori_9x16.mp4"}[MODE]
+out={"169":"1_YouTube_Long_Vankiya_Reti_Chori_16x9.mp4","yt":"2_YouTube_Short_Vankiya_Reti_Chori_9x16.mp4","x":"5_X_Vankiya_Reti_Chori_9x16.mp4","ig":"3_Instagram_Vankiya_Reti_Chori_9x16.mp4"}[MODE]
 e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-i",f"mix_{MODE}.wav","-c:v","libx264","-preset","veryfast","-crf","20","-maxrate","4.2M" if not V else "8M","-bufsize","12M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp_"+out],stdin=subprocess.PIPE)
 w=lambda fr:e.stdin.write(cv2.cvtColor(fr,cv2.COLOR_BGR2RGB).tobytes());play(SA,"A",w)
 if V:
