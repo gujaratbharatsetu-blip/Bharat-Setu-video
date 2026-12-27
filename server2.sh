@@ -1,6 +1,7 @@
 #!/bin/sh
 # Bharat Setu live v2: sends ready-made slots without re-encoding. New names in list2.txt play first.
 U=https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/live-bulletin
+V=https://github.com/gujaratbharatsetu-blip/Bharat-Setu-video/releases/download/live
 W=/tmp/w; rm -rf $W; mkdir -p $W; cd $W || exit 1
 get(){ curl -fsSL --retry 5 -m 120 "$U/$1?x=$(date +%s)"; }
 touch played
@@ -16,7 +17,7 @@ echo "stop at $(date -d @$END)"
     get list2.txt > l.new 2>/dev/null && [ -s l.new ] && mv l.new l
     f=$(grep -vxFf played l | head -1)
     [ -n "$f" ] || { : > played; [ "$(wc -l < l)" -gt 1 ] && echo "$last" >> played; f=$(grep -vxFf played l | head -1); }
-    if curl -fsSL --retry 5 -m 300 -o p.tmp "$U/$f"; then mv p.tmp $n.ts; n=$((n+1)); last=$f; echo "queued $f" >&2; else sleep 3; fi
+    if curl -fsSL --retry 5 -m 300 -o p.tmp "$V/$f"; then mv p.tmp $n.ts; n=$((n+1)); last=$f; echo "queued $f" >&2; else sleep 3; fi
     echo "$f" >> played
   done ) &
 DL=$!

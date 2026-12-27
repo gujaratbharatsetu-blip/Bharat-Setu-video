@@ -5,6 +5,8 @@ import numpy as np
 from slot import *
 from tv3 import *
 from brk import splash
+import tv4
+NEW=time.time()>1798388400      # from 28 Dec 2026: four looks a day, and the slots lie in the release 'live' instead of the branch
 RAW='https://raw.githubusercontent.com/gujaratbharatsetu-blip/Bharat-Setu-video/'
 PUB=os.environ.get('PUB','.')            # checkout of live-bulletin
 SINCE=max(os.environ.get('SINCE',''),time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-12*3600)))
@@ -74,7 +76,7 @@ def round_(st):
 def rot():
     try:return json.load(open(PUB+'/tv/rot.json'))
     except Exception:return dict(i=0,t=time.time())
-def slots(st):return [x for s in round_(st) for x in s['pre']+[s['k']]]
+def slots(st):return [x for s in round_(st) if not NEW or s.get('look') for x in s['pre']+[s['k']]]
 def length(st):return sum(s['to']-s['ss']+8.6*len(s['pre']) for s in round_(st))
 def turn():
     """once per round the next block of older stories takes its place after today's"""
@@ -104,8 +106,12 @@ def draw(st,i):
     s=st[i];n=want(st,i);by={x['k']:x for x in st};g=[];t=0
     for k in n or []:t+=8.6*len(by[k]['pre']);g.append(t);t+=by[k]['to']-by[k]['ss']
     s['top']=not n;n=n or others(st,i)
-    ticker([(x['pl'],x['a'],x['b']) for x in sorted(st,key=lambda x:x['p'],reverse=True)[:20]])
-    story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n],s['rep'],PUB+'/tv/'+by[n[0]]['pip'],0,gaps=g or None,no=number(st,s),day=f"{ist(s['p'])[2]} {MON[ist(s['p'])[1]-1]}");s['no']=number(st,s)
+    tk=[(x['pl'],x['a'],x['b']) for x in sorted(st,key=lambda x:x['p'],reverse=True)[:20]];nx=[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n];pi=PUB+'/tv/'+by[n[0]]['pip'];day=f"{ist(s['p'])[2]} {MON[ist(s['p'])[1]-1]}"
+    if NEW:
+        k=tv4.look();tv4.ticker4(tk,k);tv4.story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],nx[:2],s['rep'],pi,0,gaps=g[:2] or None,no=number(st,s),day=day,pl=s['pl'],k=k);s['look']=k
+    else:
+        ticker(tk);story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],nx,s['rep'],pi,0,gaps=g or None,no=number(st,s),day=day)
+    s['no']=number(st,s)
     return n,[x['k'] for x in st]
 def make(v,p):
     k=re.sub(r'\W','_',v['id']);a,b=heads(v);D=dur(p);c=intro(p);pl,di=place(v)
@@ -118,12 +124,19 @@ def make(v,p):
     st=[s]+load();s['nx'],s['tk']=draw(st,0);return s
 def save(change,files,msg):
     """applies change(stories) to the newest state and pushes it with the files"""
+    for n in files if NEW else []:
+        for t in range(4):
+            q=sh('gh','release','upload','live',S+n+'.ts','--clobber')
+            if q.returncode==0:break
+            sh('gh','release','create','live','--notes','Slots of the live bulletin','--latest=false');time.sleep(4)
+        else:raise RuntimeError('upload '+n+' '+q.stderr[-200:])
+        os.remove(S+n+'.ts')
     keep={f:open(PUB+'/tv/pip/'+f,'rb').read() for f in os.listdir(PUB+'/tv/pip')}
     for t in range(6):
         git('fetch','-q','origin','live-bulletin');git('reset','-q','--hard','origin/live-bulletin')
         for f,d in keep.items():
             if not os.path.exists(PUB+'/tv/pip/'+f):open(PUB+'/tv/pip/'+f,'wb').write(d)
-        for n in files:sh('cp',S+n+'.ts',PUB+'/'+n+'.ts')
+        for n in files if not NEW else []:sh('cp',S+n+'.ts',PUB+'/'+n+'.ts')
         st=change(load());json.dump(st,open(PUB+'/tv/stories.json','w'),ensure_ascii=False,indent=0)
         open(PUB+'/list2.txt','w').write('\n'.join(x+'.ts' for x in slots(st))+'\n')
         git('add','--sparse','-A');git('commit','-qm',msg)
@@ -140,14 +153,14 @@ def refresh():
     st=load();ks={s['k'] for s in st};h=time.strftime('%Y-%m-%dT%H:%M',time.gmtime(time.time()-24*3600))
     od=[x['k'] for x in round_(st)+st]
     for i,s in sorted(enumerate(st),key=lambda z:od.index(z[1]['k'])):   # what plays next is put right first
-        lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or s['lab'][0]=='બ') else 'મોટા સમાચાર'
+        lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or (s['lab'][0]=='બ' and not NEW)) else 'મોટા સમાચાર'
         w=want(st,i);bad=(s.get('top') or s['nx']!=w) if w else (not s.get('top') or not set(s['nx'])<=ks)
         no=number(st,s);bad=bad or (no is not None and s.get('no')!=no)
-        if bad or s['lab']!=lab or len(set(s['tk'])-ks)>12:
+        if (NEW and s.get('look')!=tv4.look()) or bad or s['lab']!=lab or len(set(s['tk'])-ks)>12:
             s['lab']=lab;n,tk=draw(st,i)
             def ch(z):
                 for q in z:
-                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk,top=s['top'],no=s['no'])
+                    if q['k']==s['k']:q.update(nx=n,lab=lab,tk=tk,top=s['top'],no=s['no'],look=s.get('look'))
                 return z
             save(ch,[s['k']],'Redrawn '+s['k']);print('redrawn',s['k'],flush=True);return True
 def git(*a):return sh('git','-C',PUB,*a)
