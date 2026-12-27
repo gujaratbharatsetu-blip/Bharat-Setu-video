@@ -10,6 +10,6 @@ t_UTbGdNnZRKs.ts
 t_vyo.ts
 t_kachro.ts
 t_atul.ts
-t_dipdo.ts
-t_velakot.ts
-t_settlement.ts
+t_patang.ts
+t_battery.ts
+t_putlu.ts
