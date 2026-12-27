@@ -16,5 +16,5 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main, path: repo, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tools/fonts/\n/assets/brand/"}
       - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libraqm0; pip install -q numpy pillow
-      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', NAMES: '0'}
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', NAMES: "${{ secrets.YT_KEY != '' && secrets.ELEVEN_KEY != '' && '1' || '0' }}"}
         run: mkdir -p out/g out/s; REPO=$PWD/repo/ PUB=$PWD/pub SLOT_OUT=$PWD/out/ SFX=$PWD/pub/tv/sfx.wav python3 -u pub/tv/quizday.py

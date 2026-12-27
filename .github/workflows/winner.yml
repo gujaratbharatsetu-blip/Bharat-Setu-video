@@ -1,0 +1,23 @@
+# Finds the first right answer in the live chat for each quiz question and puts the name into the answer slot. Runs 15:45-21:45 Indian time.
+# With tools/live/check.txt changed it only tests the two keys.
+name: Live quiz winner
+on:
+  schedule: [{cron: '15 10 * * *'}, {cron: '45 10 * * *'}, {cron: '5 13 * * *'}, {cron: '5 15 * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['tools/live/check.txt']}
+permissions: {contents: write}
+concurrency: {group: "live-winner-${{ github.event_name }}"}
+jobs:
+  winner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: live-bulletin, path: pub, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tv/\n"}
+      - uses: actions/checkout@v4
+        with: {ref: main, path: repo, filter: 'blob:none', sparse-checkout-cone-mode: false, sparse-checkout: "/tools/fonts/\n/assets/brand/"}
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libraqm0; pip install -q numpy pillow
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', YT_KEY: '${{ secrets.YT_KEY }}', ELEVEN_KEY: '${{ secrets.ELEVEN_KEY }}', CHECK: "${{ github.event_name == 'push' && '1' || '' }}"}
+        run: |
+          [ -n "$YT_KEY" ] && [ -n "$ELEVEN_KEY" ] || { echo "keys missing: YT=${YT_KEY:+yes} ELEVEN=${ELEVEN_KEY:+yes}"; [ -z "$CHECK" ]; exit; }
+          mkdir -p out/g out/s; REPO=$PWD/repo/ PUB=$PWD/pub SLOT_OUT=$PWD/out/ SFX=$PWD/pub/tv/sfx.wav python3 -u pub/tv/winner.py
