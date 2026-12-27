@@ -6,7 +6,7 @@ window.dataLayer=window.dataLayer||[];const g=function(){dataLayer.push(argument
 window.stat=(n,o)=>{if(LIVE)g('event',n,o||{})};
 // The first page is counted by Google's own "config" call; only later pages are sent as page_view, so nothing is counted twice.
 let last=null;window.statPage=(p,t)=>{if(!LIVE||p===last)return;const at={page_title:t||document.title,page_location:location.origin+'/'+p};
- if(last===null){g('js',new Date());g('config',ID,{...at,allow_google_signals:false,allow_ad_personalization_signals:false,user_properties:{opened_as:APP?'app':'website'}});
+ if(last===null){g('set',at);g('js',new Date());g('config',ID,{...at,allow_google_signals:false,allow_ad_personalization_signals:false,user_properties:{opened_as:APP?'app':'website'}});
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s);if(APP)stat('app_open')}
  else{g('set',at);g('event','page_view',at)}
  last=p};
