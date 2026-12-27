@@ -134,7 +134,7 @@ def merge(old,s,entries):
 # ---- Pages for search engines: the home list, one page per district, sitemap ----
 from html import escape as X
 from datetime import datetime,timedelta
-BASE='https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/'
+BASE='https://bharatsetunews.com/'
 SLUG={'અમરેલી':'amreli','રાજકોટ':'rajkot','ગીર સોમનાથ':'gir-somnath','જૂનાગઢ':'junagadh','સુરત':'surat','અમદાવાદ':'ahmedabad','ભાવનગર':'bhavnagar','જામનગર':'jamnagar','દેવભૂમિ દ્વારકા':'dwarka','પોરબંદર':'porbandar','મોરબી':'morbi','સુરેન્દ્રનગર':'surendranagar','બોટાદ':'botad','કચ્છ':'kutch','ગાંધીનગર':'gandhinagar','વડોદરા':'vadodara','આણંદ':'anand','ખેડા':'kheda','ભરૂચ':'bharuch','મહેસાણા':'mehsana','પાટણ':'patan','બનાસકાંઠા':'banaskantha','વાવ-થરાદ':'vav-tharad','સાબરકાંઠા':'sabarkantha','અરવલ્લી':'aravalli','પંચમહાલ':'panchmahal','દાહોદ':'dahod','મહીસાગર':'mahisagar','છોટા ઉદેપુર':'chhota-udepur','નર્મદા':'narmada','તાપી':'tapi','નવસારી':'navsari','વલસાડ':'valsad','ડાંગ':'dang'}
 MN='જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર'.split()
 def head(t):

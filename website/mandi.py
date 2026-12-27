@@ -112,7 +112,7 @@ def table(page,day):
 def gondal(old,today):
     """{'ગોંડલ': {...}} with the newest of the last four days that is not stored yet; {} when there is none."""
     import http.cookiejar
-    op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())); op.addheaders=[('User-Agent','BharatSetuNews/1.0 (https://gujaratbharatsetu-blip.github.io/Bharat-Setu-video/)')]
+    op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())); op.addheaders=[('User-Agent','BharatSetuNews/1.0 (https://bharatsetunews.com/)')]
     p=op.open(GU,timeout=30).read().decode('utf-8','replace'); f=dict((n,html.unescape(v)) for n,v in re.findall(r'<input type="hidden" name="([^"]+)"[^>]*value="([^"]*)"',p))
     have=((old.get('y') or {}).get('ગોંડલ') or {}).get('d','')
     for n in range(4):
