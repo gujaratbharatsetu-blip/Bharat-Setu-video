@@ -72,7 +72,9 @@ const A = {
     const P = tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]), K = tab('લાઈક').getDataRange().getDisplayValues().slice(1).filter(x => x[6]), n = {}, v = {};
     K.forEach(x => { n[x[5]] = (n[x[5]] || 0) + 1; const o = v[x[6]] = v[x[6]] || { id: x[6], t: x[3], c: 0, w: [] }; o.c++; if (o.w.length < 100) o.w.push(x[1]); });
     const d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd-MM-yyyy');
-    return { msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
+    // Visitor counts of the website and the app, left there every half hour by tools/stats
+    let web = null; try { web = JSON.parse(tab('આંકડા').getRange('A1').getValue()); } catch (e) {}
+    return { web: web, msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
       list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0, b: x[4] ? 1 : 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
   // Links a phone's notifications (only the hash of its delivery address) to the person logged in on it, so that the owner can see whom a message reached
   dev(q) { const w = who(q.t), p = String(q.p || ''); if (!/^[0-9a-f]{64}$/.test(p)) throw 'bad'; const t = tab('લોકો'), v = t.getDataRange().getValues(); if (!v[0][4]) t.getRange(1, 5).setValue('ફોન');
