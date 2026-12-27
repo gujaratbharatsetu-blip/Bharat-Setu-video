@@ -449,3 +449,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/atal_bihari_vajpayee_garland_portrait.jpg`: framed portrait with garland, from our own footage; `assets/places/dhoraji_bjp_karyalay.jpg`: Dhoraji city BJP office front
 - `assets/thumbnails/dhoraji_sushasan_*`, `assets/posters/dhoraji_sushasan_whatsapp_plate.jpg`; reporter Nayan Ravrani, Rajkot district reporter
 - `tools/dhoraji_sushasan/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate); reusable: three-point checklist, growing chair and shrinking man, two-side question card
+
+## Kajli to Somnath old highway, 27 Dec 2026
+- `assets/places/kajli_rasto_dhagla.jpg`, `kajli_rasto_traveller.jpg`: rubble across the road, own footage; `assets/thumbnails/kajli_rasto_*`, `assets/posters/kajli_rasto_whatsapp_plate.jpg`; reporter Rajak Naya, Gir Gadhada
+- `tools/kajli_rasto/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate); reusable: two-road route sketch with car and rubble, crore counter, missing sign that turns into a diversion sign. Kajli map pin (518,896)
