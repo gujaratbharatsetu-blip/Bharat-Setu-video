@@ -477,3 +477,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/places/vankiya_shetruji_loader_dumper.jpg`: loader filling a dumper, Shetruji riverbed (sand mining stories)
 - `assets/thumbnails/vankiya_reti_chori_*`, `assets/posters/vankiya_reti_chori_whatsapp_plate.jpg`
 - `tools/vankiya_reti_chori/`: builder (`k.py 169|yt|ig`, times after the mode = preview stills; `thumb.py`). Two portrait clips side by side fill 16:9; `panels()` makes emoji row cards
+## Fatepura (Dahod) RCC road, 27 Dec 2026
+- `assets/people/fatepura_gramjan_group_cutout.png`: villagers protesting, background removed; `jasvantsinh_bhabhor_cutout.png` (MP Dahod); `ramesh_katara_cutout.png` (MLA Fatepura, from the small app photo, use small only)
+- `assets/thumbnails/fatepura_road_*`, `assets/posters/fatepura_road_whatsapp_plate.jpg`; reporter Kishor Dabgar, Dahod district reporter
+- `tools/fatepura_road/`: builder (`k.py 169|yt|ig`, `thumb.py`, `seg.py` free local cut-outs), `voice.mp3` (reuse, do not regenerate); reusable: tick list card, leaders' two-person scene, CM statement card with stamp, road sketch with width. Fatepura map pin (1255,378)
+- `videos/2026-12-27-fatepura-road/`: 16:9 (107 s), 14.5 s Short, 13 s Instagram
