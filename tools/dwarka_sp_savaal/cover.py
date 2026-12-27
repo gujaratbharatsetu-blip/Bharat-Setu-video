@@ -1,0 +1,7 @@
+exec("\n".join(open("thumb.py").read().split("\n")[:5]))
+W,H=1080,1920;im=Image.new("RGB",(W,H),"white");im.paste(cov(TM,W,1300,.42,.40,1.0),(0,0));fd=Image.new("L",(W,H));fd.paste(Image.linear_gradient("L").resize((W,180)),(0,1110));ImageDraw.Draw(fd).rectangle((0,1290,W,H),fill=255);im.paste((255,255,255),mask=fd)
+h=1120;w=int(RH.width*h/RH.height);man(im,h,W-w+90,440)
+fd=Image.new("L",(W,H));fd.paste(Image.linear_gradient("L").resize((W,120)),(0,1190));ImageDraw.Draw(fd).rectangle((0,1310,W,H),fill=255);im.paste((255,255,255),mask=fd)
+logo(im,300,-26,190);d=ImageDraw.Draw(im);t=lambda x,y,s,f,c,an="mm":d.text((x,y),s,font=f,fill=c,anchor=an,stroke_width=12,stroke_fill="white")
+t(40,275,"દ્વારકા",F(170),RED,"lm");t(46,400,"જિ. દેવભૂમિ દ્વારકા",F(56,0),DK,"lm")
+s="24 કલાકમાં FIR!";t(W/2,1330,s,fit(d,s,120,W-120),DK);s="મોટા માણસ પર";t(W/2,1465,s,fit(d,s,150,W-120),RED);s="કેમ નહીં?";t(W/2,1615,s,fit(d,s,165,W-120),RED);pill(d,W/2,1715,84,"યુવકનો SPને સીધો સવાલ",F(48),1);im.save("2_YouTube_Short_Dwarka_SP_Savaal_Cover.jpg",quality=94)
