@@ -14,3 +14,4 @@ t_vyo.ts
 t_kachro.ts
 t_atul.ts
 t_bagdana.ts
+t_battery.ts
