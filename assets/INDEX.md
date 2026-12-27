@@ -453,3 +453,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Kajli to Somnath old highway, 27 Dec 2026
 - `assets/places/kajli_rasto_dhagla.jpg`, `kajli_rasto_traveller.jpg`: rubble across the road, own footage; `assets/thumbnails/kajli_rasto_*`, `assets/posters/kajli_rasto_whatsapp_plate.jpg`; reporter Rajak Naya, Gir Gadhada
 - `tools/kajli_rasto/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate); reusable: two-road route sketch with car and rubble, crore counter, missing sign that turns into a diversion sign. Kajli map pin (518,896)
+
+## Lathi cold wave, Bhavani Garden, 27 Dec 2026
+- `assets/places/lathi_bhavani_garden_path.jpg`: garden path, morning; `lathi_tapnu_night.jpg`: people around a bonfire at night, own footage; `assets/people/ehmadbhai_shaikh_lathi_cutout.png`: trader Ehmadbhai Shaikh, background removed
+- `assets/thumbnails/lathi_thandi_*`, `assets/posters/lathi_thandi_whatsapp_plate.jpg`; no reporter named in the source
+- `tools/lathi_thandi/`: builder (`k.py 169|yt|ig`, `thumb.py`, `cut.py`), `voice.mp3` (reuse, do not regenerate); reusable: 60-walker crowd that fades to 8-10, ringing alarm and bed, day tiles with snowflakes, cold wave map. Lathi map pin (719,717)
