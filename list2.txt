@@ -13,3 +13,4 @@ t_UTbGdNnZRKs.ts
 t_vyo.ts
 t_kachro.ts
 t_atul.ts
+t_bagdana.ts
