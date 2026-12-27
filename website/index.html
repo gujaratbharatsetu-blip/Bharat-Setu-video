@@ -2,8 +2,8 @@
 <html lang="gu">
 <head>
 <meta charset="utf-8">
-<script>/* The app lives in app.html. The installed app, its notifications and every older link to a page of the app (#mandi, #n-m12, ?n=1 ...) are handed on; the website's own sections start with "w-". */
-{const h=location.hash,s=location.search;if(matchMedia('(display-mode:standalone)').matches||navigator.standalone===true||(h.length>1&&!h.startsWith('#w-'))||/[?&](n|store|login)=1/.test(s)){document.documentElement.style.display='none';location.replace('app.html'+s+h)}}</script>
+<script>/* The app lives in app.html. This address always shows the website, also inside an installed app that takes the link. The app's notifications and every older link to a page of the app (#mandi, #n-m12, ?n=1 ...) are handed on; the website's own sections start with "w-". */
+{const h=location.hash,s=location.search;if((h.length>1&&!h.startsWith('#w-'))||/[?&](n|store|login)=1/.test(s)){document.documentElement.style.display='none';location.replace('app.html'+s+h)}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ભારત સેતુ ન્યૂઝ | Bharat Setu News, Gujarat</title>
 <meta name="description" content="ભારત સેતુ ન્યૂઝ, ગુજરાતની ડિજિટલ ન્યૂઝ ચેનલ. ગામ, તાલુકા અને જિલ્લાની વાત. હેડ ઓફિસ સુરત. Bharat Setu News is a Gujarati digital news channel based in Surat.">
@@ -92,6 +92,8 @@ footer{background:#fff;border-top:6px solid var(--red);padding-block:30px 44px;f
 <div><h2>સંપર્ક</h2><dl class="ct"><dt>હેડ ઓફિસ</dt><dd>સુરત, ગુજરાત</dd><dt>ફોન અને WhatsApp</dt><dd><a href="https://wa.me/919326358974" target="_blank" rel="noopener">93263 58974</a></dd><dt>સોશિયલ મીડિયા</dt><dd><a href="https://www.youtube.com/@GujaratBharatSetu" target="_blank" rel="noopener">YouTube</a>, <a href="https://www.instagram.com/bharatsetu_gujarat_news/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/1491212284078659" target="_blank" rel="noopener">Facebook</a>, <a href="https://x.com/BharatSetunews" target="_blank" rel="noopener">X</a></dd></dl></div></div></section>
 </main>
 <footer><div class="in"><img src="logo.webp" alt="" width="94" height="70" loading="lazy"><p>ભારત સેતુ ન્યૂઝ ખાનગી ડિજિટલ ન્યૂઝ ચેનલ છે, સરકારી સંસ્થા નથી.</p><a href="privacy/">ગોપનીયતા નીતિ</a><p class="en" lang="en">Bharat Setu News is a privately run Gujarati digital news channel with its head office in Surat. It reports local issues from the villages, talukas and districts of Gujarat. For advertising and partnerships, message us on WhatsApp at +91 93263 58974.</p></div></footer>
-<script src="stats.js"></script><script>statPage('website/','વેબસાઇટ')</script>
+<script src="stats.js"></script><script>statPage('website/','વેબસાઇટ');
+/* opened inside the installed app: the buttons open the app instead of offering to install it */
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone===true)document.querySelectorAll('a[href="https://app.bharatsetunews.com/"]').forEach(a=>{a.href='app.html';a.textContent='એપ ખોલો'})</script>
 </body>
 </html>
