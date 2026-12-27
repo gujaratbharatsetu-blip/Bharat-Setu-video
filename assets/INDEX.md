@@ -471,3 +471,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## Kabrau anti-dowry sammelan (Bhachau, Kutch), 27 Dec 2026
 - `assets/places/kabrau_sammelan_*.jpg`: stage, crowd, award, banner and organisers, own footage; `assets/thumbnails/kabrau_dahej_*`, `assets/posters/kabrau_dahej_whatsapp_plate.jpg`; reporter N. Vishwakarma, Kutch district reporter
 - `tools/kabrau_dahej/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate); reusable: zero-donation card, growing dowry list, death counter with 16 candles. Kabrau map pin approx (473,374)
+
+## Vankiya (Amreli) sand theft, woman sarpanch, 27 Dec 2026
+- `assets/people/nayanaben_tatevadiya_sarpanch_vankiya_cutout.png`: sarpanch Nayanaben Tatevadiya, background removed
+- `assets/places/vankiya_shetruji_loader_dumper.jpg`: loader filling a dumper, Shetruji riverbed (sand mining stories)
+- `assets/thumbnails/vankiya_reti_chori_*`, `assets/posters/vankiya_reti_chori_whatsapp_plate.jpg`
+- `tools/vankiya_reti_chori/`: builder (`k.py 169|yt|ig`, times after the mode = preview stills; `thumb.py`). Two portrait clips side by side fill 16:9; `panels()` makes emoji row cards
