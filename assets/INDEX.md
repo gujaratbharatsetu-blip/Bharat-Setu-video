@@ -482,3 +482,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/thumbnails/fatepura_road_*`, `assets/posters/fatepura_road_whatsapp_plate.jpg`; reporter Kishor Dabgar, Dahod district reporter
 - `tools/fatepura_road/`: builder (`k.py 169|yt|ig`, `thumb.py`, `seg.py` free local cut-outs), `voice.mp3` (reuse, do not regenerate); reusable: tick list card, leaders' two-person scene, CM statement card with stamp, road sketch with width. Fatepura map pin (1255,378)
 - `videos/2026-12-27-fatepura-road/`: 16:9 (107 s), 14.5 s Short, 13 s Instagram
+
+## Jafrabad medical camp, 27 Dec 2026
+- `videos/2026-12-27-jafrabad-medical-camp/` (જાફરાબાદ, અમરેલી: સ્વ. કરણભાઈ ભગવાનભાઈ બારૈયાની સ્મૃતિમાં નિઃશુલ્ક મેડિકલ નિદાન કેમ્પ; 16:9 77 s, Short, Instagram, thumbnail, cover, WhatsApp plate), reporter Rasid Sumra
+- `assets/photos/jafrabad_medical_camp/camp_1..5.jpg`: camp photos from the reporter; `assets/people/karanbhai_baraiya_banner_jafrabad.png`: camp banner with Late Karanbhai Baraiya's portrait
+- `tools/jafrabad_medical_camp/`: builder (doctor grid card, tiles card, bill graphic with ₹0) and voice.mp3
