@@ -505,3 +505,12 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## YouTube thumbnail style, final (owner's choice, 28 Dec 2026)
 - Every thumbnail: white left side with the text, real footage behind on the right, cut-out person in front. Call `white()` in `tools/thumb_white/thumb.py` (examples: `tools/jetpur_pradushan_pinddaan/thumb_white.py`, `tools/jafrabad_medical_camp/thumb_white.py`). If a cut-out does not fit, the same white layout with a plain photo is allowed: `tools/jafrabad_medical_camp/thumb.py`. Do not use `tools/thumb_new/thumb.py` (footage style).
+
+## Government people and offices sent by the owner, 28 Dec 2026 (reuse in any story; check here before asking him for a photo)
+- `assets/people/bhupendra_patel_cm_portrait.jpg`: Chief Minister Bhupendra Patel, white background, BJP scarf (state government, mines and minerals, revenue stories, all Gujarat)
+- `assets/people/harsh_sanghavi_dycm_portrait.jpg`: Deputy CM Harsh Sanghavi, home department (police and crime stories, all Gujarat)
+- `assets/places/gir_somnath/jilla_seva_sadan_gir_somnath.jpg`: Jilla Seva Sadan, Gir Somnath, district offices building (any Gir Somnath district story)
+- `assets/places/gir_somnath/una_police_station.jpg`: Una police station, Gir Somnath (any Una taluka story). A man on the phone stands in the doorway: crop to the signboard, do not show him in crime stories
+
+## Khapat soil mining allegation (Una, Gir Somnath), 28 Dec 2026, reporter Rajak Naya
+- `assets/photos/khapat_mati/`: own clip (33 s; usable parts about 2-4 s, 9-10 s, 30-33 s) and still of tractor with loaded trolley. Allegation only, not proven
