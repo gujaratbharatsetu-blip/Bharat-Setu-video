@@ -466,3 +466,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/king_ekaldham/`: builder (`build.py`, `short.py yt|ig`, `page.py`, `plate.py`, `cut.py`), `voice.mp3` (reuse, do not regenerate; it speaks the old reporter name); reusable: film strip cut by scissors, two-panel question, timeline. Ekaldham map pin approx (515,305)
 - `assets/places/fatepura_zalod_road_kaam_bike.jpg`: Fatepura (Dahod) Zalod road RCC work, workers digging, bike passing, from user, 27 Dec 2026
 - `assets/people/jasvantsinh_bhabhor_mp_dahod.jpg`: Jasvantsinh Bhabhor, MP Dahod (portrait, white background), from user, 27 Dec 2026
+
+
+## Kabrau anti-dowry sammelan (Bhachau, Kutch), 27 Dec 2026
+- `assets/places/kabrau_sammelan_*.jpg`: stage, crowd, award, banner and organisers, own footage; `assets/thumbnails/kabrau_dahej_*`, `assets/posters/kabrau_dahej_whatsapp_plate.jpg`; reporter N. Vishwakarma, Kutch district reporter
+- `tools/kabrau_dahej/`: builder (`k.py 169|yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate); reusable: zero-donation card, growing dowry list, death counter with 16 candles. Kabrau map pin approx (473,374)
