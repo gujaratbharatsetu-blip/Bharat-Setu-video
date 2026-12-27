@@ -4,3 +4,4 @@ Left to right: Jivabapa (70, main face, "બાપા પૂછે છે, જ�
 Manjuben (45, "મને ભાષણ નહીં, હિસાબ આપો!"), File Saheb (52, "ફાઈલ ચાલુ છે, સોમવારે આવજો!"), Lalo vachetiyo (35, "કામ થઈ જશે, ખાલી ચા-પાણી!")
 Mark: red cloth with blue border. Clothes, faces, voices and lines never change. No resemblance to real people. Not used in stories of death or grief.
 Video route: Canva get-video-production-guide generic + engine h3max -> create-video, 15 s, 16:9, 768p, style 3d-render; user presses "Confirm and continue" on the card; result in Canva Projects > Videos.
+Pair of Jivabapa+Tiku: Canva MAHe9nkWNEA (plain mic). Mic with the ORIGINAL logo is drawn by mic.py, never by AI.
