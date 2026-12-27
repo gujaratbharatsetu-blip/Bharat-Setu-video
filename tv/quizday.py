@@ -1,10 +1,10 @@
 """Makes the day's quiz slots (six questions, their answers, four short talks) over fresh pictures of the day's stories and puts them in the release 'live'."""
 import re,sys,os,time,json,subprocess
 os.environ.setdefault('PUB','.');import auto,googly as g
-DAY0=(1798396200+19800)//86400   # 28 Dec 2026
 SAD=re.compile('akasmat|accident|mot[-_]|maut|death|hatya|murder|aapghat|suicide|dushkarm|rape|sushasan|shraddhanjali|અકસ્માત|મોત|મૃત|હત્યા|આપઘાત|દુષ્કર્મ|ખૂન|શ્રદ્ધાંજલિ|નિધન|ઢળી|ભોગ',re.I)
 def today():
-    B=json.load(open(g.Q+'bank.json'));d=max(0,(int(time.time())+19800)//86400-DAY0);return [B[(d*6+i)%len(B)] for i in range(6)]
+    """the questions written for this day; none is ever used on another day"""
+    d=os.environ.get('DAY') or time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800));return [q for q in json.load(open(g.Q+'bank.json')) if q['day']==d][:6]
 def picker(most=12):
     """gives (file, second) pairs from the newest stories, a different one each time"""
     st=sorted(auto.load(),key=lambda s:s['p'],reverse=True);cl=[]
@@ -20,7 +20,9 @@ def picker(most=12):
         return o
     return pick
 def main():
-    b=today();n=6;pick=picker()
+    b=today();n=len(b)
+    if n<6:print('no questions for today:',n);raise SystemExit(1)
+    pick=picker()
     os.makedirs('q',exist_ok=True);F=[]
     def done(f):
         x=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout);assert x>4;F.append(f);print(f,round(x,1),flush=True)

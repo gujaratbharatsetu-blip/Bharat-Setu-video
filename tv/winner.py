@@ -74,11 +74,13 @@ def slot(i,q,M,pick,done,speak=say):
     v=dict(q['v'],f=g.Q+q['id']+'.mp3');w=winner(M,q['o'],q['ans'],done);os.makedirs('q',exist_ok=True);f=f'q/a{i}.ts';last=i==6
     if w:
         ok=speak(line(*w[1:]),'q/name.mp3');g.answer(q['o'],q['ans'],v,pick(2),f,w[1],w[2],'q/name.mp3' if ok else None,last=last);done.add(w[0])
-    else:g.answer(q['o'],q['ans'],v,pick(2),f,none=True,last=last)
+    else:g.answer(q['o'],q['ans'],v,pick(2),f,none=any(choice(x[3],q['o']) is not None for x in M),last=last)   # "nobody was right" is said only when somebody did answer
     return f,w
 def main():
     import quizday as z
-    T0=time.time();day=(int(T0)+19800)//86400*86400-19800;b=z.today();pick=z.picker(8);done=set();C=None
+    T0=time.time();day=(int(T0)+19800)//86400*86400-19800;b=z.today()
+    if len(b)<6 and not os.environ.get('CHECK'):print('no quiz today');return
+    pick=z.picker(8);done=set();C=None
     if os.environ.get('CHECK'):
         print('YouTube key:',ask('channels',part='statistics',id=CH)['items'][0]['statistics'].get('subscriberCount'),'subscribers');assert say(line('Ramesh Patel','Rajula'),'t.mp3');print('voice key: works',os.path.getsize('t.mp3'))
         v=[x['id']['videoId'] for x in ask('search',part='id',eventType='live',type='video',q='aaj tak live',order='viewCount',maxResults=10)['items']]   # any public live: can its chat be read with the key?
