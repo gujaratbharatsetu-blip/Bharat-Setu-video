@@ -46,6 +46,11 @@ def find(v):
         if '/' not in x and n<2:continue
         take(x)
         if os.path.exists(RP+x) and abs(dur(RP+x)-v['l'])<=1.6:return RP+x
+    m=[]   # no word in common: the only unused file of the last two days with this very length
+    for x in [x for n,x in c if '/' in x and x.split('/')[1][:10] in days[-2:]]:
+        take(x)
+        if os.path.exists(RP+x) and abs(dur(RP+x)-v['l'])<=.7:m.append(x)
+    if len(m)==1:return RP+m[0]
 def heads(v):
     g=v['t'].split('|')[0].strip();m=re.match(r'(.+?[!?])\s*(.*)',g)
     a,b=(m.group(1),m.group(2)) if m else (g,'')
