@@ -613,3 +613,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/kukma_hatya/`: own clips. g, a, b = LCB West Kutch team with the four accused; e = sealed evidence box and key; o = police statement (74 s). This case only. The seated men are not matched to names, and whose the white Swift is was not confirmed: label neither
 - `assets/people/dr_vishwa_shah_west_kutch_police_cutout.png`: Dr. Vishwa Shah, West Kutch police (name from her name plate, post NOT confirmed)
 - `tools/kukma_hatya/`: `gen.py` (writes k.py from scenes.py), `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps. Reusable: top-view road bend with car, truck and police tape. Kukma map pin (380,387)
+- Babarkot lion part 2 (arrest) long video on YouTube: https://youtu.be/dp3LQMoQWVg ; Short: https://youtube.com/shorts/QW8MBhu4qk0 (28 Dec 2026), both checked in Studio
