@@ -555,3 +555,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/rajula_thandi/`: own clips `a.mp4`, `b.mp4` (cattle at a roadside fire at night; in a.mp4 use from 3.0 s, vehicles pass before), `c.mp4` (108 staff at a fire, daylight), stills
 - `tools/rajula_thandi/`: `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy a, b, c.mp4 and the foggy morning picture as fog.png. Reusable: mystery blur with question mark (`kmyst.py`), falling thermometer, city temperature bars, shivering blanket, 108 duty tiles
 - Jafrabad Vivekanand Society lions: Facebook reel 2073684223310000 and X post (Buffer 6b321bed566862e1b5b516dd) done, 28 Dec 2026; Instagram posted by the owner himself
+## Amreli samuh nikah (11 couples, Arabvada Masjid), 28 Dec 2026, no reporter name (owner's decision)
+- `videos/2026-12-28-amreli-samuh-nikah/`: long 16:9 (94.7 s), Short 15.1 s, Instagram 15.5 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/amreli_samuh_nikah/`: two photos (marriage register blurred) and the original clips; own footage. `assets/people/amreli_samuh_nikah_groom_cutout.png`: groom with face covered by flowers, this story only
+- Which man is Pir Sayyad Mehboobbapu Kadri Ahmadi is NOT confirmed: never put that name on a face
+- `tools/amreli_samuh_nikah/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps as v<number>.mp4. Reusable in `sc.py`: wedding card in a safe, DJ speakers and neighbour's house, clock against instalment calendar, guest with speech bubble. Amreli map pin (681,746)

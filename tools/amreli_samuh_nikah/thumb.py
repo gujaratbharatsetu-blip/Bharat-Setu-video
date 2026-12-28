@@ -1,0 +1,17 @@
+import sys;sys.path.insert(0,'/home/claude/repo/tools/thumb_white')
+from thumb import *
+white('bgl.png','groom_cutout.png','અમરેલી','અરબવાડા મસ્જિદ, જિ. અમરેલી',[('એક મસ્જિદ,','dark',170,450),('11 વરરાજા!','red',230,665)],'1_YouTube_Long_Amreli_Samuh_Nikah_Thumbnail.jpg',h=760,x=800,by=1085)
+src=open('/home/claude/repo/tools/khapat_mati/cover.py').read();exec(src[src.index('def edge('):src.index("im=base(400")].replace("PP","'groom_cutout.png'").replace("1080-p.width+20","PX"))
+PX=40;im=base(440,600,830,660);logo(im,300,754,200);d=ImageDraw.Draw(im)
+T(d,50,280,'અમરેલી',190,RED,680,'lm');T(d,56,412,'અરબવાડા મસ્જિદ, જિ. અમરેલી',58,DK,680,'lm');T(d,540,1350,'એક મસ્જિદ,',160,DK,1000);T(d,540,1540,'11 વરરાજા!',220,RED,1000)
+im.save('2_YouTube_Short_Amreli_Samuh_Nikah_Cover.jpg',quality=94);im.save('3_Instagram_Amreli_Samuh_Nikah_Cover.jpg',quality=94)
+im=base(330,560,740,508);d=ImageDraw.Draw(im);d.rectangle((0,0,1080,16),fill=RED);logo(im,340,370,36)
+d.rounded_rectangle((50,360,590,440),14,fill=RED);d.text((320,402),'અરબવાડા મસ્જિદ, અમરેલી',font=F(42),fill='white',anchor='mm')
+T(d,540,1140,'સાદગીની મિસાલ!',120,DK,1000);T(d,540,1305,'11 યુગલોના નિકાહ',140,RED,1000)
+for i,s in enumerate(['કાઠિયાવાડ એકેડમી અને નુરાની માનવ સેવાનું આયોજન','પીર સય્યદ મેહબૂબબાપુએ નિકાહ પઢાવ્યા','સંદેશ: ફોગટ ખર્ચથી બચો, સાદગી અપનાવો']):
+    y=1440+i*84;d.ellipse((60,y-11,82,y+11),fill=RED);T(d,106,y+3,s,50,(75,75,82),910,'lm',0)
+d.rectangle((0,1800,1080,1920),fill=RED);d.text((540,1862),'પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ',font=F(50,0),fill='white',anchor='mm')
+im.save('4_WhatsApp_Plate_Amreli_Samuh_Nikah.jpg',quality=94)
+o=Image.new('RGB',(1700,720),'gray')
+for i,(n,s) in enumerate((('1_YouTube_Long_Amreli_Samuh_Nikah_Thumbnail.jpg',(870,490)),('2_YouTube_Short_Amreli_Samuh_Nikah_Cover.jpg',(405,720)),('4_WhatsApp_Plate_Amreli_Samuh_Nikah.jpg',(405,720)))): o.paste(Image.open(n).resize(s,Image.LANCZOS),((0,880,1290)[i],0))
+o.save('tt.jpg')
