@@ -597,3 +597,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - YouTube Short: Related video = the long video, cover file, playlist, tags, location, recording date, AI use. No end screen or cards there
 - Instagram: 5 hashtags only, location, cover, comments on
 - Facebook: after posting the reel, open Edit reel and add the location and the cover (Choose a thumbnail, Upload); the posting tool sets neither
+- Limkheda ration dealers: Facebook page reel https://www.facebook.com/reel/1543675158834674 and X post (Buffer 6b323fb4566862e1b5c31bf1) done, 28 Dec 2026
