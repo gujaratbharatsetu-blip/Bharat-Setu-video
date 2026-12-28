@@ -638,3 +638,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/jetpur_st_bus/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps as v<number>.mp4. Reusable in `sc.py`: Diu to Rajkot route map with a moving bus, passenger count with injured marked, fare rise card, three-event timeline, Harsh Sanghavi question (transport department), brake check sheet
 - Mahuva ration dealers links (28 Dec 2026): long https://youtu.be/DD_uPf_133E, Short https://youtube.com/shorts/jP0FNX9mLm8, Instagram https://www.instagram.com/reel/DhflWBpRwz8/, Facebook https://www.facebook.com/reel/1696506261881185, X https://x.com/BharatSetunews/status/2137540161026085044. All details filled in
 - Jetpur ST bus accident long video on YouTube: https://youtu.be/poFFnHezSCQ (28 Dec 2026)
+
+## Jhalod (Dahod) NH-113(56) land acquisition, 28 Dec 2026, reporter Kishor Dabgar
+- `assets/people/nitin_gadkari_portrait.jpg`: Nitin Gadkari, Union road transport and highways minister (portrait, white background), from user, 28 Dec 2026. Reuse in any national highway story
