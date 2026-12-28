@@ -92,7 +92,7 @@ def main():
         return
     for i in range(1,7):
         a=day+(15+i)*3600+600;e=a+520
-        if time.time()>e-60:continue
+        if time.time()>e+1500:continue   # a late start still finds the winner; the answer can then be played again
         if a-T0>5.5*3600:return
         while time.time()<a+40:time.sleep(10)
         M={};tok=None;bad=0
