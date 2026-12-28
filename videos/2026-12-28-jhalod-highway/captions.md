@@ -1,6 +1,6 @@
 # Short
 Title: ખેડૂતની જમીન સરકારની? ઝાલોદ, દાહોદ | Jhalod Farmers vs Highway #Shorts
-પૂરો અહેવાલ 👉 <long link>
+પૂરો અહેવાલ 👉 https://youtu.be/SVrtuDPKWcc
 બીજી જાન્યુઆરીએ જવાબ નહીં મળે, તો ઝાલોદના ખેડૂતો શું કરશે? તમારો જવાબ કોમેન્ટમાં લખો.
 Farmers of 6 villages in Jhalod, Dahod allege their land was put under government control for NH-113(56).
 અહેવાલ: કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
