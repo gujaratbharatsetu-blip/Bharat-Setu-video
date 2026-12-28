@@ -598,3 +598,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Instagram: 5 hashtags only, location, cover, comments on
 - Facebook: after posting the reel, open Edit reel and add the location and the cover (Choose a thumbnail, Upload); the posting tool sets neither
 - Limkheda ration dealers: Facebook page reel https://www.facebook.com/reel/1543675158834674 and X post (Buffer 6b323fb4566862e1b5c31bf1) done, 28 Dec 2026
+- Bagdana police inspection: all links, pending X text and how-to notes in `videos/2026-12-28-bagdana-police/links.md`
