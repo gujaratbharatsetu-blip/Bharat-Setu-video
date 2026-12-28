@@ -548,3 +548,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/jafrabad_sinh_society/`: own clips (one lion on the road; two lions and a passing vehicle), kill must stay blurred when used
 - `tools/jafrabad_sinh_society/`: `trk.py`, `trk2.py`, `pre.py` (track and blur the kill; copy the clips as a.mp4 and b.mp4), `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Reusable: lion count grid 67 to 94 (Rajula-Jafrabad-Nageshree coast, 2020 to 2025), welcome song tiles, phone with viral clip
 - Jafrabad Vivekanand Society lions long video on YouTube: https://youtu.be/iTQsyRjPP6c (28 Dec 2026)
+- Jafrabad Vivekanand Society lions Short on YouTube: https://youtube.com/shorts/Y07TMFfqMf4 (28 Dec 2026)
