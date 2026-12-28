@@ -601,3 +601,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Bagdana police inspection: all links, pending X text and how-to notes in `videos/2026-12-28-bagdana-police/links.md`
 - Bagdana police inspection X post: https://x.com/BharatSetunews/status/2137503450036392422 (Buffer 6b3240d2566862e1b5c3786f, 28 Dec 2026)
 - ElevenLabs eleven_v4: a script of about 2,100 Gujarati characters came back cut at 125 s (28 Dec 2026, Limkheda). Always check that the last words are there; voice only the missing tail
+
+## Babarkot (Jafrabad, Amreli) lion teased with a stick, PART 2: arrest, 28 Dec 2026, no reporter name (owner's decision)
+- Follow-up of `videos/2026-12-26-babarkot-sinh/` (part 1: https://youtu.be/SdehxzGYcjk). `videos/2026-12-28-babarkot-sinh-bhag2/`: long 16:9 (74.6 s), Short 14.4 s, Instagram 14.8 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/babarkot_sinh_bhag2/`: own clips `lion.mp4`, `off.mp4` (accused walked out of the forest office, NO sound), `group.jpg` (officers and accused). Officers' names NOT confirmed: never put a name on them. GSTV says the accused came to the office himself after a notice, so say "ધરપકડ", not "પકડાયો"
+- `assets/people/babarkot_sinh_accused_masked_cutout.png`: accused with covered face, this story only; accused, not convicted
+- `tools/babarkot_sinh_bhag2/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips at 30 fps as lion.mp4 and off.mp4, part 1 long video as p1.mp4, bed.mp3 = assets/music/lokdayro_instrumental_90s.mp3, sank.jpg = assets/places/gandhinagar/swarnim_sankul_1.jpg. Reusable: part 1 recall frame with stamp, then/now photo pair, like/case song panels
