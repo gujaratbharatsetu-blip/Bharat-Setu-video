@@ -1,5 +1,7 @@
 # Mahuva (Bhavnagar) ration dealers' memorandum, 28 Dec 2026, reporter અબ્બાસ રવજાણી, મહુવા તાલુકા પત્રકાર
-- YouTube long: (waiting for the owner's upload)
+- YouTube long: https://youtu.be/DD_uPf_133E (uploaded by the owner, 28 Dec 2026; tags, location, date, playlist, end screen and card added in Studio)
+- YouTube Short: https://youtube.com/shorts/jP0FNX9mLm8 (uploaded by the owner, 28 Dec 2026; related video, cover, tags, location, date and playlist added)
+- Instagram: (waiting for the owner's link)
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
 ## Facts
 - Memorandum to the Mamlatdar, Mahuva: Rs 300 per quintal, Rs 30,000 minimum commission, drop the 75% distribution condition, helper for old/ill dealers, natural weight loss, no forced CBDC work, allow biometric/OTP. Deadline 31/12/2026, non-cooperation from 01/01/2027
