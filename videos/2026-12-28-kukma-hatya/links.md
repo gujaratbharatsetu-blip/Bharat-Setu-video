@@ -4,7 +4,7 @@ Reporter credit: ભારત સેતુ બ્યુરો, ભુજ-કચ�
 - YouTube Short: https://youtube.com/shorts/WL4BzmO40gs (Public; related video, cover, tags, location, date, playlist done)
 - Instagram: https://www.instagram.com/reel/Dhffl3kRmZN/ (cover, 5 hashtags, location Kukma)
 - Facebook page: https://www.facebook.com/reel/1200374612990010 (Instagram version, cover, location Kukma)
-- X: NOT posted, text shown to the owner, waiting for his OK. Video = 3_Instagram file. Text:
+- X: posted 28 Dec 2026 after his OK (Buffer 6b325771f6a868c2c933d4a4). Video = 3_Instagram file. Text:
 
 ₹1 લાખ લેવા બોલાવ્યા, મળ્યા છરીના ઘા! પહેલો પ્લાન શું હતો?
 ગુના પહેલાં કાયદાનો ડર ક્યાં?
