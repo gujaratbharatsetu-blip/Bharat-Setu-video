@@ -531,3 +531,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 ## 3D સેતુ: Sudarshan Setu (Okha-Beyt Dwarka), 28 Dec 2026
 - `videos/2026-12-28-sudarshan-setu/`: Short / Instagram 65.6 s, cover, WhatsApp plate. YouTube: https://youtube.com/shorts/xoNnhiiwZ3U
 - `tools/3d_setu_sudarshan/`: 3D models (bridge, sea, sky, vehicles, boats, map), voice and builder; see its README. Reuse the models and the voice
+
+## Nandgam (Bhachau, Kutch) tanker truck fire, 28 Dec 2026, reporter N. Vishwakarma
+- `videos/2026-12-28-bhachau-truck-aag/`: long 16:9 (96.4 s), Short 13 s, Instagram 13.4 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/bhachau_truck_aag/`: burnt tanker front with smoke, reporter's clips `raw.mp4` (hose, two fire engines, pump) and `rawv.mp4`; own footage. `assets/people/bhachau_fire_hose_man_cutout.png`: man spraying water, name not known, this story only
+- `tools/bhachau_truck_aag/`: `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy raw.mp4, rawv.mp4 and tanker_front_smoke.jpg as ph.jpg. Reusable: 10-truck grid where the fire could spread, six-name team tiles, newspaper cutting card. Nandgam/Bhachau map pin approx (495,366)
