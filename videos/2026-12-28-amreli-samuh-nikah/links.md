@@ -1,3 +1,4 @@
 - YouTube long: https://youtu.be/-tcQGC51aXc (uploaded by the owner, 28 Dec 2026)
 - YouTube Short: https://youtube.com/shorts/GsyvXNWGFh0 (uploaded by the owner, 28 Dec 2026)
 - Instagram reel: https://www.instagram.com/reel/DhfKBcXREzF/ (uploaded by the owner, 28 Dec 2026)
+- Facebook reel: https://www.facebook.com/reel/1515111433884436 (post 1491212284078659_122114189703574143, 28 Dec 2026)
