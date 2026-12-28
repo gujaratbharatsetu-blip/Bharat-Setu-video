@@ -562,3 +562,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/amreli_samuh_nikah/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps as v<number>.mp4. Reusable in `sc.py`: wedding card in a safe, DJ speakers and neighbour's house, clock against instalment calendar, guest with speech bubble. Amreli map pin (681,746)
 - Amreli samuh nikah long video on YouTube: https://youtu.be/-tcQGC51aXc (28 Dec 2026)
 - Amreli samuh nikah Short on YouTube: https://youtube.com/shorts/GsyvXNWGFh0 (28 Dec 2026)
+- Amreli samuh nikah Instagram reel: https://www.instagram.com/reel/DhfKBcXREzF/ (28 Dec 2026)
+- Instagram captions: use exactly 5 hashtags. On 28 Dec 2026 a caption with 7 showed only the first 5 as links, the rest became plain words. Put #BharatSetuNews among the 5
