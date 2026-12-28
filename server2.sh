@@ -10,6 +10,7 @@ M=$(( ($(date +%s)+19800)%86400/60 )); if [ -z "$TESTOUT" ] && { [ $M -lt 595 ] 
 stop_at(){ get stop_at.txt 2>/dev/null | tr -cd 0-9; }
 END=${END:-$(stop_at)}; [ -n "$END" ] || END=$(( $(date +%s)+10800 ))
 [ "$(date +%s)" -lt "$END" ] || { echo "no live today"; exit 0; }
+S=$(get start_at.txt 2>/dev/null | tr -cd 0-9); [ -z "$TESTOUT" ] && [ -n "$S" ] && [ "$(date +%s)" -lt $((S-900)) ] && { echo "too early, live starts at $(date -d @$S)"; exit 0; }
 echo "stop at $(date -d @$END)"
 ( n=0; last=
   while :; do
