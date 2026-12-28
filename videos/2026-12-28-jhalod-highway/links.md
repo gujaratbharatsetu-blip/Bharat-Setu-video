@@ -1,5 +1,5 @@
 # Jhalod (Dahod) NH-113(56) land hearing, 28 Dec 2026, reporter કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
-- YouTube long: https://youtu.be/SVrtuDPKWcc (Public, uploaded by the owner, 28 Dec 2026; tags, location Jhalod, date, playlist, end screen and card at 1:58 added; paid promotion and AI use questions still unanswered)
+- YouTube long: https://youtu.be/SVrtuDPKWcc (Public, uploaded by the owner, 28 Dec 2026; tags, location Jhalod, date, playlist, end screen and card at 1:58 added; paid promotion No, AI use No)
 - YouTube Short: 
 - Instagram reel: 
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
