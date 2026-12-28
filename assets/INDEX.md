@@ -591,3 +591,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Limkheda ration dealers long video on YouTube: https://youtu.be/_X8AF5X_FS8 (28 Dec 2026)
 - Limkheda ration dealers Short on YouTube: https://youtube.com/shorts/NsUNEpPMmdw (28 Dec 2026)
 - Limkheda ration dealers Instagram reel: https://www.instagram.com/reel/DhfULBWxxmp/ (28 Dec 2026)
+
+## Upload checklist (how each check was done on 28 Dec 2026)
+- YouTube long, in Studio (Chrome): playlist, tags, location, recording date, AI use, end screen (Import from latest video), one playlist card near the end. Save, reload and check
+- YouTube Short: Related video = the long video, cover file, playlist, tags, location, recording date, AI use. No end screen or cards there
+- Instagram: 5 hashtags only, location, cover, comments on
+- Facebook: after posting the reel, open Edit reel and add the location and the cover (Choose a thumbnail, Upload); the posting tool sets neither
