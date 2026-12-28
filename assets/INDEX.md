@@ -567,3 +567,5 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Sanjeli (Dahod) liquor truck, 28 Dec 2026, no reporter named in the source (Dahod LCB press note)
 - `assets/photos/sanjeli_daru/`: `a.mp4` (26.8 s, 1280x720, NO sound; LCB team, accused, liquor boxes at Sanjeli police station; last second fades to black), `team_photo.jpg` (a finger covers the lower right corner: crop it), `pressnote.jpg` (facts: 393 boxes, 18,864 bottles, Rs 20,45,520; truck Rs 20,00,000; phone Rs 5,000; total Rs 40,50,520). For this case only. The men in the photo are not named one by one, so do not label them
+- `assets/people/ravirajsinh_jadeja_sp_dahod_office.jpg`: Ravirajsinh Jadeja, SP Dahod, in uniform at his desk (name plate readable, large file: best one), from user, 28 Dec 2026. Reuse in any Dahod district police story; confirm he is still SP first
+- `assets/people/ravirajsinh_jadeja_sp_dahod_award_collage.jpg`: small collage from the 2023 police award ceremony, from user, 28 Dec 2026 (low resolution, old event: small use only)
