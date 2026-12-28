@@ -1,1 +1,1 @@
-- YouTube long: not uploaded yet (28 Dec 2026)
+- YouTube long: https://youtu.be/_X8AF5X_FS8 (uploaded by the owner, 28 Dec 2026)
