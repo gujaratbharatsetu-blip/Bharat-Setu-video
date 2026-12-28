@@ -617,3 +617,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Babarkot lion part 2 Instagram reel: https://www.instagram.com/reel/Dhfa_uMxza0/ (28 Dec 2026; location added, our cover was not set at upload)
 - Babarkot lion part 2: Facebook page reel https://www.facebook.com/reel/944071718734088 (cover set) and X post (Buffer 6b324c6b20fdbc280001b365) done, 28 Dec 2026
 - Learned on Sanjeli, 28 Dec 2026: Instagram keeps only the first 5 hashtags, so give 5; Instagram place and caption can be edited in Chrome (post menu, Edit); a YouTube Short's own cover can be uploaded in Studio (Thumbnail, Upload file); end screen: "Import from latest video" gives the right boxes and time
+
+## Bordi Samadhiyala (Jetpur, Rajkot) CC road fast, 28 Dec 2026, reporter Chirag Solanki
+- `videos/2026-12-28-bordi-samadhiyala-cc-road/`: long 16:9 (143.5 s), Short 18.7 s, Instagram 19.1 s, thumbnail, covers, WhatsApp plate; captions and status in `links.md`
+- `assets/photos/bordi_samadhiyala/`: own clips. 894 = bite of Devshibhai Rathod (83 s), 916/917/919 = him on the fast, 918/920 = Jetpur taluka panchayat office, 924 = his placard
+- `assets/people/devshibhai_rathod_bordi_cutout.png`: this story only. `assets/places/rajkot/jetpur_taluka_panchayat_1.jpg`, `_2.jpg`. `assets/graphics/ghost_road_cartoon.png`: our own drawn ghost, transparent
+- `tools/bordi_samadhiyala/`: `gen.py` (writes k.py), `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate), `spook.wav`. Before running: voice.wav by tools/voice_clean.sh, clips at 30 fps as v<number>.mp4. Reusable: ghost rising from a cracked road (`gs.py`, both shapes, label ગ્રાફિક્સ), road X-ray block with dig, cement, dip and cracks, core-cutting, report with stamp, day counter, CM and Jetpur MLA side by side
