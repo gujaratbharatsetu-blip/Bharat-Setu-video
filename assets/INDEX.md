@@ -579,3 +579,11 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Bagdana police inspection long video on YouTube: https://youtu.be/ZgniDfLcHNw (28 Dec 2026)
 - Bagdana police inspection Short on YouTube: https://youtube.com/shorts/aJH5ROD73Dk (28 Dec 2026)
 - Bagdana police inspection Instagram reel: https://www.instagram.com/reel/DhfQMfcRdH7/ (28 Dec 2026)
+
+## Limkheda (Dahod) ration dealers' memorandum, 28 Dec 2026, reporter Kishor Dabgar (દાહોદ જિલ્લા પત્રકાર)
+- `videos/2026-12-28-limkheda-ration/`: long 16:9 (197.3 s), Short 16.5 s, Instagram 16.9 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/limkheda_ration/`: 15 own clips; `v860.mp4` is the bite of Ashish Shah (74.7 s), `v711.mp4` Mahesul Bhavan Limkheda building, `v709.mp4` mamlatdar chamber board, `v710.mp4` and `v716.mp4` handing over the memorandum
+- `assets/people/ashish_shah_limkheda_cutout.png`: Ashish Shah, president of the Limkheda taluka Fair Price Shop Association (the man speaking in the bite), background removed, reuse in ration stories. `assets/people/ramanbhai_solanki_minister_cutout.png`: Ramanbhai Solanki, Food and Civil Supplies Minister (confirm he still is before reuse), from the app photo
+- `assets/places/gandhinagar/swarnim_sankul_1.jpg`: Swarnim Sankul 1, Gandhinagar (state government offices), from user, 28 Dec 2026. Reuse in any state government story
+- `tools/limkheda_ration/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` and `tail.mp3` (reuse, do not regenerate; the first take stopped at 125 s, so `tail.mp3` holds the rest). Before running: voice.wav and tail.wav by tools/voice_clean.sh, clips re-encoded at 30 fps. Reusable in `sc.py`: ration shop with shutter and padlock, slow server phone with queue, letter flying to Gandhinagar, price change with arrow, 15 days against 13 months calendars, mango seed that sprouts. Limkheda map pin (1258,465)
+- Sources for the old promise (Rs 1.50 to Rs 3 per kg, Nov 2025): deshgujarat.com, 4 Nov 2025
