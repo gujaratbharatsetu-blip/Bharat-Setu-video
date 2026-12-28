@@ -1,6 +1,6 @@
 # બોરડી સમઢિયાળા (જેતપુર, રાજકોટ) CC રોડ, ઉપવાસ, 28 Dec 2026
 Reporter: ચિરાગ સોલંકી, જેતપુર તાલુકા પત્રકાર. Owner approved script and ghost highlight on 28 Dec 2026.
-Status (28 Dec 2026): YouTube long https://youtu.be/rYWPTVy4sIA , Short https://youtube.com/shorts/E3dTVf-UPTk , Instagram https://www.instagram.com/reel/Dhfjh4KRGNX/ are up (location added; our cover was not set at upload, he can change it in the phone app). WhatsApp plate and message given. Facebook and X only when he says so.
+Status (28 Dec 2026): ALL DONE. YouTube long https://youtu.be/rYWPTVy4sIA , Short https://youtube.com/shorts/E3dTVf-UPTk , Instagram https://www.instagram.com/reel/Dhfjh4KRGNX/ (cover still to be changed by him in the phone app), Facebook and X below, WhatsApp plate and message given. Follow-up around 5 Jan 2027: did the TDO inspection happen; ask Chirag Solanki for road clips.
 Facts: allegations by Devshibhai Bhanjibhai Rathod (source text, his bite, his cardboard placard: no digging, cement not per estimate, dip in the middle, not enough water so cracks). TDO assured inspection in 8 days and action. No reply from SO or contractor yet. No footage of the road itself.
 Follow-up: did the inspection happen within 8 days?
 
@@ -26,7 +26,7 @@ Ghost or corruption under this road? A villager in Jetpur, Rajkot is on a fast o
 👻 *રોડ નીચે ભૂત કે ભ્રષ્ટાચાર?* / બોરડી સમઢિયાળા, તા. જેતપુર: CC રોડમાં ભ્રષ્ટાચારનો આક્ષેપ, પંચાયતના આંગણે ઉપવાસ! TDOની ખાતરી: 8 દિવસમાં તપાસ. / 👉 પૂરો અહેવાલ: https://youtu.be/rYWPTVy4sIA / અહેવાલ: ચિરાગ સોલંકી, જેતપુર તાલુકા પત્રકાર / જેતપુરના દરેક ગ્રુપમાં મોકલો 🙏
 ## Facebook and X
 Facebook page reel: https://www.facebook.com/reel/4249993045292945 (cover and location set, 28 Dec 2026)
-X: text shown to him on 28 Dec 2026, waiting for his OK. Video already in Buffer: asset 6b325e1c2c1cb6480d44e36b, channel 6b1c340f5ead0a865d99418d, org 6b1c3289f7898ed910a5964e. Text:
+X post (his OK, 28 Dec 2026): https://x.com/BharatSetunews/status/2137538409698677062 (Buffer 6b32616068f15583ca310c2b). Text:
 રોડ નીચે ભૂત કે ભ્રષ્ટાચાર? 👻
 બોરડી સમઢિયાળા, જેતપુર: CC રોડ માટે ઉપવાસ!
 
