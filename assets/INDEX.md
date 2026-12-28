@@ -527,3 +527,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Khapat finished: `videos/2026-12-28-khapat-mati/` (long 116.4 s, Short 13.2 s, Instagram 13.6 s, covers, WhatsApp plate). `tools/khapat_mati/`: `k.py`, `short.py yt|ig`, `cover.py`, `voice.mp3` (reuse, do not regenerate); before running make voice.wav with tools/voice_clean.sh and copy the clip as raw.mp4. Reusable: framed leader photo with red name strip (`lframe`), office roll call tiles, phone frame with the viral clip, earth leaving home in a trolley, tractor tracking with red ring, permission paper. Una pin (643,911)
 - Khapat long video on YouTube: https://youtu.be/1MPcL5RUs5g (28 Dec 2026)
 - Khapat Facebook reel: post 1491212284078659_122114091513574143 (28 Dec 2026)
+
+## 3D સેતુ: Sudarshan Setu (Okha-Beyt Dwarka), 28 Dec 2026
+- `videos/2026-12-28-sudarshan-setu/`: Short / Instagram 65.6 s, cover, WhatsApp plate. YouTube: https://youtube.com/shorts/xoNnhiiwZ3U
+- `tools/3d_setu_sudarshan/`: 3D models (bridge, sea, sky, vehicles, boats, map), voice and builder; see its README. Reuse the models and the voice
