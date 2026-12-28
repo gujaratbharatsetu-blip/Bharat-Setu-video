@@ -1,29 +1,14 @@
-1610 q1.ts
-1614 vaat1.ts
-1619 vaat2.ts
-1625 a1.ts vaat3.ts
-1658 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
-1710 q2.ts
-1714 vaat1.ts
-1719 vaat2.ts
-1725 a2.ts vaat3.ts
-1758 vaat4.ts
-1810 q3.ts
-1814 vaat1.ts
-1819 vaat2.ts
-1825 a3.ts vaat3.ts
-1858 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
-1910 q4.ts
+1910 q1.ts
 1914 vaat1.ts
 1919 vaat2.ts
-1925 a4.ts vaat3.ts
-1958 vaat4.ts
-2010 q5.ts
+1925 a1.ts vaat3.ts
+1958 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
+2010 q2.ts
 2014 vaat1.ts
 2019 vaat2.ts
-2025 a5.ts vaat3.ts
+2025 a2.ts vaat3.ts
 2058 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
-2110 q6.ts
+2110 q3.ts
 2114 vaat1.ts
 2119 vaat2.ts
-2125 a6.ts
+2125 a3.ts
