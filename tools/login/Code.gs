@@ -37,8 +37,22 @@ const sms = (p, d) => { const k = PR.getProperty('SM_KEY'); if (!k) throw 'off';
   const r = UrlFetchApp.fetch('https://api.startmessaging.com/otp/' + p, { method: 'post', contentType: 'application/json', headers: { 'X-API-Key': k }, payload: JSON.stringify(d), muteHttpExceptions: true });
   let j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {} return { ok: r.getResponseCode() < 300, c: r.getResponseCode(), j: j, s: r.getContentText() }; };
 const GN = ['લાઈટ', 'પીવાનું પાણી', 'રસ્તો', 'ગટર અને સફાઈ', 'દવાખાનું', 'શાળા', 'એસ.ટી. બસ'];
+// ---- Reference IDs (BS101...). The owner makes them in the admin app; a new person who logs in through one is counted for it. No money anywhere: this is only a progress report.
+// Tab 'રેફરન્સ ટીમ': id, name, mobile, since, on. Tab 'રેફરન્સ': joined, id, name, mobile, person, hash of mobile, phone, first and last opening of the installed app (ms), openings, same phone.
+const HRS = 72, OFF = 3, RT = 'રેફરન્સ ટીમ', RR = 'રેફરન્સ';
+const book = (n, h) => { const S = SpreadsheetApp.openById(PR.getProperty('SHEET')); let t = S.getSheetByName(n); if (!t && h) { t = S.insertSheet(n); t.getRange('A:K').setNumberFormat('@'); t.appendRow(h); t.setFrozenRows(1); } return t; };
+const rows = n => { const t = book(n); return t ? t.getDataRange().getDisplayValues().slice(1) : []; };
+const refid = r => { r = String(r || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^\d{3,5}$/.test(r) ? 'BS' + r : r; };
+const team = r => rows(RT).find(x => x[0] === refid(r) && x[4] === '1');
+// A phone does not tell anybody that an app was removed. So an app that nobody opened for OFF days counts as closed, and counts again as soon as it is opened.
+// k 72 hours full and still in use, z 72 hours full but closed since, w waiting for 72 hours, x closed within the 72 hours, n logged in but app not on the phone, d a phone that was already counted
+const rstate = x => { const f = +x[7] || 0, l = +x[8] || 0; return x[10] ? 'd' : !f ? 'n' : l - f >= HRS * 36e5 ? (Date.now() - l > OFF * 864e5 || !x[4] ? 'z' : 'k') : Date.now() - f < HRS * 36e5 ? 'w' : 'x'; };
+const phone = d => /^[0-9a-f]{16}$/.test(String(d || '')) ? d : '';
+const newref = (rf, n, m, u, dv) => { const T = team(rf); if (!T || T[2] === m) return 0; const h = hex(Utilities.computeHmacSha256Signature('m' + m, PR.getProperty('SECRET'))).slice(0, 24), old = rows(RR); if (old.some(x => x[5] === h)) return 0; dv = phone(dv);
+  book(RR, ['જોડાયા', 'રેફરન્સ ID', 'નામ', 'મોબાઇલ', 'કોડ', 'નિશાની', 'ફોન', 'એપ પહેલી વાર ખોલી', 'એપ છેલ્લે ખોલી', 'કેટલી વાર', 'એ જ ફોન']).appendRow([now(), T[0], n, m, u, h, dv, '', '', '0', dv && old.some(x => x[6] === dv) ? '1' : '']); return 1; };
+const rteam = () => { const d = now().slice(0, 10), R = rows(RR); return rows(RT).map(t => { const o = { id: t[0], n: t[1], m: t[2], d: t[3], on: +t[4], t: 0, mo: {} }; R.forEach(x => { if (x[1] !== t[0]) return; const k = x[0].slice(3, 10), c = o.mo[k] = o.mo[k] || { l: 0 }; c.l++; const s = rstate(x); c[s] = (c[s] || 0) + 1; if (x[0].slice(0, 10) === d) o.t++; }); return o; }); };
 const A = {
-  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; const C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; if (q.rf && !team(q.rf)) throw 'ref'; const C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
     const all = PR.getProperty('DAY') === d ? +PR.getProperty('DAYN') : 0, one = +C.get('n' + m) || 0;
     if (all >= DAY_MAX) throw 'full'; if (one >= NUM_MAX) throw 'many';
     const r = sms('send', { phoneNumber: '+91' + m, idempotencyKey: Utilities.getUuid() });
@@ -50,9 +64,17 @@ const A = {
     const r = sms('verify', { requestId: q.r, otpCode: q.c });
     if (!r.ok || (r.j.data && r.j.data.verified === false)) { console.warn('verify', r.c, r.s.slice(0, 300)); throw /EXPIRED|EXCEEDED|ALREADY/.test(r.s) ? 'late' : 'code'; }
     CacheService.getScriptCache().remove('r' + q.r);
-    const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u;
-    if (i > 0) { u = v[i][3]; if (!q.adm) t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); }
-    return { t: q.adm ? asign(u) : sign(u), n: n }; },
+    const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u, rf = 0;
+    if (i > 0) { u = v[i][3]; if (!q.adm) t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); if (q.rf && !q.adm) rf = newref(q.rf, n, m, u, q.dv); }
+    return { t: q.adm ? asign(u) : sign(u), n: n, rf: rf }; },
+  // The installed app was opened by a person who came through a reference ID. "done" stops the phone from telling us (nobody to count)
+  act(q) { const w = who(q.t), t = book(RR), v = t ? t.getDataRange().getDisplayValues() : [], i = v.findIndex((x, n) => n && x[4] === w.u); if (i < 1) return { done: 1 }; const x = v[i], T = Date.now(), dv = phone(q.dv);
+    x[7] = x[7] || String(T); x[8] = String(T); x[9] = String((+x[9] || 0) + 1); if (dv && dv !== x[6] && v.some((y, n) => n && n !== i && y[6] === dv)) x[10] = '1'; if (dv) x[6] = dv;
+    t.getRange(i + 1, 7, 1, 5).setValues([x.slice(6, 11)]); return {}; },
+  refadd(q) { boss(q.t); const n = text(q.n, 40), m = mob(q.m); if (n.length < 2) throw 'name'; const v = rows(RT), o = v.find(x => x[2] === m); if (o) throw 'have';
+    const id = 'BS' + (v.reduce((a, x) => Math.max(a, +x[0].slice(2) || 0), 100) + 1); book(RT, ['રેફરન્સ ID', 'નામ', 'મોબાઇલ', 'ક્યારથી', 'ચાલુ']).appendRow([id, n, m, now(), '1']); return { id: id, rf: rteam() }; },
+  refon(q) { boss(q.t); const t = book(RT), v = rows(RT), i = v.findIndex(x => x[0] === q.id); if (i < 0) throw 'bad'; t.getRange(i + 2, 5).setValue(q.on ? '1' : '0'); return { rf: rteam() }; },
+  refd(q) { boss(q.t); return { r: rows(RR).filter(x => x[1] === q.id && (!q.mo || x[0].slice(3, 10) === q.mo)).slice(-1000).reverse().map(x => ({ d: x[0], n: x[2], m: x[3], s: rstate(x), h: +x[7] || 0, z: +x[8] || 0, c: +x[9] || 0 })) }; },
   like(q) { const w = who(q.t), t = tab('લાઈક'), v = t.getDataRange().getValues();
     (q.v || []).slice(0, 50).forEach(x => { if (!/^[\w-]{11}$/.test(x.id)) return; const i = v.findIndex(r => r[5] === w.u && r[6] === x.id);
       if (q.on && i < 0) { const row = [now(), w.n, w.m, text(x.t, 150), 'https://youtu.be/' + x.id, w.u, x.id]; t.appendRow(row); v.push(row); }
@@ -76,7 +98,7 @@ const A = {
     // Visitor counts of the website and the app, left there every five minutes by tools/stats
     let web = null; try { web = JSON.parse(tab('આંકડા').getRange('A1').getValue()); } catch (e) {}
     let G = []; try { G = tab('ગામ').getDataRange().getDisplayValues().slice(1).filter(x => x[16]); } catch (e) {}
-    return { web: web, gam: { n: G.length, today: G.filter(x => x[0].indexOf(d) === 0).length, r: G.slice(-500).reverse().map(x => x.slice(0, 16)) }, msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
+    return { web: web, rf: rteam(), gam: { n: G.length, today: G.filter(x => x[0].indexOf(d) === 0).length, r: G.slice(-500).reverse().map(x => x.slice(0, 16)) }, msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
       list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0, b: x[4] ? 1 : 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
   // Links a phone's notifications (only the hash of its delivery address) to the person logged in on it, so that the owner can see whom a message reached
   dev(q) { const w = who(q.t), p = String(q.p || ''); if (!/^[0-9a-f]{64}$/.test(p)) throw 'bad'; const t = tab('લોકો'), v = t.getDataRange().getValues(); if (!v[0][4]) t.getRange(1, 5).setValue('ફોન');
@@ -100,7 +122,8 @@ const A = {
     // The average of a village or district is told only when five people have answered
     const av = f => { const r = all.slice(1).filter(f); return r.length < 5 ? null : { n: r.length, s: Math.round(r.reduce((n, z) => n + (+z[14] || 0), 0) / r.length) }; };
     return { s: s, gv: av(r => r[3] === v && r[4] === k && r[5] === d), gd: av(r => r[5] === d) }; },
-  del(q) { const w = who(q.t); ['લાઈક', 'ગામ', 'લોકો'].forEach(n => { const t = tab(n); if (!t) return; const v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : n === 'ગામ' ? 16 : 5] === w.u) t.deleteRow(i + 1); }); return {}; }
+  del(q) { const w = who(q.t); ['લાઈક', 'ગામ', 'લોકો'].forEach(n => { const t = tab(n); if (!t) return; const v = t.getDataRange().getValues(); for (let i = v.length - 1; i > 0; i--) if (v[i][n === 'લોકો' ? 3 : n === 'ગામ' ? 16 : 5] === w.u) t.deleteRow(i + 1); });
+    const t = book(RR), v = t ? t.getDataRange().getDisplayValues() : []; v.forEach((x, i) => { if (i && x[4] === w.u) t.getRange(i + 1, 3, 1, 3).setValues([['(ખાતું કાઢી નાખ્યું)', '', '']]); }); return {}; }
 };
 function doPost(e) { let o; const L = LockService.getScriptLock();
   try { L.waitLock(20000); const q = JSON.parse(e.postData.contents); if (!Object.prototype.hasOwnProperty.call(A, q.a)) throw 'bad'; o = Object.assign({ ok: 1 }, A[q.a](q)); }
