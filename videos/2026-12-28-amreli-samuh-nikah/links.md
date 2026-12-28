@@ -2,3 +2,4 @@
 - YouTube Short: https://youtube.com/shorts/GsyvXNWGFh0 (uploaded by the owner, 28 Dec 2026)
 - Instagram reel: https://www.instagram.com/reel/DhfKBcXREzF/ (uploaded by the owner, 28 Dec 2026)
 - Facebook reel: https://www.facebook.com/reel/1515111433884436 (post 1491212284078659_122114189703574143, 28 Dec 2026)
+- X: sent through Buffer, post 6b322b3cc62895d0de5f4788 (28 Dec 2026)
