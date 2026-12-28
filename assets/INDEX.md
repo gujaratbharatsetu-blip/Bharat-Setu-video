@@ -570,3 +570,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/ravirajsinh_jadeja_sp_dahod_office.jpg`: Ravirajsinh Jadeja, SP Dahod, in uniform at his desk (name plate readable, large file: best one), from user, 28 Dec 2026. Reuse in any Dahod district police story; confirm he is still SP first
 - `assets/people/ravirajsinh_jadeja_sp_dahod_award_collage.jpg`: small collage from the 2023 police award ceremony, from user, 28 Dec 2026 (low resolution, old event: small use only)
 - `assets/places/dahod/sp_office_dahod_board.jpg`: signboard of the SP office, Dahod, with the building behind (588x372, small: use as a card, not full screen), from user, 28 Dec 2026. Reuse in any Dahod police story
+
+## Bagdana (Mahuva, Bhavnagar) police inspection for the 50th punyatithi festival, 28 Dec 2026, reporter Abbas Ravjani (મહુવા તાલુકા પત્રકાર)
+- `videos/2026-12-28-bagdana-police/`: long 16:9 (109 s), Short 14.2 s, Instagram 14.6 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/bagdana_police/`: 12 own clips (shrine and ashram, police convoy, SP car on the ground, police station) and one photo. `assets/people/bagdana_two_officers_cutout.png`: two officers, names NOT confirmed, never put a name on them and never use them beside the constable transfer
+- `tools/bagdana_police/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps as v<number>.mp4, road/ clips beside them. Reusable in `sc.py`: parking lot quarrel, viral phone, transfer between two places, 250-people crowd grid, days-left calendar, CM frame. Bagdana map pin (833,810)
