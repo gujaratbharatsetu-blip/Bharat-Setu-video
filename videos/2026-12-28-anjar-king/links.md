@@ -1,1 +1,4 @@
 - YouTube long video: https://youtu.be/RIvCt0NpMvE (uploaded by the user, 28 Dec 2026)
+- Facebook reel: https://www.facebook.com/reel/1986820219418328 (short 9:16 video)
+- X: posted through Buffer, Buffer post id 6b31d5bbcd21efd262deeb90
+- YouTube Short and Instagram: uploaded by the user
