@@ -2,7 +2,9 @@
 - YouTube long: https://youtu.be/SVrtuDPKWcc (Public, uploaded by the owner, 28 Dec 2026; tags, location Jhalod, date, playlist, end screen and card at 1:58 added; paid promotion No, AI use No)
 - YouTube Short: https://youtube.com/shorts/WY8f2ZPd8MY (Public, uploaded by the owner, 28 Dec 2026; cover, tags, location, date, playlist, related video = long added)
 - Instagram reel: https://www.instagram.com/reel/Dhfwrp7xtGb/ (uploaded by the owner, 28 Dec 2026; cover and caption checked, location Jhalod added)
-- WhatsApp plate and message given 28 Dec 2026. Facebook and X: not yet, only when he says so
+- WhatsApp plate and message given 28 Dec 2026
+- Facebook page reel: https://www.facebook.com/reel/1506372165037934 (post 1491212284078659_122114325333574143, 28 Dec 2026; cover and location Jhalod added)
+- X: text shown to him, waiting for his OK
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
 ## Facts
 - Hearing at the prant office, Jhalod: farmers of Bambela, Dhavadiya, Anvarpura, Jhalod, Nansalai, Sapoi. ALLEGATION: land type changed and land put under the government. Prant officer: work done on a preliminary report; no clear information yet
