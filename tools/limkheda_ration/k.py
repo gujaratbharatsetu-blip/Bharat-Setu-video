@@ -132,8 +132,7 @@ def put(x,t,g=1): i=int(t*SR);x=x[:max(0,len(M)-i)];M[i:i+len(x)]+=x*g
 def fade(x,a=.01,b=.04):
     x=x.copy();i,j=int(a*SR),int(b*SR);x[:i]*=np.linspace(0,1,i)[:,None];x[-j:]*=np.linspace(1,0,j)[:,None];return x
 vo=load("voice.wav");vs=lambda a,b:fade(vo[int(a*SR):int(b*SR)])
-mu=load(jb.R+"assets/music/josh_dhol_beat_75s.mp3");mu=np.concatenate([mu[:int(74*SR)]]*4);mu*=.032/np.sqrt((mu**2).mean())
-bg=lambda T:fade(mu[:int(T*SR)],.2,.6)
+bg=lambda T:fade(bed(T,.05),.2,.6)  # the usual news bed; the owner disliked the dhol beat here
 O=AL+IN;IR=jb.R+"assets/brand/BharatSetu_RedIntro_16x9.mp4"
 put(vs(0,11.6),0);put(bg(AL),0);put(S["boom"],0)
 for a,_,_ in LA[1:]: put(S["whoosh"],a);put(S["ding"],a+.2,.8)
@@ -155,6 +154,8 @@ z=O+v(82.4);put(S["whoosh"],z+2.0);put(S["stamp"],z+2.72,1.5)
 for x,n in((v(31.0),"whoosh"),(v(112.7),"boom"),(v(116.5),"stamp"),(tt(1.0),"stamp"),(tt(10.45),"boing"),(tt(11.9),"boing"),(v(66.2),"boing"),(v(101.95),"boom"),(tt(13.35),"boom"),(tt(21.0),"stamp")): put(S[n],O+x,.9)
 for i in range(12): put(S["ding"],O+tt(0)+i*.083,.16)
 subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ac","2","-ar",str(SR),"-i","-","-af","alimiter=limit=0.85:level=0","mix_169.wav"],input=M.tobytes())
+import os
+if os.environ.get("AUDIO"): sys.exit()
 out="1_YouTube_Long_Limkheda_Ration_Dukandar_16x9.mp4"
 e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-i",f"mix_{MODE}.wav","-c:v","libx264","-preset","veryfast","-crf","19","-maxrate","3.6M" if not V else "8M","-bufsize","12M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp_"+out],stdin=subprocess.PIPE)
 w=lambda fr:e.stdin.write(cv2.cvtColor(fr,cv2.COLOR_BGR2RGB).tobytes());play(SA,"A",w)
