@@ -551,7 +551,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Jafrabad Vivekanand Society lions Short on YouTube: https://youtube.com/shorts/Y07TMFfqMf4 (28 Dec 2026)
 
 ## Rajula cold wave: cattle at a bonfire, 108 staff, 28 Dec 2026, reporter Rasid Sumra (અમરેલી જિલ્લા રિપોર્ટર)
-- `videos/2026-12-28-rajula-thandi/`: long 16:9 (107.9 s), Short 15.2 s, Instagram 15.6 s, thumbnail, covers, WhatsApp plate. Not uploaded yet when saved
+- `videos/2026-12-28-rajula-thandi/`: long 16:9 (107.9 s), Short 15.2 s, Instagram 15.6 s, thumbnail, covers, WhatsApp plate. YouTube: https://youtu.be/Pxc_FOTjiY4
 - `assets/photos/rajula_thandi/`: own clips `a.mp4`, `b.mp4` (cattle at a roadside fire at night; in a.mp4 use from 3.0 s, vehicles pass before), `c.mp4` (108 staff at a fire, daylight), stills
 - `tools/rajula_thandi/`: `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy a, b, c.mp4 and the foggy morning picture as fog.png. Reusable: mystery blur with question mark (`kmyst.py`), falling thermometer, city temperature bars, shivering blanket, 108 duty tiles
 - Jafrabad Vivekanand Society lions: Facebook reel 2073684223310000 and X post (Buffer 6b321bed566862e1b5b516dd) done, 28 Dec 2026; Instagram posted by the owner himself
