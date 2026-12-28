@@ -630,3 +630,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/nimuben_bambhaniya_1.jpg`, `_2.jpg`, `_3.jpg` (from user) and cut-outs `nimuben_bambhaniya_mos_cutout.png` (peach sari), `nimuben_bambhaniya_namaste_cutout.png` (party scarf): Nimuben Bambhaniya, Union MoS for food and consumer affairs, MP Bhavnagar
 - `assets/people/mahuva_ration_aagevan_cutout.png`: the ration association leader who speaks in the bite (name not given)
 - `tools/mahuva_ration/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` and `rep.wav` (reuse, do not regenerate). New reusable scenes in `sm.py`: three calendar days, digital rupee phone to grain sacks, teeth/chickpeas/recharge joke, commission numbers, minister intro, 31 Dec to 1 Jan, CM and minister in front of Swarnim Sankul. Mahuva map pin (794,862)
+
+## Jetpur ST bus and tempo accident (Dhaval School, Rajkot-Somnath highway), 28 Dec 2026, reporter Chirag Solanki (જેતપુર તાલુકા પત્રકાર)
+- `videos/2026-12-28-jetpur-st-bus-akasmat/`: long 16:9 (109.3 s), Short 17.4 s, Instagram 17.8 s, thumbnail, covers, WhatsApp plate, links.md
+- `assets/photos/jetpur_st_bus/`: own clips. v171, v175 = crashed bus front; v178 = its rear; v168 = tempo rear; v180, v176 = police; v166 = driver's bite (brake failure at 20.0-30.2 s); route_board.jpg. The bus in v170 is a DIFFERENT bus (number T1524), not the crashed one (T1810)
+- `assets/people/kirankumar_st_driver_jetpur_cutout.png`: driver, this story only
+- `tools/jetpur_st_bus/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps as v<number>.mp4. Reusable in `sc.py`: Diu to Rajkot route map with a moving bus, passenger count with injured marked, fare rise card, three-event timeline, Harsh Sanghavi question (transport department), brake check sheet
