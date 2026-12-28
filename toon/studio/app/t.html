@@ -1,0 +1,4 @@
+<!DOCTYPE html><canvas id=a></canvas><canvas id=b></canvas><script type=module>
+import {Stage,timeline,CAST} from './stage.js';
+const l=new Image;l.src='logo.png';await l.decode();const s=new Stage(a,b);s.logo=l;
+window.shot=(p,t,w=1280,h=720)=>{if(s.w!=w||s.h!=h)s.size(w,h);const tl=timeline(p,{});s.draw(tl,t,true);s.draw(tl,t,true);return b.toDataURL('image/jpeg',.9)};window.ok=1</script>

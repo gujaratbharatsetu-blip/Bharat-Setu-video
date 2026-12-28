@@ -1,0 +1,813 @@
+[
+ {
+  "id": "hak1",
+  "title": "તમારો હક, ભાગ 1",
+  "ratio": "16:9",
+  "dlg": 1,
+  "voices": {},
+  "scenes": [
+   {
+    "set": "angan",
+    "light": "savar",
+    "music": "maja",
+    "cast": [
+     {
+      "id": "bapa",
+      "x": -1.9,
+      "z": -1.25,
+      "seat": 1,
+      "cot": 1,
+      "act": "unghe"
+     },
+     {
+      "id": "tiku",
+      "x": -0.75,
+      "z": -0.35
+     },
+     {
+      "id": "chako",
+      "x": 0.25,
+      "z": -0.2
+     }
+    ],
+    "lines": [
+     {
+      "who": "tiku",
+      "text": "બાપા, ઊઠો! આજે સાંજે છ વાગ્યે એક દીકરીના લાખ રૂપિયા જતા રહેશે!",
+      "mood": "chonk",
+      "act": "dode",
+      "cam": "wide",
+      "snd": "dhab"
+     },
+     {
+      "who": "bapa",
+      "text": "હેં? લાખ રૂપિયા? કોણ ચોરી જાય છે?",
+      "mood": "chonk",
+      "act": "ubha",
+      "cam": "close"
+     },
+     {
+      "who": "tiku",
+      "text": "ચોર નહીં, બાપા... તારીખ!",
+      "mood": "vichar",
+      "act": "na",
+      "cam": "close"
+     },
+     {
+      "who": "chako",
+      "text": "બાપા, તારીખેય ચોરી કરે?",
+      "mood": "chonk",
+      "act": "ubha",
+      "cam": "close"
+     },
+     {
+      "who": "bapa",
+      "text": "કરે, બેટા! ચાલો, રમેશના ઘરે!",
+      "mood": "gusso",
+      "act": "chindhe",
+      "cam": "two"
+     }
+    ]
+   },
+   {
+    "set": "osri",
+    "light": "savar",
+    "music": "maja",
+    "props": [
+     "phugga"
+    ],
+    "cast": [
+     {
+      "id": "ramesh",
+      "x": -0.5
+     },
+     {
+      "id": "savita",
+      "x": 0.5
+     }
+    ],
+    "lines": [
+     {
+      "who": "ramesh",
+      "text": "મારી ઢીંગલી કાલે વરસની! આ રીલ જો, કેટલી લાઈક આવશે!",
+      "mood": "khush",
+      "act": "phone",
+      "cam": "wide"
+     },
+     {
+      "who": "savita",
+      "text": "લાઈકથી નિશાળની ફી ભરાશે?",
+      "mood": "vichar",
+      "act": "ubha",
+      "cam": "close"
+     }
+    ]
+   },
+   {
+    "set": "osri",
+    "light": "savar",
+    "music": "maja",
+    "props": [
+     "phugga"
+    ],
+    "cast": [
+     {
+      "id": "bapa",
+      "x": -1.75
+     },
+     {
+      "id": "tiku",
+      "x": -0.85
+     },
+     {
+      "id": "ramesh",
+      "x": 0.15
+     },
+     {
+      "id": "savita",
+      "x": 1.05
+     }
+    ],
+    "lines": [
+     {
+      "who": "tiku",
+      "text": "રમેશભાઈ, આજે છેલ્લો દિવસ છે!",
+      "mood": "chonk",
+      "act": "vaat",
+      "cam": "wide"
+     },
+     {
+      "who": "ramesh",
+      "text": "શેનો? ડિસ્કાઉન્ટનો?",
+      "mood": "khush",
+      "act": "vaat",
+      "cam": "close"
+     },
+     {
+      "who": "bapa",
+      "text": "વ્હાલી દીકરી યોજનાનો! દીકરી એક વરસની થાય, એ પહેલાં ફોર્મ ભરવું પડે.",
+      "mood": "gusso",
+      "act": "chindhe",
+      "cam": "close"
+     },
+     {
+      "who": "tiku",
+      "text": "",
+      "mood": "khush",
+      "act": "vaat",
+      "cam": "two",
+      "dur": 2.6,
+      "card": "પહેલા ધોરણમાં\n₹4,000",
+      "snd": "ding"
+     },
+     {
+      "who": "tiku",
+      "text": "",
+      "mood": "khush",
+      "act": "vaat",
+      "cam": "close",
+      "dur": 2.6,
+      "card": "નવમા ધોરણમાં\n₹6,000",
+      "snd": "ding"
+     },
+     {
+      "who": "ramesh",
+      "text": "",
+      "mood": "chonk",
+      "act": "mathu",
+      "cam": "close",
+      "dur": 3,
+      "card": "અઢાર વરસની થાય ત્યારે\n₹1,00,000",
+      "snd": "ding"
+     },
+     {
+      "who": "tiku",
+      "text": "",
+      "mood": "sado",
+      "act": "vaat",
+      "cam": "close",
+      "dur": 3.4,
+      "card": "મા-બાપની આવક મળીને\nવરસે ₹2 લાખ સુધી"
+     },
+     {
+      "who": "ramesh",
+      "text": "કાલે ભરી દઈશું ને! ઉતાવળ શું છે?",
+      "mood": "khush",
+      "act": "phone",
+      "cam": "close"
+     },
+     {
+      "who": "bapa",
+      "text": "કેરી મોડી પાકે તો ચાલે. મુદત પાકી ગઈ, તો ગઈ!",
+      "mood": "gusso",
+      "act": "vaat",
+      "cam": "close",
+      "snd": "dhab"
+     }
+    ]
+   },
+   {
+    "set": "osri",
+    "light": "sanj",
+    "music": "lagni",
+    "cast": [
+     {
+      "id": "ramesh",
+      "x": -0.48
+     },
+     {
+      "id": "savita",
+      "x": 0.48
+     }
+    ],
+    "lines": [
+     {
+      "who": "savita",
+      "text": "મને નવમામાંથી ઉઠાડી લીધી'તી. ફીના પૈસા નહોતા.",
+      "mood": "udas",
+      "act": "ubha",
+      "cam": "close",
+      "re": {
+       "ramesh": {
+        "mood": "vichar"
+       }
+      },
+      "pause": 1
+     },
+     {
+      "who": "savita",
+      "text": "આજેય નિશાળનો ઘંટ વાગે ને, તો પગ થંભી જાય છે.",
+      "mood": "rade",
+      "act": "ubha",
+      "cam": "push",
+      "snd": "bell",
+      "dur": 8,
+      "re": {
+       "ramesh": {
+        "mood": "udas"
+       }
+      }
+     },
+     {
+      "who": "ramesh",
+      "text": "",
+      "mood": "udas",
+      "act": "phonemuke",
+      "cam": "close",
+      "dur": 3
+     },
+     {
+      "who": "ramesh",
+      "text": "મારી ઢીંગલીને કોઈ નહીં ઉઠાડે.",
+      "mood": "udas",
+      "act": "ubha",
+      "cam": "two",
+      "dur": 4.4,
+      "re": {
+       "savita": {
+        "mood": "rade"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "osri",
+    "light": "savar",
+    "music": "maja",
+    "props": [
+     "peti"
+    ],
+    "cast": [
+     {
+      "id": "ramesh",
+      "x": -0.75
+     },
+     {
+      "id": "savita",
+      "x": 0.8
+     }
+    ],
+    "lines": [
+     {
+      "who": "ramesh",
+      "text": "પણ કાગળ? એ તો મેં ક્યાંય સાચવ્યા નથી!",
+      "mood": "chonk",
+      "act": "mathu",
+      "cam": "wide"
+     },
+     {
+      "who": "savita",
+      "text": "તમે રીલ સાચવી, મેં કાગળ!",
+      "mood": "khush",
+      "act": "ubha",
+      "cam": "close",
+      "re": {
+       "ramesh": {
+        "mood": "sharam"
+       }
+      },
+      "snd": "ding"
+     }
+    ]
+   },
+   {
+    "set": "rasto",
+    "light": "bapor",
+    "music": "maja",
+    "props": [
+     "chhakdo"
+    ],
+    "wx": [
+     2.3
+    ],
+    "cast": [
+     {
+      "id": "bapa",
+      "x": -2.15,
+      "z": 0.3
+     },
+     {
+      "id": "ramesh",
+      "x": -1.2,
+      "z": 0.05,
+      "act": "dhakko"
+     },
+     {
+      "id": "tiku",
+      "x": -0.52,
+      "z": 0.05,
+      "act": "dhakko"
+     }
+    ],
+    "lines": [
+     {
+      "who": "ramesh",
+      "text": "",
+      "mood": "gusso",
+      "act": "dhakko",
+      "cam": "wide",
+      "dur": 3
+     },
+     {
+      "who": "bapa",
+      "text": "સરકારી કામ જેવો છે. ધક્કો મારો, તો જ ચાલે!",
+      "mood": "hase",
+      "act": "vaat",
+      "cam": "close"
+     },
+     {
+      "who": "ramesh",
+      "text": "",
+      "mood": "khush",
+      "act": "dhakko",
+      "cam": "wide",
+      "dur": 4.2,
+      "go": 1,
+      "snd": "engine",
+      "re": {
+       "tiku": {
+        "mood": "khush"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "kacheri",
+    "light": "bapor",
+    "music": "tanav",
+    "props": [
+     "board"
+    ],
+    "cast": [
+     {
+      "id": "camera",
+      "x": -1.45
+     },
+     {
+      "id": "ramesh",
+      "x": -0.5
+     },
+     {
+      "id": "file",
+      "x": 0.6
+     }
+    ],
+    "lines": [
+     {
+      "who": "file",
+      "text": "સાહેબ ચા પીએ છે. સોમવારે આવજો!",
+      "mood": "sado",
+      "act": "na",
+      "cam": "wide"
+     },
+     {
+      "who": "ramesh",
+      "text": "સોમવારે તો મુદત પૂરી, સાહેબ!",
+      "mood": "udas",
+      "act": "vaat",
+      "cam": "close"
+     },
+     {
+      "who": "file",
+      "text": "એવી કોઈ યોજના જ નથી!",
+      "mood": "gusso",
+      "act": "na",
+      "cam": "close"
+     },
+     {
+      "who": "camera",
+      "text": "તો કબાટ પાછળ આ બોર્ડ શેનું છે?",
+      "mood": "khush",
+      "act": "chindhe",
+      "cam": "wide",
+      "board": 1,
+      "snd": "dhab",
+      "re": {
+       "file": {
+        "mood": "chonk"
+       }
+      }
+     },
+     {
+      "who": "file",
+      "text": "",
+      "mood": "chonk",
+      "act": "mathu",
+      "cam": "close",
+      "dur": 2.2,
+      "board": 2
+     },
+     {
+      "who": "ramesh",
+      "text": "આ ફાઈલ નથી, સાહેબ. કોઈનું ભણતર છે.",
+      "mood": "gusso",
+      "act": "ubha",
+      "cam": "push",
+      "dur": 4.8,
+      "board": 2
+     },
+     {
+      "who": "file",
+      "text": "લાવો... ફોર્મ લાવો.",
+      "mood": "sharam",
+      "act": "ha",
+      "cam": "close",
+      "board": 2
+     },
+     {
+      "who": "ramesh",
+      "text": "",
+      "mood": "khush",
+      "act": "kude",
+      "cam": "wide",
+      "dur": 3.4,
+      "board": 2,
+      "card": "ફોર્મ ભરાઈ ગયું\nસાંજે 5:55",
+      "snd": "ding",
+      "re": {
+       "camera": {
+        "mood": "hase"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "osri",
+    "light": "sanj",
+    "music": "lagni",
+    "cast": [
+     {
+      "id": "ramesh",
+      "x": -0.5
+     },
+     {
+      "id": "savita",
+      "x": 0.5
+     }
+    ],
+    "lines": [
+     {
+      "who": "ramesh",
+      "text": "બોલ ઢીંગલી... ક, કલમનો ક!",
+      "mood": "khush",
+      "act": "vaat",
+      "cam": "two"
+     },
+     {
+      "who": "savita",
+      "text": "",
+      "mood": "khush",
+      "act": "ubha",
+      "cam": "push",
+      "dur": 4.6,
+      "snd": "bell"
+     }
+    ]
+   },
+   {
+    "set": "angan",
+    "light": "sanj",
+    "music": "lagni",
+    "cast": [
+     {
+      "id": "bapa",
+      "x": -0.45
+     },
+     {
+      "id": "chako",
+      "x": 0.45
+     }
+    ],
+    "lines": [
+     {
+      "who": "bapa",
+      "text": "તમારી દીકરીનું ફોર્મ ભરાયું? કે હજી રીલ જ જુઓ છો?",
+      "mood": "gusso",
+      "act": "chindhe",
+      "cam": "close",
+      "look": "cam"
+     },
+     {
+      "who": "bapa",
+      "text": "",
+      "mood": "khush",
+      "act": "namaste",
+      "cam": "wide",
+      "dur": 4.5,
+      "look": "cam",
+      "card": "તમારો હક\nવ્હાલી દીકરી યોજના\nwcd.gujarat.gov.in",
+      "snd": "ding"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "savita",
+  "title": "સવિતાની વાત",
+  "ratio": "16:9",
+  "voices": {
+   "savita": "ep/savita.mp3",
+   "ramesh": "ep/ramesh.mp3"
+  },
+  "scenes": [
+   {
+    "set": "osri",
+    "light": "sanj",
+    "music": "lagni",
+    "cast": [
+     {
+      "id": "ramesh",
+      "x": -0.48
+     },
+     {
+      "id": "savita",
+      "x": 0.48
+     }
+    ],
+    "lines": [
+     {
+      "who": "ramesh",
+      "act": "phone",
+      "mood": "khush",
+      "cam": "wide",
+      "dur": 2.6,
+      "re": {
+       "savita": {
+        "mood": "udas"
+       }
+      }
+     },
+     {
+      "who": "savita",
+      "mood": "udas",
+      "cam": "close",
+      "text": "મને નવમામાંથી ઉઠાડી લીધી'તી. ફીના પૈસા નહોતા.",
+      "voice": "savita",
+      "cut": [
+       0,
+       6.1
+      ],
+      "re": {
+       "ramesh": {
+        "act": "ubha",
+        "mood": "vichar"
+       }
+      }
+     },
+     {
+      "who": "savita",
+      "mood": "rade",
+      "cam": "push",
+      "text": "આજેય નિશાળનો ઘંટ વાગે ને, તો પગ થંભી જાય છે.",
+      "voice": "savita",
+      "cut": [
+       6.35,
+       10.45
+      ],
+      "snd": "bell",
+      "pause": 1.2,
+      "re": {
+       "ramesh": {
+        "mood": "udas"
+       }
+      }
+     },
+     {
+      "who": "ramesh",
+      "act": "phonemuke",
+      "mood": "udas",
+      "cam": "close",
+      "dur": 2.6
+     },
+     {
+      "who": "ramesh",
+      "mood": "udas",
+      "cam": "two",
+      "text": "મારી ઢીંગલીને કોઈ નહીં ઉઠાડે.",
+      "voice": "ramesh",
+      "pause": 0.5,
+      "re": {
+       "savita": {
+        "mood": "rade"
+       }
+      }
+     },
+     {
+      "who": "savita",
+      "mood": "khush",
+      "cam": "close",
+      "dur": 2.6,
+      "re": {
+       "ramesh": {
+        "mood": "khush"
+       }
+      }
+     },
+     {
+      "who": "ramesh",
+      "mood": "khush",
+      "cam": "wide",
+      "dur": 4,
+      "card": "₹1,10,000\nદીકરીના હકના",
+      "snd": "ding"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "toli",
+  "title": "ટોળીની ઓળખ (અવાજ વગર)",
+  "ratio": "16:9",
+  "voices": {},
+  "scenes": [
+   {
+    "set": "angan",
+    "light": "savar",
+    "music": "maja",
+    "cast": [
+     {
+      "id": "bapa",
+      "x": -0.95
+     },
+     {
+      "id": "tiku",
+      "x": 0
+     },
+     {
+      "id": "chako",
+      "x": 0.95
+     }
+    ],
+    "lines": [
+     {
+      "who": "tiku",
+      "act": "dode",
+      "mood": "chonk",
+      "cam": "wide",
+      "dur": 3.2
+     },
+     {
+      "who": "tiku",
+      "act": "vaat",
+      "mood": "khush",
+      "cam": "close",
+      "text": "બાપા, ખબર પાકી છે!",
+      "card": "ટીકુ"
+     },
+     {
+      "who": "bapa",
+      "act": "chindhe",
+      "mood": "gusso",
+      "cam": "close",
+      "text": "બાપા પૂછે છે, જવાબ આપો!",
+      "card": "જીવાબાપા"
+     },
+     {
+      "who": "chako",
+      "act": "kude",
+      "mood": "hase",
+      "cam": "low",
+      "dur": 2.6,
+      "card": "ચકો",
+      "re": {
+       "bapa": {
+        "mood": "khush"
+       },
+       "tiku": {
+        "mood": "hase"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "set": "kacheri",
+    "light": "bapor",
+    "music": "maja",
+    "cast": [
+     {
+      "id": "file",
+      "x": -0.95
+     },
+     {
+      "id": "manju",
+      "x": 0
+     },
+     {
+      "id": "lalo",
+      "x": 0.95
+     }
+    ],
+    "lines": [
+     {
+      "who": "file",
+      "act": "na",
+      "mood": "sado",
+      "cam": "close",
+      "text": "ફાઈલ ચાલુ છે, સોમવારે આવજો!",
+      "card": "ફાઈલસાહેબ"
+     },
+     {
+      "who": "manju",
+      "act": "vaat",
+      "mood": "gusso",
+      "cam": "close",
+      "text": "મને ભાષણ નહીં, હિસાબ આપો!",
+      "card": "મંજુબેન"
+     },
+     {
+      "who": "lalo",
+      "act": "vaat",
+      "mood": "khush",
+      "cam": "two",
+      "text": "કામ થઈ જશે, ખાલી ચા-પાણી!",
+      "card": "લાલો વચેટિયો"
+     }
+    ]
+   },
+   {
+    "set": "rasto",
+    "light": "sanj",
+    "music": "maja",
+    "cast": [
+     {
+      "id": "jamadar",
+      "x": -0.6
+     },
+     {
+      "id": "camera",
+      "x": 0.6
+     }
+    ],
+    "lines": [
+     {
+      "who": "jamadar",
+      "act": "aave",
+      "mood": "gusso",
+      "cam": "wide",
+      "dur": 3.6,
+      "card": "જમાદાર"
+     },
+     {
+      "who": "camera",
+      "act": "vaat",
+      "mood": "khush",
+      "cam": "close",
+      "text": "કેમેરા ચાલુ છે, હવે સાચું બોલો!",
+      "card": "કેમેરામેન",
+      "re": {
+       "jamadar": {
+        "mood": "sharam"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

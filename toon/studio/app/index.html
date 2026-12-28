@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"><title>ભારત સેતુ કાર્ટૂન સ્ટુડિયો</title>
+<meta name="claude:search" content="A phone studio for making 3D cartoon videos in Gujarati. A person picks village characters, places, moods, actions and camera, adds voice files line by line, watches the scene and saves an HD MP4. Ten ready characters, five sets. Also known as a cartoon maker, animation app or puppet film studio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10162b);--ink:light-dark(#15204a,#f2f4ff);--dim:light-dark(#56607f,#aab3d6);--red:#c8202f;--navy:light-dark(#15306b,#22408c);--soft:light-dark(#eef1fa,#1b2443);--on:light-dark(#fde8ea,#4a1a26);--line:light-dark(#d3d9ea,#34406b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Gujarati",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,summary,label b{font-family:"Baloo Bhai 2","Noto Sans Gujarati",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button,select,input,textarea,summary{outline-offset:2px}:focus-visible{outline:3px solid var(--red)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.b{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--soft);font-weight:700}
+.b:disabled{opacity:.4}.red{background:var(--red);color:#fff}
+</style></head><body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:#0b1230;color:#fff}
+#view{position:relative;max-width:900px;margin:auto;background:#000;display:grid;place-items:center;min-height:180px}
+#out{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}#gl{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#0b1230;padding:16px}
+#ctl{display:flex;gap:10px;align-items:center;max-width:900px;margin:auto;padding:6px 12px}
+#play{width:48px;height:44px;border:0;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}#play svg{width:20px;fill:#fff}
+#seek{flex:1;accent-color:#ff5a68;height:44px}#clock{font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+main{max-width:900px;margin:auto;padding:14px 16px 120px}
+h1{font-size:26px;line-height:1.1;margin:0 0 10px}h2{font-size:21px;margin:22px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.sc{display:flex;gap:8px;overflow-x:auto;padding:3px}.sc>*{flex:none}
+.c{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:5px 13px;background:none;font-weight:600}.c[aria-pressed=true]{background:var(--on);border-color:var(--red)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}label{display:block;font-size:14px;color:var(--dim)}
+select,input[type=text],input[type=number],textarea{display:block;width:100%;min-height:44px;margin-top:3px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}textarea{min-height:76px;resize:vertical}
+</style>
+<div id="top"><div id="view"><canvas id="gl" aria-hidden="true"></canvas><canvas id="out" role="img" aria-label="કાર્ટૂન દૃશ્ય"></canvas><div id="wait"><b>સ્ટુડિયો ખૂલે છે…</b><span id="wt">પાત્રો તૈયાર થાય છે</span></div></div>
+<div id="ctl"><button id="play" aria-label="ચલાવો"><svg viewBox="0 0 20 20"><path id="pi" d="M4 2l13 8-13 8z"/></svg></button><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="સમય"><span id="clock">0:00</span></div></div>
+<main>
+<h1>ભારત સેતુ કાર્ટૂન સ્ટુડિયો</h1>
+<div class="row"><label style="flex:1 1 200px">એપિસોડ<select id="eps"></select></label><label style="flex:1 1 150px">એપિસોડનું નામ<input id="title" type="text" maxlength="80"></label></div>
+<div class="row" style="margin-top:10px"><button class="b" id="new">નવો એપિસોડ</button><button class="b" id="copy">નકલ કરો</button><button class="b" id="undo" disabled>પાછું લો</button><button class="b" id="reset" hidden>અસલ પાછું લાવો</button></div>
+<h2>દૃશ્ય</h2><div class="sc" id="scs"></div>
+<div class="g" style="margin-top:10px"><label>સ્થળ<select id="set"></select></label><label>સમય<select id="light"></select></label><label>સંગીત<select id="music"><option value="na">સંગીત નહીં</option><option value="lagni">લાગણી</option><option value="maja">મજા</option><option value="tanav">તણાવ</option></select></label></div>
+<p style="margin:12px 0 4px;font-weight:700">આ દૃશ્યમાં કોણ છે?</p><div class="row" id="cast"></div><div id="seats" class="row" style="margin-top:8px"></div>
+<div class="row" style="margin-top:8px"><button class="b" id="delsc">આ દૃશ્ય કાઢો</button></div>
+<style>
+.ln{border-top:2px solid var(--line);padding:4px 0}.ln>button{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;text-align:start;background:none;border:0;padding:9px 6px;min-height:52px;border-radius:10px}.ln.on>button{background:var(--on)}
+.ln b{font-size:17px}.ln small{color:var(--dim);font-size:14px}.ln .t{grid-column:1/-1}.ed{padding:8px 0 16px;display:grid;gap:12px}
+#mk{position:fixed;inset:auto 0 0;z-index:6;background:var(--navy);color:#fff;padding:9px 16px}#mk>div{max-width:868px;margin:auto;display:flex;gap:10px;align-items:center}#mk .b{flex:1;font-size:19px}#mk select{background:#fff;color:#15204a;width:auto;margin:0;border-color:#fff}
+#exp{position:fixed;inset:0;z-index:9;background:#0b1230;color:#fff;display:grid;place-content:center;gap:14px;text-align:center;padding:24px}#bar{height:14px;width:min(78vw,460px);background:#2a3565;border-radius:7px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#ff4a5a}#exp video{max-width:88vw;max-height:46vh;border-radius:10px;margin:auto}
+#msg{min-height:24px;font-weight:600;color:var(--red)}
+</style>
+<h2>કોણ શું કરે અને બોલે</h2><div id="lines"></div><div class="row" style="margin-top:10px"><button class="b red" id="add">લીટી ઉમેરો</button></div>
+<details style="margin-top:26px"><summary class="b" style="display:inline-block">આખી સ્ક્રિપ્ટ એકસાથે નાખો</summary><label style="margin-top:10px">દરેક લીટી આમ લખો: બાપા (ગુસ્સો): જવાબ આપો!<textarea id="scr" rows="6"></textarea></label><button class="b" id="useScr" style="margin-top:8px">આ દૃશ્યમાં ઉમેરો</button></details>
+<p id="msg" role="status"></p>
+</main>
+<div id="mk"><div><button class="b red" id="make">HD વિડિયો બનાવો</button><select id="fmt" aria-label="વિડિયોનું માપ"><option value="16:9">આડો 16:9</option><option value="9:16">ઊભો 9:16</option></select></div></div>
+<div id="exp" role="dialog" aria-label="વિડિયો બને છે" hidden><b id="et" style="font-size:22px">વિડિયો બને છે</b><div id="bar"><i id="bi"></i></div><span id="es"></span><video id="vid" controls playsinline hidden></video><button class="b red" id="save" hidden>ફોનમાં સેવ કરો</button><button class="b" id="stop" style="color:#15204a;background:#fff">બંધ કરો</button></div>
+<script type="module" src="app.js"></script></body></html>
