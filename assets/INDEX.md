@@ -607,3 +607,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/babarkot_sinh_bhag2/`: own clips `lion.mp4`, `off.mp4` (accused walked out of the forest office, NO sound), `group.jpg` (officers and accused). Officers' names NOT confirmed: never put a name on them. GSTV says the accused came to the office himself after a notice, so say "ધરપકડ", not "પકડાયો"
 - `assets/people/babarkot_sinh_accused_masked_cutout.png`: accused with covered face, this story only; accused, not convicted
 - `tools/babarkot_sinh_bhag2/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips at 30 fps as lion.mp4 and off.mp4, part 1 long video as p1.mp4, bed.mp3 = assets/music/lokdayro_instrumental_90s.mp3, sank.jpg = assets/places/gandhinagar/swarnim_sankul_1.jpg. Reusable: part 1 recall frame with stamp, then/now photo pair, like/case song panels
+
+## Kukma (Bhuj, Kutch) murder case, 28 Dec 2026, reporter credit "ભારત સેતુ બ્યુરો, ભુજ, કચ્છ" (owner's decision)
+- `videos/2026-12-28-kukma-hatya/`: long 16:9 (117.8 s), Short 17.2 s, Instagram 17.7 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/kukma_hatya/`: own clips. g, a, b = LCB West Kutch team with the four accused; e = sealed evidence box and key; o = police statement (74 s). This case only. The seated men are not matched to names, and whose the white Swift is was not confirmed: label neither
+- `assets/people/dr_vishwa_shah_west_kutch_police_cutout.png`: Dr. Vishwa Shah, West Kutch police (name from her name plate, post NOT confirmed)
+- `tools/kukma_hatya/`: `gen.py` (writes k.py from scenes.py), `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps. Reusable: top-view road bend with car, truck and police tape. Kukma map pin (380,387)
