@@ -5,7 +5,7 @@ addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>
 // A page that has moved to another address (the site's own domain) is handed on as it is, so that the browser follows it.
 addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||!u.href.startsWith(registration.scope)||/(version|push)\.json$|sw\.js$|\.mp3$/.test(u.pathname))return;
  e.respondWith((async()=>{const c=await caches.open(C),k=u.origin+u.pathname,net=(q.mode==='navigate'?fetch(u.href,{cache:'no-cache',redirect:'manual'}):/(\/|\.js|\.json)$/.test(u.pathname)?fetch(u.href,{cache:'no-cache'}):fetch(q)).then(r=>{if(r.ok&&r.status===200)e.waitUntil(c.put(k,r.clone()).catch(()=>{}));return r}),old=await c.match(k);if(!old)return net;
-  return Promise.race([net.catch(()=>old),new Promise(z=>setTimeout(z,6e3,old))])})())});
+  return Promise.race([net.catch(()=>old),new Promise(z=>setTimeout(z,3500,old))])})())});
 const note=async t=>{const c=await caches.open('bs-push'),o=await(await c.match('log'))?.json()||[];await c.put('log',new Response(JSON.stringify([[Date.now(),t],...o].slice(0,8))))};
 addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}
  e.waitUntil(note(d.title||'?').catch(()=>{}));
