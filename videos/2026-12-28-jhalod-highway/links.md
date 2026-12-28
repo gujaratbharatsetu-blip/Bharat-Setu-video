@@ -4,7 +4,8 @@
 - Instagram reel: https://www.instagram.com/reel/Dhfwrp7xtGb/ (uploaded by the owner, 28 Dec 2026; cover and caption checked, location Jhalod added)
 - WhatsApp plate and message given 28 Dec 2026
 - Facebook page reel: https://www.facebook.com/reel/1506372165037934 (post 1491212284078659_122114325333574143, 28 Dec 2026; cover and location Jhalod added)
-- X: text shown to him, waiting for his OK
+- X: https://x.com/BharatSetunews/status/2137571277078397334 (Buffer 6b327ffc308dc3a0c626c43b, posted 28 Dec 2026 after his OK, with the 3_Instagram video)
+- Status: ALL DONE on 28 Dec 2026
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
 ## Facts
 - Hearing at the prant office, Jhalod: farmers of Bambela, Dhavadiya, Anvarpura, Jhalod, Nansalai, Sapoi. ALLEGATION: land type changed and land put under the government. Prant officer: work done on a preliminary report; no clear information yet
