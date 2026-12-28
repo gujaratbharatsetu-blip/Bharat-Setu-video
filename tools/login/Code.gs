@@ -57,6 +57,9 @@ const team = r => rows(RT).find(x => x[0] === refid(r) && x[4] === '1');
 // A phone does not tell anybody that an app was removed. So an app that nobody opened for OFF days counts as closed, and counts again as soon as it is opened.
 // k 72 hours full and still in use, z 72 hours full but closed since, w waiting for 72 hours, x closed within the 72 hours, n logged in but app not on the phone, d a phone that was already counted
 const rstate = x => { const f = +x[7] || 0, l = +x[8] || 0; return x[10] ? 'd' : !f ? 'n' : l - f >= HRS * 36e5 ? (Date.now() - l > OFF * 864e5 || !x[4] ? 'z' : 'k') : Date.now() - f < HRS * 36e5 ? 'w' : 'x'; };
+// Tab 'લોકો', columns F and G: when the installed app was last opened and when the person logged out (ms). k in use, z not opened for OFF days, o logged out, n nothing known yet
+const mark = (u, open, out) => { const t = tab('લોકો'), v = t.getDataRange().getDisplayValues(), i = v.findIndex((x, n) => n && x[3] === u); if (!v[0][5]) { t.getRange('F:G').setNumberFormat('@'); t.getRange(1, 6, 1, 2).setValues([['એપ છેલ્લે ખોલી', 'લૉગઆઉટ']]); } if (i > 0) t.getRange(i + 1, 6, 1, 2).setValues([[open === null ? v[i][5] || '' : open, out]]); };
+const pstate = x => +x[6] ? 'o' : !+x[5] ? 'n' : Date.now() - x[5] > OFF * 864e5 ? 'z' : 'k';
 const phone = d => /^[0-9a-f]{16}$/.test(String(d || '')) ? d : '';
 const newref = (rf, n, m, u, dv) => { const T = team(rf); if (!T || T[2] === m) return 0; const h = hex(Utilities.computeHmacSha256Signature('m' + m, PR.getProperty('SECRET'))).slice(0, 24), old = rows(RR); if (old.some(x => x[5] === h)) return 0; dv = phone(dv);
   book(RR, ['જોડાયા', 'રેફરન્સ ID', 'નામ', 'મોબાઇલ', 'કોડ', 'નિશાની', 'ફોન', 'એપ પહેલી વાર ખોલી', 'એપ છેલ્લે ખોલી', 'કેટલી વાર', 'એ જ ફોન']).appendRow([now(), T[0], n, m, u, h, dv, '', '', '0', dv && old.some(x => x[6] === dv) ? '1' : '']); return 1; };
@@ -67,10 +70,10 @@ const A = {
     if (!/^\d{4,6}$/.test(q.c)) throw 'code';
     checkotp(q.r, q.c, 'r');
     const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u, rf = 0;
-    if (i > 0) { u = v[i][3]; if (!q.adm) t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); if (q.rf && !q.adm) rf = newref(q.rf, n, m, u, q.dv); }
+    if (i > 0) { u = v[i][3]; if (!q.adm) { t.getRange(i + 1, 1).setValue(n); if (v[i][6]) t.getRange(i + 1, 7).setValue(''); } } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); if (q.rf && !q.adm) rf = newref(q.rf, n, m, u, q.dv); }
     return { t: q.adm ? asign(u) : sign(u), n: n, rf: rf }; },
-  // The installed app was opened by a person who came through a reference ID. "done" stops the phone from telling us (nobody to count)
-  act(q) { const w = who(q.t), t = book(RR), v = t ? t.getDataRange().getDisplayValues() : [], i = v.findIndex((x, n) => n && x[4] === w.u); if (i < 1) return { done: 1 }; const x = v[i], T = Date.now(), dv = phone(q.dv);
+  // The installed app was opened by a logged-in person: the time goes to their row, and to the reference ID if they came through one
+  act(q) { const w = who(q.t), T = Date.now(), dv = phone(q.dv); mark(w.u, String(T), ''); const t = book(RR), v = t ? t.getDataRange().getDisplayValues() : [], i = v.findIndex((x, n) => n && x[4] === w.u); if (i < 1) return {}; const x = v[i];
     x[7] = x[7] || String(T); x[8] = String(T); x[9] = String((+x[9] || 0) + 1); if (dv && dv !== x[6] && v.some((y, n) => n && n !== i && y[6] === dv)) x[10] = '1'; if (dv) x[6] = dv;
     t.getRange(i + 1, 7, 1, 5).setValues([x.slice(6, 11)]); return {}; },
   // A new ID is made only after the code sent to that person's own phone is typed in. The key 'x' keeps this code from being used for a login
@@ -95,6 +98,8 @@ const A = {
   nowmsg(q) { boss(q.t); PR.setProperty('MSG', JSON.stringify(msgs().map(x => { if (x.id === q.id) x.now = 1; return x; }))); return { msgs: msgs() }; },
   // Takes back a message that has not gone out yet
   unmsg(q) { boss(q.t); PR.setProperty('MSG', JSON.stringify(msgs().filter(x => x.id !== q.id))); return { msgs: msgs() }; },
+  // Logged out in the app
+  out(q) { const w = who(q.t); mark(w.u, null, String(Date.now())); return {}; },
   adm(q) { boss(q.t);
     const P = tab('લોકો').getDataRange().getDisplayValues().slice(1).filter(x => x[3]), K = tab('લાઈક').getDataRange().getDisplayValues().slice(1).filter(x => x[6]), n = {}, v = {};
     K.forEach(x => { n[x[5]] = (n[x[5]] || 0) + 1; const o = v[x[6]] = v[x[6]] || { id: x[6], t: x[3], c: 0, w: [] }; o.c++; if (o.w.length < 100) o.w.push(x[1]); });
@@ -103,7 +108,7 @@ const A = {
     let web = null; try { web = JSON.parse(tab('આંકડા').getRange('A1').getValue()); } catch (e) {}
     let G = []; try { G = tab('ગામ').getDataRange().getDisplayValues().slice(1).filter(x => x[16]); } catch (e) {}
     return { web: web, rf: rteam(), gam: { n: G.length, today: G.filter(x => x[0].indexOf(d) === 0).length, r: G.slice(-500).reverse().map(x => x.slice(0, 16)) }, msgs: msgs(), people: P.length, newp: P.filter(x => x[2].indexOf(d) === 0).length, likes: K.length, newl: K.filter(x => x[0].indexOf(d) === 0).length,
-      list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0, b: x[4] ? 1 : 0 })), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
+      list: P.slice(-300).reverse().map(x => ({ n: x[0], m: x[1], d: x[2], c: n[x[3]] || 0, b: x[4] ? 1 : 0, s: pstate(x), z: +x[5] || 0 })), st: P.reduce((o, x) => { const s = pstate(x); o[s] = (o[s] || 0) + 1; return o; }, {}), top: Object.keys(v).map(k => v[k]).sort((a, b) => b.c - a.c).slice(0, 30), sms: PR.getProperty('DAY') === Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd') ? +PR.getProperty('DAYN') : 0 }; },
   // Links a phone's notifications (only the hash of its delivery address) to the person logged in on it, so that the owner can see whom a message reached
   dev(q) { const w = who(q.t), p = String(q.p || ''); if (!/^[0-9a-f]{64}$/.test(p)) throw 'bad'; const t = tab('લોકો'), v = t.getDataRange().getValues(); if (!v[0][4]) t.getRange(1, 5).setValue('ફોન');
     v.forEach((x, i) => { if (!i) return; const o = String(x[4] || '').split(' ').filter(Boolean), n = o.filter(y => y !== p); if (x[3] === w.u) n.unshift(p); if (n.join(' ') !== o.join(' ')) t.getRange(i + 1, 5).setValue(n.slice(0, 5).join(' ')); }); return {}; },
@@ -130,7 +135,7 @@ const A = {
     const t = book(RR), v = t ? t.getDataRange().getDisplayValues() : []; v.forEach((x, i) => { if (i && x[4] === w.u) t.getRange(i + 1, 3, 1, 3).setValues([['(ખાતું કાઢી નાખ્યું)', '', '']]); }); return {}; }
 };
 function doPost(e) { let o; const L = LockService.getScriptLock();
-  try { L.waitLock(20000); const q = JSON.parse(e.postData.contents); if (!Object.prototype.hasOwnProperty.call(A, q.a)) throw 'bad'; o = Object.assign({ ok: 1 }, A[q.a](q)); }
+  try { const q = JSON.parse(e.postData.contents); L.waitLock(q.a === 'act' ? 4000 : 20000); /* logins go first */ if (!Object.prototype.hasOwnProperty.call(A, q.a)) throw 'bad'; o = Object.assign({ ok: 1 }, A[q.a](q)); }
   catch (x) { if (typeof x !== 'string') console.error(x); o = { ok: 0, e: typeof x === 'string' ? x : 'err' }; } finally { L.releaseLock(); }
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function doGet(e) { return ContentService.createTextOutput(e && e.parameter && e.parameter.q === 'msgs' ? JSON.stringify(msgs().filter(x => Date.now() - x.s < 1296e5)) : '{"ok":1}').setMimeType(ContentService.MimeType.JSON); }
