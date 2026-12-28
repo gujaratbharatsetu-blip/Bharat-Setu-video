@@ -1,1 +1,2 @@
 - YouTube long: https://youtu.be/-tcQGC51aXc (uploaded by the owner, 28 Dec 2026)
+- YouTube Short: https://youtube.com/shorts/GsyvXNWGFh0 (uploaded by the owner, 28 Dec 2026)

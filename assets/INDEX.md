@@ -561,3 +561,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Which man is Pir Sayyad Mehboobbapu Kadri Ahmadi is NOT confirmed: never put that name on a face
 - `tools/amreli_samuh_nikah/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps as v<number>.mp4. Reusable in `sc.py`: wedding card in a safe, DJ speakers and neighbour's house, clock against instalment calendar, guest with speech bubble. Amreli map pin (681,746)
 - Amreli samuh nikah long video on YouTube: https://youtu.be/-tcQGC51aXc (28 Dec 2026)
+- Amreli samuh nikah Short on YouTube: https://youtube.com/shorts/GsyvXNWGFh0 (28 Dec 2026)
