@@ -644,3 +644,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Jetpur ST bus accident Short on YouTube: https://youtube.com/shorts/sNDkHKB8avw (28 Dec 2026)
 - `assets/places/dahod/jhalod_highway_khedut_bethak.jpg`: villagers and farmers sitting in a meeting under a tree, sent for the Jhalod NH-113(56) land story, from user, 28 Dec 2026 (large, good for full screen; exact village not confirmed)
 - Jetpur ST bus accident Instagram reel: https://www.instagram.com/reel/DhfoeWvx9wd/ (28 Dec 2026)
+- Jetpur ST bus accident: Facebook page reel https://www.facebook.com/reel/1480233054257963 and X post https://x.com/BharatSetunews/status/2137545435254247449 (28 Dec 2026)
