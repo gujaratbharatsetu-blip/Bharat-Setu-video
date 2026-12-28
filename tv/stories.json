@@ -1497,12 +1497,14 @@
 "p": "2026-12-26T09:48",
 "pip": "pip/vyo.mp4",
 "nx": [
+"t__X8AF5X_FS8",
 "t_ZgniDfLcHNw",
-"t__tcQGC51aXc",
-"t_Pxc_FOTjiY4"
+"t__tcQGC51aXc"
 ],
 "lab": "મોટા સમાચાર",
 "tk": [
+"t__X8AF5X_FS8",
+"t_42c6g70JROY",
 "t_ZgniDfLcHNw",
 "t__tcQGC51aXc",
 "t_Pxc_FOTjiY4",
@@ -1534,7 +1536,7 @@
 ],
 "top": true,
 "no": null,
-"look": 2
+"look": 12
 },
 {
 "k": "t_kachro",
