@@ -24,3 +24,13 @@ Ghost or corruption under this road? A villager in Jetpur, Rajkot is on a fast o
 #Jetpur #Rajkot #GujaratNews #BharatSetuNews #ભારતસેતુ
 ## WhatsApp message (send only with the real link)
 👻 *રોડ નીચે ભૂત કે ભ્રષ્ટાચાર?* / બોરડી સમઢિયાળા, તા. જેતપુર: CC રોડમાં ભ્રષ્ટાચારનો આક્ષેપ, પંચાયતના આંગણે ઉપવાસ! TDOની ખાતરી: 8 દિવસમાં તપાસ. / 👉 પૂરો અહેવાલ: https://youtu.be/rYWPTVy4sIA / અહેવાલ: ચિરાગ સોલંકી, જેતપુર તાલુકા પત્રકાર / જેતપુરના દરેક ગ્રુપમાં મોકલો 🙏
+## Facebook and X
+Facebook page reel: https://www.facebook.com/reel/4249993045292945 (cover and location set, 28 Dec 2026)
+X: text shown to him on 28 Dec 2026, waiting for his OK. Video already in Buffer: asset 6b325e1c2c1cb6480d44e36b, channel 6b1c340f5ead0a865d99418d, org 6b1c3289f7898ed910a5964e. Text:
+રોડ નીચે ભૂત કે ભ્રષ્ટાચાર? 👻
+બોરડી સમઢિયાળા, જેતપુર: CC રોડ માટે ઉપવાસ!
+
+પૂરો અહેવાલ 👉 https://youtu.be/rYWPTVy4sIA
+
+અહેવાલ: ચિરાગ સોલંકી, જેતપુર તાલુકા પત્રકાર
+#Jetpur #Rajkot
