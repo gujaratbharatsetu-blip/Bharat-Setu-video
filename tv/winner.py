@@ -69,9 +69,9 @@ def say(text,out):
         except urllib.error.HTTPError as e:print('voice',m,e.code,e.read().decode()[:200],flush=True)
     return False
 def line(n,gm):return f"[excited, loud, clear pronunciation] પહેલો સાચો જવાબ આપ્યો {gm+'થી ' if gm else ''}{n}! વાહ, શું મગજ દોડે છે!"
-def slot(i,q,M,pick,done,speak=say):
+def slot(i,q,M,pick,done,speak=say,n=6):
     import googly as g
-    v=dict(q['v'],f=g.Q+q['id']+'.mp3');w=winner(M,q['o'],q['ans'],done);os.makedirs('q',exist_ok=True);f=f'q/a{i}.ts';last=i==6
+    v=dict(q['v'],f=g.Q+q['id']+'.mp3');w=winner(M,q['o'],q['ans'],done);os.makedirs('q',exist_ok=True);f=f'q/a{i}.ts';last=i==n
     if w:
         ok=speak(line(*w[1:]),'q/name.mp3');g.answer(q['o'],q['ans'],v,pick(2),f,w[1],w[2],'q/name.mp3' if ok else None,last=last);done.add(w[0])
     elif any(choice(x[3],q['o']) is not None for x in M):g.answer(q['o'],q['ans'],v,pick(2),f,none=True,last=last)
@@ -80,7 +80,7 @@ def slot(i,q,M,pick,done,speak=say):
 def main():
     import quizday as z
     T0=time.time();day=(int(T0)+19800)//86400*86400-19800;b=z.today()
-    if len(b)<6 and not os.environ.get('CHECK'):print('no quiz today');return
+    if len(b)<3 and not os.environ.get('CHECK'):print('no quiz today');return
     pick=z.picker(8);done=set();C=None
     if os.environ.get('CHECK'):
         print('YouTube key:',ask('channels',part='statistics',id=CH)['items'][0]['statistics'].get('subscriberCount'),'subscribers');assert say(line('Ramesh Patel','Rajula'),'t.mp3');print('voice key: works',os.path.getsize('t.mp3'))
@@ -90,8 +90,8 @@ def main():
             try:r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=x,maxResults=2000);n=len(r['items']);time.sleep(12);r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=x,pageToken=r['nextPageToken']);print('chat works:',n,'messages, then',len(r['items']),'types',{i['snippet']['type'] for i in r['items']})
             except Exception as e:print('chat error',e)
         return
-    for i in range(1,7):
-        a=day+(15+i)*3600+600;e=a+520
+    for i in range(1,len(b)+1):
+        a=day+b[i-1].get('h',15+i)*3600+600;e=a+520
         if time.time()>e+1500:continue   # a late start still finds the winner; the answer can then be played again
         if a-T0>5.5*3600:return
         while time.time()<a+40:time.sleep(10)
@@ -108,7 +108,7 @@ def main():
         print('question',i,len(M),'messages',flush=True)
         if bad:continue        # the chat could not be read: the slot without a name stays
         try:
-            f,w=slot(i,b[i-1],list(M.values()),pick,done);print('winner' if w else 'nobody',flush=True)
+            f,w=slot(i,b[i-1],list(M.values()),pick,done,n=len(b));print('winner' if w else 'nobody',flush=True)
             for t in range(4):
                 if subprocess.run(['gh','release','upload','live',f,'--clobber']).returncode==0:break
                 time.sleep(4)

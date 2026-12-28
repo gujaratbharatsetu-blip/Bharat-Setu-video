@@ -3,7 +3,7 @@ import re,sys,os,time,json,subprocess
 os.environ.setdefault('PUB','.');import auto,googly as g
 SAD=re.compile('akasmat|accident|mot[-_]|maut|death|hatya|murder|aapghat|suicide|dushkarm|rape|sushasan|shraddhanjali|અકસ્માત|મોત|મૃત|હત્યા|આપઘાત|દુષ્કર્મ|ખૂન|શ્રદ્ધાંજલિ|નિધન|ઢળી|ભોગ',re.I)
 def today():
-    """the questions written for this day; none is ever used on another day"""
+    """the questions written for this day; one that nobody answered may come again if the owner asks; h: its hour"""
     d=os.environ.get('DAY') or time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800));return [q for q in json.load(open(g.Q+'bank.json')) if q['day']==d][:6]
 def picker(most=12):
     """gives (file, second) pairs from the newest stories, a different one each time"""
@@ -21,7 +21,7 @@ def picker(most=12):
     return pick
 def main():
     b=today();n=len(b)
-    if n<6:print('no questions for today:',n);raise SystemExit(1)
+    if n<3:print('no questions for today:',n);raise SystemExit(1)
     pick=picker()
     os.makedirs('q',exist_ok=True);F=[]
     def done(f):

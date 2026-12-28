@@ -1,0 +1,14 @@
+1910 q1.ts
+1914 vaat1.ts
+1919 vaat2.ts
+1925 a1.ts vaat3.ts
+1958 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
+2010 q2.ts
+2014 vaat1.ts
+2019 vaat2.ts
+2025 a2.ts vaat3.ts
+2058 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
+2110 q3.ts
+2114 vaat1.ts
+2119 vaat2.ts
+2125 a3.ts

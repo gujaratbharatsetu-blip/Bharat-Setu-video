@@ -7,3 +7,10 @@
 - Quiz: tv/quiz/bank.json (day = date); built 14:20 IST. A question is never used twice.
 - Podcast promo: promo/bethak/bethak.ts, in sched.txt 1658, 1858, 2058.
 - Studio (next day's broadcast) needs the owner's Chrome. No purchase and no channel change without his yes.
+
+## Live of 29 Dec 2026: 19:00-22:00 IST (owner's yes, 28 Dec)
+Same first three questions as on 28 Dec, because nobody answered them (bank.json, h = hour). To do after tonight's live has ended (22:30), never while it runs:
+1. sched_2026-12-29.txt -> sched.txt; start_at.txt 1798551000 (19:00), stop_at.txt 1798561800 (22:00).
+2. Railway cron "25 13 * * *" (18:55 IST), then redeploy only while no live is on.
+3. Studio: schedule the broadcast for 19:00, new id into live_id.txt, thumbnail and title.
+4. 29 Dec: from 14:20 "Live quiz", from 17:20 "Live new videos", from 18:30 "Live quiz winner"; start by hand if they have not.
