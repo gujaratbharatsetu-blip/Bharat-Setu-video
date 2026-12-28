@@ -564,3 +564,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Amreli samuh nikah Short on YouTube: https://youtube.com/shorts/GsyvXNWGFh0 (28 Dec 2026)
 - Amreli samuh nikah Instagram reel: https://www.instagram.com/reel/DhfKBcXREzF/ (28 Dec 2026)
 - Instagram captions: use exactly 5 hashtags. On 28 Dec 2026 a caption with 7 showed only the first 5 as links, the rest became plain words. Put #BharatSetuNews among the 5
+
+## Sanjeli (Dahod) liquor truck, 28 Dec 2026, no reporter named in the source (Dahod LCB press note)
+- `assets/photos/sanjeli_daru/`: `a.mp4` (26.8 s, 1280x720, NO sound; LCB team, accused, liquor boxes at Sanjeli police station; last second fades to black), `team_photo.jpg` (a finger covers the lower right corner: crop it), `pressnote.jpg` (facts: 393 boxes, 18,864 bottles, Rs 20,45,520; truck Rs 20,00,000; phone Rs 5,000; total Rs 40,50,520). For this case only. The men in the photo are not named one by one, so do not label them
