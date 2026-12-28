@@ -641,3 +641,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## Jhalod (Dahod) NH-113(56) land acquisition, 28 Dec 2026, reporter Kishor Dabgar
 - `assets/people/nitin_gadkari_portrait.jpg`: Nitin Gadkari, Union road transport and highways minister (portrait, white background), from user, 28 Dec 2026. Reuse in any national highway story
+- Jetpur ST bus accident Short on YouTube: https://youtube.com/shorts/sNDkHKB8avw (28 Dec 2026)
