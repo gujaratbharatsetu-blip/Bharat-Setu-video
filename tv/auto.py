@@ -41,7 +41,8 @@ def find(v):
     sh('git','-C',RP,'fetch','-q','--depth','1','origin','main')
     fs=[x for x in sh('git','-C',RP,'ls-tree','-r','--name-only','FETCH_HEAD').stdout.split('\n') if re.search(r'(16x9|long)[^/]*\.mp4$',x,re.I) and re.match(r'(videos/20\d\d-|[^/]+$)',x)]
     w={z for z in re.findall('[a-z]{4,}',v['t'].lower()) if z not in('news','viral','video','gujarat','shorts','bharat','setu')}
-    gw={z for z in map(gsk,re.findall('[\u0A80-\u0AFF]+',v['t'])) if len(z)>=3}
+    ws=re.findall('[\u0A80-\u0AFF]+',v['t']);ws+=[re.sub('(માં|ના|ની|નો|ને|નું|થી)$','',z) for z in ws]   # also without its case ending
+    gw={z for z in map(gsk,ws) if len(z)>=3}
     score=lambda x:len([z for z in w if z in x.lower()])+2*len(gw&{sk(q) for q in re.findall('[a-z]{4,}',x.lower())})
     days=sorted({x.split('/')[1][:10] for x in fs if x.startswith('videos/')})[-3:]
     used={z['src'] for z in load()}   # a file that already runs as another story is never this one
@@ -54,7 +55,7 @@ def find(v):
     m=[]   # no word in common: the only unused file of the last two days with this very length
     for x in [x for n,x in c if '/' in x and x.split('/')[1][:10] in days[-2:]]:
         take(x)
-        if os.path.exists(RP+x) and abs(dur(RP+x)-v['l'])<=.7:m.append(x)
+        if os.path.exists(RP+x) and -.3<=v['l']-dur(RP+x)<=1.05:m.append(x)   # YouTube rounds the length up
     if len(m)==1:return RP+m[0]
 def heads(v):
     g=v['t'].split('|')[0].strip();m=re.match(r'(.+?[!?])\s*(.*)',g)
