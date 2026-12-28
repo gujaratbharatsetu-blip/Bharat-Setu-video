@@ -1,6 +1,6 @@
 # બોરડી સમઢિયાળા (જેતપુર, રાજકોટ) CC રોડ, ઉપવાસ, 28 Dec 2026
 Reporter: ચિરાગ સોલંકી, જેતપુર તાલુકા પત્રકાર. Owner approved script and ghost highlight on 28 Dec 2026.
-Status (28 Dec 2026): YouTube long https://youtu.be/rYWPTVy4sIA and Short https://youtube.com/shorts/E3dTVf-UPTk are up and filled in Studio. Next: Instagram, WhatsApp plate; Facebook and X only when he says so.
+Status (28 Dec 2026): YouTube long https://youtu.be/rYWPTVy4sIA , Short https://youtube.com/shorts/E3dTVf-UPTk , Instagram https://www.instagram.com/reel/Dhfjh4KRGNX/ are up (location added; our cover was not set at upload, he can change it in the phone app). WhatsApp plate and message given. Facebook and X only when he says so.
 Facts: allegations by Devshibhai Bhanjibhai Rathod (source text, his bite, his cardboard placard: no digging, cement not per estimate, dip in the middle, not enough water so cracks). TDO assured inspection in 8 days and action. No reply from SO or contractor yet. No footage of the road itself.
 Follow-up: did the inspection happen within 8 days?
 
