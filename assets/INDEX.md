@@ -645,3 +645,7 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/places/dahod/jhalod_highway_khedut_bethak.jpg`: villagers and farmers sitting in a meeting under a tree, sent for the Jhalod NH-113(56) land story, from user, 28 Dec 2026 (large, good for full screen; exact village not confirmed)
 - Jetpur ST bus accident Instagram reel: https://www.instagram.com/reel/DhfoeWvx9wd/ (28 Dec 2026)
 - Jetpur ST bus accident: Facebook page reel https://www.facebook.com/reel/1480233054257963 and X post https://x.com/BharatSetunews/status/2137545435254247449 (28 Dec 2026)
+- `assets/people/nitin_gadkari_cutout.png`: background removed, 28 Dec 2026. `assets/people/mukeshbhai_dangi_khedut_aagevan_cutout.png`: farmers' leader Mukeshbhai Dangi, pointing, Jhalod highway stories only
+- `videos/2026-12-28-jhalod-highway/`: long 16:9 (163.2 s), Short 18.1 s, Instagram 18.4 s, thumbnail, covers, WhatsApp plate, links.md
+- `assets/photos/jhalod_highway/`: own clips. 258 = bite with crowd behind; 428 = his speech in the hearing (3 min 36 s, good for a separate video); 264, 267-272 = hearing in the prant office, Jhalod (reuse as the office's inside)
+- `tools/jhalod_highway/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, voices. Before running: clean voice_1 and voice_2 by tools/voice_clean.sh and join (part 2 at 42.0 s) as voice.wav, clips at 30 fps as v<number>.mp4 (428 is used as v262). Reusable in `sj.py`: owner's board that turns, village boards on a road from above, road eating a field, land corridor, fast in front of an office, Gadkari and CM question. Jhalod map pin (1293,403)
