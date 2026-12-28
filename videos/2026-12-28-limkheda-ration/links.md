@@ -2,4 +2,5 @@
 - YouTube Short: https://youtube.com/shorts/NsUNEpPMmdw (uploaded by the owner, 28 Dec 2026)
 - Instagram reel: https://www.instagram.com/reel/DhfULBWxxmp/ (uploaded by the owner, 28 Dec 2026)
 - Facebook page reel: https://www.facebook.com/reel/1543675158834674 (post 1491212284078659_122114213841574143, 28 Dec 2026)
-- X: sent through Buffer, post 6b323fb4566862e1b5c31bf1 (28 Dec 2026)
+- X: https://x.com/BharatSetunews/status/2137502251421679987 (Buffer post 6b323fb4566862e1b5c31bf1, 28 Dec 2026)
+- Separate Facebook account (Bharat Setu): came through Instagram sharing, checked 28 Dec 2026
