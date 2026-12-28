@@ -104,6 +104,8 @@ def live(tok,last=''):
     i=max(on,key=lambda i:i.get('liveStreamingDetails',{}).get('actualStartTime','')); return i['id'],i['snippet']['title']
 # Reporters: page name -> how their name is written in video descriptions
 REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani','kishor':r'કિશોર\S*\s+(?:બાબુ\S*\s+)?ડબગર|Kishor\S*\s+(?:Babu\S*\s+)?Dabgar','narsinh':r'(?<![\w.])એન\.?\s*વિશ્વકર્મા|(?<![\w.])N\.?\s*Vish?wakarma|નરસ(?:િં|ીં|િ|ી)\S*\s+(?:હરિ\S*\s+)?સુથાર|Narsin\S*\s+(?:Hari\S*\s+)?Suthar'}
+# 3D Setu: the channel's 3D explainer videos (a: 1), shown on their own page. Found by these words in the title or description; others can be listed by hand
+D3=r'(?:3\s?-?\s?D|૩ડી|3ડી|થ્રી\s?ડી)\s*(?:સેતુ|એનિમેશન|એનીમેશન|Setu|Animat|Explain)|#3D\w*'; D3ID={'KUES2WOjBEY'}
 def details(tok,vs):
     """Adds to each video: l = length in seconds, b = reporter named in the text, r = place among this week's ten most viewed long videos."""
     seen={}; de={}
@@ -119,11 +121,13 @@ def details(tok,vs):
     for v in vs:
         if v['id'] in seen:
             l,_,b=seen[v['id']]
-            for k in 'lbr': v.pop(k,None)
+            for k in 'lbra': v.pop(k,None)
+            if v['id'] in D3ID or re.search(D3,v['t']+' '+de[v['id']],re.I): v['a']=1
             if not v['s']: v['x']=hook(v['id'],v['t'],de[v['id']])
             if l: v['l']=l
             if b: v['b']=b
     for n,v in enumerate(top): v['r']=n+1
+    print('3D videos:',[(v['id'],v['t'][:40]) for v in vs if v.get('a')])
     print('details for',len(seen),'videos; reporters:',{n:sum(v.get('b')==n for v in vs) for n in REP},'; top views:',[seen[v['id']][1] for v in top])
 def merge(old,s,entries):
     if not entries: return old
@@ -217,10 +221,12 @@ elif __name__=='__main__':
             have={v['id'] for v in new}
             new=new+[v for v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra.json'),encoding='utf-8')) if v['id'] not in have]
         except Exception as e: print('extra.json',e)
-    new=[{**row(v['id'],v['s'],v['t'],v['p']),**{k:had[v['id']][k] for k in ('l','b','r',*(() if v['id'] in TZ else ('x',))) if k in had.get(v['id'],{})}} for v in new]
+    new=[{**row(v['id'],v['s'],v['t'],v['p']),**{k:had[v['id']][k] for k in ('l','b','r','a',*(() if v['id'] in TZ else ('x',))) if k in had.get(v['id'],{})}} for v in new]
     if tok:
         try: details(tok,new)
         except Exception as e: print('details failed:',type(e).__name__,getattr(e,'code',''))
+    for v in new:
+        if v['id'] in D3ID: v['a']=1
     new.sort(key=lambda v:v['p'],reverse=True)
     json.dump(new,open(out,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print(len(old),'->',len(new),'videos; changed' if new!=old else 'videos; same')
