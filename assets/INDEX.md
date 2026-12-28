@@ -615,3 +615,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/kukma_hatya/`: `gen.py` (writes k.py from scenes.py), `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips re-encoded at 30 fps. Reusable: top-view road bend with car, truck and police tape. Kukma map pin (380,387)
 - Babarkot lion part 2 (arrest) long video on YouTube: https://youtu.be/dp3LQMoQWVg ; Short: https://youtube.com/shorts/QW8MBhu4qk0 (28 Dec 2026), both checked in Studio
 - Babarkot lion part 2 Instagram reel: https://www.instagram.com/reel/Dhfa_uMxza0/ (28 Dec 2026; location added, our cover was not set at upload)
+- Babarkot lion part 2: Facebook page reel https://www.facebook.com/reel/944071718734088 (cover set) and X post (Buffer 6b324c6b20fdbc280001b365) done, 28 Dec 2026
