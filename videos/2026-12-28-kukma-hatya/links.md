@@ -3,4 +3,13 @@ Reporter credit: ભારત સેતુ બ્યુરો, ભુજ-કચ�
 - YouTube long: https://youtu.be/UONg5CdHIX0 (Public; tags, location, date, playlist, end screen, card done)
 - YouTube Short: https://youtube.com/shorts/WL4BzmO40gs (Public; related video, cover, tags, location, date, playlist done)
 - Instagram: https://www.instagram.com/reel/Dhffl3kRmZN/ (cover, 5 hashtags, location Kukma)
-- Facebook and X: only when the owner says so
+- Facebook page: https://www.facebook.com/reel/1200374612990010 (Instagram version, cover, location Kukma)
+- X: NOT posted, text shown to the owner, waiting for his OK. Video = 3_Instagram file. Text:
+
+₹1 લાખ લેવા બોલાવ્યા, મળ્યા છરીના ઘા! પહેલો પ્લાન શું હતો?
+ગુના પહેલાં કાયદાનો ડર ક્યાં?
+
+📍કુકમા, ભુજ
+અહેવાલ: ભારત સેતુ બ્યુરો
+https://youtu.be/UONg5CdHIX0
+#Kutch
