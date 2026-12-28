@@ -542,3 +542,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/mohabatpara_sinh/`: own clips `a.mp4` (lion walking on the canal bank; avoid 6.0-6.9 s, a head passes) and `b.mp4` (lion walks towards the camera, turns into the bushes at 13.4 s), `lion_canal_still.png`
 - Taluka NOT confirmed: two villages have this name (Gir Gadhada and Sutrapada talukas), so only the district is written and the map pin is approximate
 - `tools/mohabatpara_sinh/`: `k.py`, `short.py yt|ig`, `thumb.py`, `track.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy a.mp4 and b.mp4. Reusable: inspection tick list beside a clip, attendance register, 674/891 lion bars, phone with viral clip
+
+## Jafrabad, Vivekanand Society (Vadhera road) two lions, 28 Dec 2026, bureau report
+- `videos/2026-12-28-jafrabad-sinh-society/`: long 16:9 (99.1 s), Short 12.8 s, Instagram 13.2 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/jafrabad_sinh_society/`: own clips (one lion on the road; two lions and a passing vehicle), kill must stay blurred when used
+- `tools/jafrabad_sinh_society/`: `trk.py`, `trk2.py`, `pre.py` (track and blur the kill; copy the clips as a.mp4 and b.mp4), `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Reusable: lion count grid 67 to 94 (Rajula-Jafrabad-Nageshree coast, 2020 to 2025), welcome song tiles, phone with viral clip
