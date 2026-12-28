@@ -1,3 +1,4 @@
 - YouTube long: https://youtu.be/tR8AgjHOm6I (28 Dec 2026)
 - Facebook reel: https://www.facebook.com/reel/1182360517613858 (post 1491212284078659_122114154327574143, 28 Dec 2026)
-- Short and Instagram uploaded by the owner; X text shown, waiting for his OK
+- Short and Instagram uploaded by the owner
+- X: sent through Buffer, post 6b320b0f65381f754b941251 (28 Dec 2026)
