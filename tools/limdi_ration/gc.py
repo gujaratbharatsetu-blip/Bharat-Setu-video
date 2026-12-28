@@ -1,0 +1,10 @@
+exec(open('th.py').read())
+P=np.array([(120,235),(118,150),(140,110),(160,88),(175,105),(215,115),(228,190),(212,245),(255,228),(280,205),(270,130),(290,90),(330,55),(375,55),(410,85),(418,140),(405,190),(385,225),(420,265),(470,320),(490,440),(492,528),(0,528),(4,480),(60,350)])
+h,w=g.shape[:2];m=np.full((h,w),0,np.uint8);poly=np.zeros((h,w),np.uint8);cv2.fillPoly(poly,[P],1)
+o=cv2.dilate(poly,np.ones((25,25)));i=cv2.erode(poly,np.ones((27,27)));m[o>0]=cv2.GC_PR_BGD;m[poly>0]=cv2.GC_PR_FGD;m[i>0]=cv2.GC_FGD
+m[70:122,411:480]=0;m[122:150,415:480]=0;m[196:214,396:430]=0;m[440:,:6]=0
+cv2.grabCut(g,m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK)
+a=((m==1)|(m==3)).astype('u1');a=cv2.morphologyEx(a,cv2.MORPH_OPEN,np.ones((7,7)));a=cv2.morphologyEx(a,cv2.MORPH_CLOSE,np.ones((11,11)));k,l,s,c=cv2.connectedComponentsWithStats(a);a=(l==1+s[1:,4].argmax()).astype(np.float32)
+a=cv2.GaussianBlur(a,(0,0),2.5);a=(a>.5).astype(np.float32);A=cv2.resize(cv2.GaussianBlur(a,(0,0),1.6),(f.shape[1],f.shape[0]),interpolation=cv2.INTER_CUBIC);A=np.clip((A-.45)/.35,0,1)
+z=cv2.convertScaleAbs(f,alpha=1.1,beta=6);q=np.dstack([z,(A*255).astype('u1')]);cv2.imwrite('limdi_dukandar_cutout.png',q)
+A=A[...,None];v=(z*A+np.array([80,200,80])*(1-A)).astype('u1');cv2.imwrite('gcv.jpg',cv2.resize(v,None,fx=.45,fy=.45))

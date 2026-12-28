@@ -649,3 +649,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-28-jhalod-highway/`: long 16:9 (163.2 s), Short 18.1 s, Instagram 18.4 s, thumbnail, covers, WhatsApp plate, links.md
 - `assets/photos/jhalod_highway/`: own clips. 258 = bite with crowd behind; 428 = his speech in the hearing (3 min 36 s, good for a separate video); 264, 267-272 = hearing in the prant office, Jhalod (reuse as the office's inside)
 - `tools/jhalod_highway/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, voices. Before running: clean voice_1 and voice_2 by tools/voice_clean.sh and join (part 2 at 42.0 s) as voice.wav, clips at 30 fps as v<number>.mp4 (428 is used as v262). Reusable in `sj.py`: owner's board that turns, village boards on a road from above, road eating a field, land corridor, fast in front of an office, Gadkari and CM question. Jhalod map pin (1293,403)
+
+## Govind Guru Limdi (Dahod) ration dealers' memorandum, 28 Dec 2026, reporter Kishor Dabgar
+- `videos/2026-12-28-limdi-ration/`: long 140.4 s, Short 18.0 s, Instagram 18.4 s, thumbnail, covers, WhatsApp plate, links.md
+- `assets/photos/limdi_ration/`: 5 own clips (v430 main bite, v431 slogans in the office, v432 handing over, v433 and v434 other bites); `avedan_office_unconfirmed.jpg` is another taluka's office, not confirmed which
+- `assets/people/limdi_ration_dukandar_cutout.png`: the dealer with raised hand (name not confirmed)
+- `tools/limdi_ration/`: `k.py 169`, `short.py yt|ig`, `gc.py`, `thumb2.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips at 30 fps as vb1, vnara, vavedan, vb2, vb3. Reusable in `sl.py`: recharge phone, Rs per kg sum, balance scale proverb, song panels with lyrics and manjira, talks failed, 17,000 shops, grain or OTP. Limdi map pin (1291,451)
