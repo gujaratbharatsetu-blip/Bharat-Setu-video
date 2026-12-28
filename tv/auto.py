@@ -120,7 +120,7 @@ def draw(st,i):
     s['top']=not n;n=n or others(st,i)
     tk=[(x['pl'],x['a'],x['b']) for x in sorted(st,key=lambda x:x['p'],reverse=True)[:20]];nx=[(by[k]['pl'],by[k]['a'],by[k]['b'],by[k]['rep']) for k in n];pi=PUB+'/tv/'+by[n[0]]['pip'];day=f"{ist(s['p'])[2]} {MON[ist(s['p'])[1]-1]}"
     if NEW:
-        k=tv4.look();tv4.ticker4(tk,k);tv4.story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],nx[:2],s['rep'],pi,0,gaps=g[:2] or None,no=number(st,s),day=day,pl=s['pl'],k=k);s['look']=k
+        k=tv4.look();tv4.ticker4(tk,k);tv4.story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],nx[:2],s['rep'],pi,0,gaps=g[:2] or None,no=number(st,s),day=day,pl=s['pl'],k=k);s['look']=k+10*tv4.REV
     else:
         ticker(tk);story(s['k'],src(s['src']),s['ss'],s['to'],s['lab'],s['a'],s['b'],nx,s['rep'],pi,0,gaps=g or None,no=number(st,s),day=day)
     s['no']=number(st,s)
@@ -168,7 +168,7 @@ def refresh():
         lab='બ્રેકિંગ ન્યૂઝ' if s['p']>=h and (s['pre'] or (s['lab'][0]=='બ' and not NEW)) else 'મોટા સમાચાર'
         w=want(st,i);bad=(s.get('top') or s['nx']!=w) if w else (not s.get('top') or not set(s['nx'])<=ks)
         no=number(st,s);bad=bad or (no is not None and s.get('no')!=no)
-        if (NEW and s.get('look')!=tv4.look()) or bad or s['lab']!=lab or len(set(s['tk'])-ks)>12:
+        if (NEW and s.get('look')!=tv4.look()+10*tv4.REV) or bad or s['lab']!=lab or len(set(s['tk'])-ks)>12:
             s['lab']=lab;n,tk=draw(st,i)
             def ch(z):
                 for q in z:
