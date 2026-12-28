@@ -37,6 +37,16 @@ const sms = (p, d) => { const k = PR.getProperty('SM_KEY'); if (!k) throw 'off';
   const r = UrlFetchApp.fetch('https://api.startmessaging.com/otp/' + p, { method: 'post', contentType: 'application/json', headers: { 'X-API-Key': k }, payload: JSON.stringify(d), muteHttpExceptions: true });
   let j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {} return { ok: r.getResponseCode() < 300, c: r.getResponseCode(), j: j, s: r.getContentText() }; };
 const GN = ['લાઈટ', 'પીવાનું પાણી', 'રસ્તો', 'ગટર અને સફાઈ', 'દવાખાનું', 'શાળા', 'એસ.ટી. બસ'];
+const sendotp = (m, key) => { const C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+    const all = PR.getProperty('DAY') === d ? +PR.getProperty('DAYN') : 0, one = +C.get('n' + m) || 0;
+    if (all >= DAY_MAX) throw 'full'; if (one >= NUM_MAX) throw 'many';
+    const r = sms('send', { phoneNumber: '+91' + m, idempotencyKey: Utilities.getUuid() });
+    if (!r.ok) { console.error('send', r.c, r.s.slice(0, 300)); throw /RATE_LIMIT/.test(r.s) ? 'many' : 'sms'; }
+    PR.setProperties({ DAY: d, DAYN: String(all + 1) }); C.put('n' + m, String(one + 1), 21600);
+    const id = r.j.data && r.j.data.requestId || r.j.requestId; C.put(key + id, m, 600); return id; };
+const checkotp = (id, c, key) => { const r = sms('verify', { requestId: id, otpCode: c });
+    if (!r.ok || (r.j.data && r.j.data.verified === false)) { console.warn('verify', r.c, r.s.slice(0, 300)); throw /EXPIRED|EXCEEDED|ALREADY/.test(r.s) ? 'late' : 'code'; }
+    CacheService.getScriptCache().remove(key + id); };
 // ---- Reference IDs (BS101...). The owner makes them in the admin app; a new person who logs in through one is counted for it. No money anywhere: this is only a progress report.
 // Tab 'રેફરન્સ ટીમ': id, name, mobile, since, on. Tab 'રેફરન્સ': joined, id, name, mobile, person, hash of mobile, phone, first and last opening of the installed app (ms), openings, same phone.
 const HRS = 72, OFF = 3, RT = 'રેફરન્સ ટીમ', RR = 'રેફરન્સ';
@@ -52,18 +62,10 @@ const newref = (rf, n, m, u, dv) => { const T = team(rf); if (!T || T[2] === m) 
   book(RR, ['જોડાયા', 'રેફરન્સ ID', 'નામ', 'મોબાઇલ', 'કોડ', 'નિશાની', 'ફોન', 'એપ પહેલી વાર ખોલી', 'એપ છેલ્લે ખોલી', 'કેટલી વાર', 'એ જ ફોન']).appendRow([now(), T[0], n, m, u, h, dv, '', '', '0', dv && old.some(x => x[6] === dv) ? '1' : '']); return 1; };
 const rteam = () => { const d = now().slice(0, 10), R = rows(RR); return rows(RT).map(t => { const o = { id: t[0], n: t[1], m: t[2], d: t[3], on: +t[4], t: 0, mo: {} }; R.forEach(x => { if (x[1] !== t[0]) return; const k = x[0].slice(3, 10), c = o.mo[k] = o.mo[k] || { l: 0 }; c.l++; const s = rstate(x); c[s] = (c[s] || 0) + 1; if (x[0].slice(0, 10) === d) o.t++; }); return o; }); };
 const A = {
-  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; if (q.rf && !team(q.rf)) throw 'ref'; const C = CacheService.getScriptCache(), d = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
-    const all = PR.getProperty('DAY') === d ? +PR.getProperty('DAYN') : 0, one = +C.get('n' + m) || 0;
-    if (all >= DAY_MAX) throw 'full'; if (one >= NUM_MAX) throw 'many';
-    const r = sms('send', { phoneNumber: '+91' + m, idempotencyKey: Utilities.getUuid() });
-    if (!r.ok) { console.error('send', r.c, r.s.slice(0, 300)); throw /RATE_LIMIT/.test(r.s) ? 'many' : 'sms'; }
-    PR.setProperties({ DAY: d, DAYN: String(all + 1) }); C.put('n' + m, String(one + 1), 21600);
-    const id = r.j.data && r.j.data.requestId || r.j.requestId; C.put('r' + id, m, 600); return { r: id }; },
+  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; if (q.rf && !team(q.rf)) throw 'ref'; return { r: sendotp(m, 'r') }; },
   ok(q) { const m = CacheService.getScriptCache().get('r' + q.r); if (!m) throw 'late'; if (q.adm && m !== OWNER) throw 'owner'; const n = q.adm ? 'માલિક' : text(q.n, 40); if (n.length < 2) throw 'name';
     if (!/^\d{4,6}$/.test(q.c)) throw 'code';
-    const r = sms('verify', { requestId: q.r, otpCode: q.c });
-    if (!r.ok || (r.j.data && r.j.data.verified === false)) { console.warn('verify', r.c, r.s.slice(0, 300)); throw /EXPIRED|EXCEEDED|ALREADY/.test(r.s) ? 'late' : 'code'; }
-    CacheService.getScriptCache().remove('r' + q.r);
+    checkotp(q.r, q.c, 'r');
     const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u, rf = 0;
     if (i > 0) { u = v[i][3]; if (!q.adm) t.getRange(i + 1, 1).setValue(n); } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); if (q.rf && !q.adm) rf = newref(q.rf, n, m, u, q.dv); }
     return { t: q.adm ? asign(u) : sign(u), n: n, rf: rf }; },
@@ -71,7 +73,9 @@ const A = {
   act(q) { const w = who(q.t), t = book(RR), v = t ? t.getDataRange().getDisplayValues() : [], i = v.findIndex((x, n) => n && x[4] === w.u); if (i < 1) return { done: 1 }; const x = v[i], T = Date.now(), dv = phone(q.dv);
     x[7] = x[7] || String(T); x[8] = String(T); x[9] = String((+x[9] || 0) + 1); if (dv && dv !== x[6] && v.some((y, n) => n && n !== i && y[6] === dv)) x[10] = '1'; if (dv) x[6] = dv;
     t.getRange(i + 1, 7, 1, 5).setValues([x.slice(6, 11)]); return {}; },
-  refadd(q) { boss(q.t); const n = text(q.n, 40), m = mob(q.m); if (n.length < 2) throw 'name'; const v = rows(RT), o = v.find(x => x[2] === m); if (o) throw 'have';
+  // A new ID is made only after the code sent to that person's own phone is typed in. The key 'x' keeps this code from being used for a login
+  refotp(q) { boss(q.t); const m = mob(q.m); if (text(q.n, 40).length < 2) throw 'name'; if (rows(RT).some(x => x[2] === m)) throw 'have'; return { r: sendotp(m, 'x') }; },
+  refadd(q) { boss(q.t); const n = text(q.n, 40), m = CacheService.getScriptCache().get('x' + q.r); if (!m) throw 'late'; if (n.length < 2) throw 'name'; if (!/^\d{4,6}$/.test(q.c)) throw 'code'; const v = rows(RT); if (v.some(x => x[2] === m)) throw 'have'; checkotp(q.r, q.c, 'x');
     const id = 'BS' + (v.reduce((a, x) => Math.max(a, +x[0].slice(2) || 0), 100) + 1); book(RT, ['રેફરન્સ ID', 'નામ', 'મોબાઇલ', 'ક્યારથી', 'ચાલુ']).appendRow([id, n, m, now(), '1']); return { id: id, rf: rteam() }; },
   refon(q) { boss(q.t); const t = book(RT), v = rows(RT), i = v.findIndex(x => x[0] === q.id); if (i < 0) throw 'bad'; t.getRange(i + 2, 5).setValue(q.on ? '1' : '0'); return { rf: rteam() }; },
   refd(q) { boss(q.t); return { r: rows(RR).filter(x => x[1] === q.id && (!q.mo || x[0].slice(3, 10) === q.mo)).slice(-1000).reverse().map(x => ({ d: x[0], n: x[2], m: x[3], s: rstate(x), h: +x[7] || 0, z: +x[8] || 0, c: +x[9] || 0 })) }; },
