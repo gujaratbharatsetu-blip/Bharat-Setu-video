@@ -623,3 +623,10 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/bordi_samadhiyala/`: own clips. 894 = bite of Devshibhai Rathod (83 s), 916/917/919 = him on the fast, 918/920 = Jetpur taluka panchayat office, 924 = his placard
 - `assets/people/devshibhai_rathod_bordi_cutout.png`: this story only. `assets/places/rajkot/jetpur_taluka_panchayat_1.jpg`, `_2.jpg`. `assets/graphics/ghost_road_cartoon.png`: our own drawn ghost, transparent
 - `tools/bordi_samadhiyala/`: `gen.py` (writes k.py), `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate), `spook.wav`. Before running: voice.wav by tools/voice_clean.sh, clips at 30 fps as v<number>.mp4. Reusable: ghost rising from a cracked road (`gs.py`, both shapes, label ગ્રાફિક્સ), road X-ray block with dig, cement, dip and cracks, core-cutting, report with stamp, day counter, CM and Jetpur MLA side by side
+
+## Mahuva (Bhavnagar) ration dealers' memorandum, 28 Dec 2026, reporter Abbas Ravjani (મહુવા તાલુકા પત્રકાર)
+- `videos/2026-12-28-mahuva-ration/`: long 16:9 (117.9 s), Short 15.3 s, Instagram 15.7 s, thumbnail, covers, WhatsApp plate, links.md
+- `assets/photos/mahuva_ration/`: 4 photos and 3 own clips in the Mahuva mamlatdar office; `v119_bite.mp4` is the leader's bite outside Taluka Seva Sadan, Mahuva
+- `assets/people/nimuben_bambhaniya_1.jpg`, `_2.jpg`, `_3.jpg` (from user) and cut-outs `nimuben_bambhaniya_mos_cutout.png` (peach sari), `nimuben_bambhaniya_namaste_cutout.png` (party scarf): Nimuben Bambhaniya, Union MoS for food and consumer affairs, MP Bhavnagar
+- `assets/people/mahuva_ration_aagevan_cutout.png`: the ration association leader who speaks in the bite (name not given)
+- `tools/mahuva_ration/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` and `rep.wav` (reuse, do not regenerate). New reusable scenes in `sm.py`: three calendar days, digital rupee phone to grain sacks, teeth/chickpeas/recharge joke, commission numbers, minister intro, 31 Dec to 1 Jan, CM and minister in front of Swarnim Sankul. Mahuva map pin (794,862)

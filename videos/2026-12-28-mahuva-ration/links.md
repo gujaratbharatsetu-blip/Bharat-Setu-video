@@ -1,0 +1,10 @@
+# Mahuva (Bhavnagar) ration dealers' memorandum, 28 Dec 2026, reporter અબ્બાસ રવજાણી, મહુવા તાલુકા પત્રકાર
+- YouTube long: (waiting for the owner's upload)
+- Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
+## Facts
+- Memorandum to the Mamlatdar, Mahuva: Rs 300 per quintal, Rs 30,000 minimum commission, drop the 75% distribution condition, helper for old/ill dealers, natural weight loss, no forced CBDC work, allow biometric/OTP. Deadline 31/12/2026, non-cooperation from 01/01/2027
+- Bite (v119): 26.1-35.0 "Rs 400 recharge for 5 kg grain, how can a poor man do it"; 62.0-67.0 "if not solved we are ready to resign". Speaker's name not known
+- Nimuben Bambhaniya: Bhavnagar MP and Union MoS for food. Mahuva itself is in the Amreli Lok Sabha seat
+## Short, first line of description links to the long video
+## Voice
+- voice.mp3 (one take); reporter line rep.wav cut from tools/bagdana_police/voice.mp3 (94.86-98.26 after cleaning)
