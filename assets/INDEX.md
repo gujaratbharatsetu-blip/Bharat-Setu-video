@@ -536,3 +536,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `videos/2026-12-28-bhachau-truck-aag/`: long 16:9 (96.4 s), Short 13 s, Instagram 13.4 s, thumbnail, covers, WhatsApp plate
 - `assets/photos/bhachau_truck_aag/`: burnt tanker front with smoke, reporter's clips `raw.mp4` (hose, two fire engines, pump) and `rawv.mp4`; own footage. `assets/people/bhachau_fire_hose_man_cutout.png`: man spraying water, name not known, this story only
 - `tools/bhachau_truck_aag/`: `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy raw.mp4, rawv.mp4 and tanker_front_smoke.jpg as ph.jpg. Reusable: 10-truck grid where the fire could spread, six-name team tiles, newspaper cutting card. Nandgam/Bhachau map pin approx (495,366)
+
+## Mohabatpara (Gir Somnath) lion on the canal, 28 Dec 2026, reporter Rajak Naya (જિલ્લા પત્રકાર, ગીર સોમનાથ)
+- `videos/2026-12-28-mohabatpara-sinh/`: long 16:9 (100.3 s), Short 15.2 s, Instagram 15.7 s, thumbnail, covers, WhatsApp plate
+- `assets/photos/mohabatpara_sinh/`: own clips `a.mp4` (lion walking on the canal bank; avoid 6.0-6.9 s, a head passes) and `b.mp4` (lion walks towards the camera, turns into the bushes at 13.4 s), `lion_canal_still.png`
+- Taluka NOT confirmed: two villages have this name (Gir Gadhada and Sutrapada talukas), so only the district is written and the map pin is approximate
+- `tools/mohabatpara_sinh/`: `k.py`, `short.py yt|ig`, `thumb.py`, `track.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy a.mp4 and b.mp4. Reusable: inspection tick list beside a clip, attendance register, 674/891 lion bars, phone with viral clip
