@@ -549,3 +549,8 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `tools/jafrabad_sinh_society/`: `trk.py`, `trk2.py`, `pre.py` (track and blur the kill; copy the clips as a.mp4 and b.mp4), `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Reusable: lion count grid 67 to 94 (Rajula-Jafrabad-Nageshree coast, 2020 to 2025), welcome song tiles, phone with viral clip
 - Jafrabad Vivekanand Society lions long video on YouTube: https://youtu.be/iTQsyRjPP6c (28 Dec 2026)
 - Jafrabad Vivekanand Society lions Short on YouTube: https://youtube.com/shorts/Y07TMFfqMf4 (28 Dec 2026)
+
+## Rajula cold wave: cattle at a bonfire, 108 staff, 28 Dec 2026, reporter Rasid Sumra (અમરેલી જિલ્લા રિપોર્ટર)
+- `videos/2026-12-28-rajula-thandi/`: long 16:9 (107.9 s), Short 15.2 s, Instagram 15.6 s, thumbnail, covers, WhatsApp plate. Not uploaded yet when saved
+- `assets/photos/rajula_thandi/`: own clips `a.mp4`, `b.mp4` (cattle at a roadside fire at night; in a.mp4 use from 3.0 s, vehicles pass before), `c.mp4` (108 staff at a fire, daylight), stills
+- `tools/rajula_thandi/`: `k.py`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, copy a, b, c.mp4 and the foggy morning picture as fog.png. Reusable: mystery blur with question mark (`kmyst.py`), falling thermometer, city temperature bars, shivering blanket, 108 duty tiles
