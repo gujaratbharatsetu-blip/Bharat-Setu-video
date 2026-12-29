@@ -3,8 +3,9 @@
 - YouTube Short: https://youtube.com/shorts/9y-IGuN4jO4 (Public, uploaded by the owner, 29 Dec 2026; police cover, related video = long, playlist, tags, location Jesawada, date 28 Dec, paid promotion No, AI use No added)
 - Instagram: https://www.instagram.com/reel/DhhVGt6xVbB/ (uploaded by the owner, 29 Dec 2026; caption correct, location Jesawada added; police COVER NOT SET, shows a video frame, owner must set it in the phone app)
 - Facebook page reel: https://www.facebook.com/reel/3367083136821919 (post 1491212284078659_122114538891574143, 29 Dec 2026, Instagram version; police cover and location Jesawada added and checked)
+- X: https://x.com/BharatSetunews/status/2137786768271241610 (Buffer 6b3348aef01cea63a0d8549d, 29 Dec 2026, after his OK, with the 3_Instagram video)
 - Thumbnail and covers in use: the versions WITH PI S.J. Rana photo (owner asked for the police photo in the thumbnail)
-- Status: all files ready, long video given first. Long video REPLACED on 29 Dec 2026 (157.1 s) after the owner pointed out the NMC Act; the first 127 s version must not be used
+- Status 29 Dec 2026, 11:20: up on YouTube (long, Short), Instagram, Facebook page and X; WhatsApp plate and message given. ONLY PENDING: Instagram cover (owner, from the phone app). Long video REPLACED on 29 Dec 2026 (157.1 s) after the owner pointed out the NMC Act; the first 127 s version must not be used
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
 ## Facts
 - Dahod SOG press note 28/12/2026. Accused Kalidas Manindranath Haldar: accused, not convicted. Seized Rs 9,776. BNS 125; Gujarat Medical Practitioners Act 1963 s.30, 33
@@ -15,3 +16,8 @@
 - The two men standing in the police photo are not matched to names: label nobody
 ## Voice
 - tools/jesawada_bogus_doctor/voice.mp3 + voice2.mp3 (law and police part), one take each. Do not regenerate
+- Gujarat Medical Practitioners Act s.30: second offence up to 6 months, later ones up to 2 years jail
+## For part 2
+- Ask Kishor Dabgar: copy of the FIR (is BNS 318/319 or NMC 34 in it? If yes, the question to the police must be corrected), bail and court outcome, did the medical council or health department file a complaint, is the Jesawada CHC working
+- Photos still missing: PSI S.U. Joshi, Jesawada market
+- Full script and the reporter's original text: script.md

@@ -37,7 +37,7 @@ A man accused of treating patients without a medical degree was caught by Dahod 
 પૂરો અહેવાલ 👉 https://youtu.be/ezt5YF91N0c
 અહેવાલ: કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
 જુઓ, અને તમારા ગામના ગ્રુપમાં મોકલો. 🙏 *ભારત સેતુ ન્યૂઝ*
-# X (draft, shown to him, waits for his OK)
+# X (posted 29 Dec 2026 after his OK)
 બધું ડોક્ટરનું, બસ ડિગ્રી ગાયબ! 💊
 દાહોદના જેસાવાડામાં ડિગ્રી વગર ક્લિનિકનો આરોપ, એક ઝડપાયો. દંડ કેટલો?
 પૂરો અહેવાલ 👉 https://youtu.be/ezt5YF91N0c
