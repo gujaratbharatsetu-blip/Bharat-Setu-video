@@ -700,3 +700,7 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `videos/2026-12-29-vadhera-shevad-kheti/` (વઢેરા, જાફરાબાદ: દરિયાઈ શેવાળની ખેતી, 8 પરિવાર; 16:9 124 s, Short, Instagram, thumbnail, covers, WhatsApp plate, script.md)
 - `assets/photos/vadhera_seaweed/`: h,i (group photos on the beach with bamboo rafts), j (tying seaweed), k (raft with seaweed in water), l (raft at sea), fisherman_cutout.png
 - `tools/vadhera_seaweed/`: build.py, short.py, thumb.py, voice.mp3, raw clips (A,B,C vertical; d,e training hall; f,g beach)
+
+## Bhavnagar (Kaliyabid) rent-car extortion, 29 Dec 2026
+- `assets/photos/bhavnagar_khandani/*.mp4` (from user): 7 hospital clips of the injured Jigar Siddhpura, incl. his statement (1000315668)
+- `assets/people/jigar_siddhpura_bhavnagar_round.png`: round portrait from his statement clip
