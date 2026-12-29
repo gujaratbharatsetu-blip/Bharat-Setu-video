@@ -27,3 +27,8 @@ Dwarka's ₹93 crore Krishna Museum: part of the roof collapsed before inaugurat
 પૂરો અહેવાલ જુઓ 👉 https://youtu.be/hd3cvZPfIGM
 જવાબદાર કોણ? જોઈને કોમેન્ટ કરો અને આગળ મોકલો.
 ભારત સેતુ ન્યૂઝ
+# X
+93 કરોડની છત, લોકાર્પણ પહેલાં જ ધડામ! દ્વારકા મ્યુઝિયમનો જવાબદાર કોણ? 🏛️
+Dwarka museum roof collapses before opening.
+https://youtu.be/hd3cvZPfIGM
+#Dwarka #GujaratNews
