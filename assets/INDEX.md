@@ -710,3 +710,7 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/people/arjun_modhwadia_van_mantri.png`: Arjun Modhwadia, forest minister (from owner); `danabhai_ratadiya_chairman_portrait.jpg`: Danabhai Ratadiya, accused, chairman of the Social Justice Committee (from owner)
 - `assets/places/gir_somnath/girgadhada_nyaymandir_court.jpg`, `girgadhada_court_board.jpg`, `taluka_seva_sadan_girgadhada.jpg`: Gir Gadhada court building, court board, Taluka Seva Sadan (from owner)
 - `assets/photos/girgadhada_sinhbal_bhag3/`: court arch clip, viral lion cubs clip (own footage from owner)
+
+## Upleta KING film protest, 29 Dec 2026
+- `assets/people/rameshbhai_ramchandani_vhp_upleta_cutout.png`: Rameshbhai Ramchandani, vice-president VHP Upleta, cut out of the bite clip
+- `tools/upleta_king/` (builder k.py, short.py, thumb.py, voice.mp3, the reporter's clips), `videos/2026-12-29-upleta-king/`, reporter Nayan Ravrani

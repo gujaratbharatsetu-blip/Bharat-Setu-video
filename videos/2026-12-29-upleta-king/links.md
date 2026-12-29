@@ -1,0 +1,2 @@
+- Step 1 (YouTube long video, thumbnail, captions) given to the user on 29 Dec 2026; link awaited.
+- Short, Instagram video, covers and WhatsApp plate are built and waiting in this folder.
