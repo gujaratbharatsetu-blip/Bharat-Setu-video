@@ -1,3 +1,3 @@
 - YouTube long video: https://youtu.be/FyiQPvgMma8 (uploaded by the user, 29 Dec 2026, Public). Filled in YouTube Studio: playlists Rajkot News and Gujarat and India News, 19 tags, location Upleta, recording date 29 Dec 2026, language Gujarati, paid promotion No, AI use No, end screen from 1:57 (video + subscribe), Rajkot News playlist card at 1:00.
-- YouTube Short: video, cover and captions given to the user; link awaited. Then: related video = the long video, cover, playlists, tags, location, date.
-- Instagram video, cover and WhatsApp plate are built and waiting in this folder.
+- YouTube Short: https://youtube.com/shorts/wAOwlmaI91o (uploaded by the user, 29 Dec 2026, Public). Filled in YouTube Studio: cover, playlists Rajkot News and Gujarat and India News, 15 tags, location Upleta, recording date 29 Dec 2026, language Gujarati, paid promotion No, AI use No, related video = the long video.
+- Instagram: video, cover and caption given to the user; link awaited. WhatsApp plate is built and waiting in this folder.
