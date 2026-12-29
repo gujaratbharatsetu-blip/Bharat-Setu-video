@@ -8,6 +8,7 @@ Reporter: રજાક નાયા, જિલ્લા પત્રકાર, �
 - Penalty checked: s.51 proviso (Schedule I animal / hunting in a sanctuary): 3 to 7 years and fine of at least Rs 25,000 (2022 amendment).
 - Danabhai: chairman, Social Justice Committee, Gir Gadhada Taluka Panchayat (owner confirmed, 29 Dec 2026). Forest minister named in the video: Arjun Modhwadia.
 ## Links
-(to be filled as uploads happen)
+- YouTube long: https://youtu.be/xpZX3E4Metc (details filled, card and end screen checked)
+- YouTube Short: https://youtube.com/shorts/4plwvjhdvQ0 (details filled; cover changed to "જજે શું કહ્યું?", builder cover_q.py)
 ## Part 4 needs
 FSL report, where the cubs are, who shot the video, bail in the Sessions Court if applied.
