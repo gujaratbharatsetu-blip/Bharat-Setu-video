@@ -22,7 +22,7 @@ Read this first in a new chat about the app. No keys, names or phone numbers bel
 - Uttarayan card: not liked, off (`UTON=0`). New Year card is on.
 
 ## Open
-- Village report card "મારા ગામનું રિપોર્ટ કાર્ડ": built, hidden. Test at https://app.bharatsetunews.com/?gam=1#gam . When the owner says "ચાલુ કરો": `GAMON=1` in `website/index.html`.
+- Village report card "મારા ગામનું રિપોર્ટ કાર્ડ": switched on by the owner on 29 Dec 2026 (`GAMON=1`). Link to share: https://app.bharatsetunews.com/#gam . A district average is shown only from 5 answers. Not yet tested with a real login.
 - 3D સેતુ ideas offered, no answer yet: open without login, "તમને શું જાણવું છે?" button to WhatsApp, a question before the video, a "નવો" mark.
 - App announcement post (`assets/app/BharatSetu_App_Post.png`, builder `tools/app-post/`): not approved, do not post.
 - Play Store: on 28 Dec 2026 13:05 Google was still checking the identity papers. Next: phone verification (owner), create app, 12 testers for 14 days, then production. Countries: all except EEA and UK (Non-trader). The owner is to collect 15-20 Gmail addresses of testers; keep them out of this repo.

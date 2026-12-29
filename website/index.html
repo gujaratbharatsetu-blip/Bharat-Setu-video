@@ -384,7 +384,7 @@ const CD={n:'',v:'',p:null,s:0},cimg=u=>new Promise((r,x)=>{const i=new Image();
   tg();re();return[E('h2',{},'તમારા નામનું શુભેચ્છા કાર્ડ'),E('p',{className:'gw'},'નામ લખો, ગમે તો ફોટો મૂકો અને WhatsApp પર મોકલો. નામ અને ફોટો તમારા ફોનમાં જ રહે છે, અમારી પાસે આવતાં નથી.'),E('div',{className:'jf cf'},i('તમારું નામ','n',40,'જેમ કે રમેશભાઈ પટેલ'),i('ગામ, દુકાન કે હોદ્દો (ન લખો તો ચાલે)','v',45,'જેમ કે સાવરકુંડલા')),UT?'':tb,fb,f,c,st,send,E('a',{className:'more wq',href:'https://wa.me/?text='+encodeURIComponent(T),target:'_blank',rel:'noopener'},'મિત્રોને કાર્ડ બનાવવાની લિંક મોકલો')]};
 // ---- "મારા ગામનું રિપોર્ટ કાર્ડ": people answer eight questions about their village and get its mark sheet. The owner's own idea, 28 Dec 2026.
 // The person logs in to see the result; name, number and answers go to the private sheet (tools/login, gam) and the admin app. GAMON=0 hides it; ?gam=1 shows it at any time. [key, question, short name, answers from good to bad]
-const GAMON=0,GPV=/[?&]gam=1\b/.test(location.search),VGQ=[
+const GAMON=1,GPV=/[?&]gam=1\b/.test(location.search),VGQ=[
  ['li','ગામમાં 24 કલાક લાઈટ આવે છે?','લાઈટ',['હા, 24 કલાક','ક્યારેક જાય છે','વારંવાર જાય છે']],
  ['pa','પીવાનું પાણી કેટલા દિવસે આવે છે?','પીવાનું પાણી',['રોજ આવે છે','એકાંતરે','મોડું કે નહીં']],
  ['ra','ગામનો રસ્તો કેવો છે?','રસ્તો',['સારો છે','થોડા ખાડા છે','ખાડા જ ખાડા']],
