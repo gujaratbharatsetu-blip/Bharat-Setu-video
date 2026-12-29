@@ -2,4 +2,5 @@
 - YouTube Short: https://youtube.com/shorts/wAOwlmaI91o (uploaded by the user, 29 Dec 2026, Public). Filled in YouTube Studio: cover, playlists Rajkot News and Gujarat and India News, 15 tags, location Upleta, recording date 29 Dec 2026, language Gujarati, paid promotion No, AI use No, related video = the long video.
 - Instagram reel: https://www.instagram.com/reel/DhiSf2-RV5k/ (uploaded by the user, 29 Dec 2026). Caption right, location Upleta added by Claude; the designed cover was not on it when checked (the grid showed a video frame).
 - WhatsApp plate and message given to the user, 29 Dec 2026.
-- Facebook page reel and X post: text shown to the user, waiting for his OK.
+- Facebook page reel: https://www.facebook.com/reel/1173766145373379 (post id 1491212284078659_122114699541574143, short 9:16 video; cover and location Upleta set through Chrome, Edit reel).
+- X: posted through Buffer with the user's OK, Buffer post id 6b33c74b8c7ad6599fcaa516.
