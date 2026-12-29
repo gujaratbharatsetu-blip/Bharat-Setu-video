@@ -661,3 +661,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/photos/kutch_seva_sathi/`: pa = speech in the Kutch district Congress office, pb and pc = flag gathering, flag.mp4 (no sound), bite.mp4 (used 42.4-56.0 s). People are NOT matched to names: label nobody
 - `assets/people/kutch_congress_neta_seva_sathi_cutout.png`: speaker in the office, name not confirmed, this story only
 - `tools/kutch_seva_sathi/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clips at 30 fps, photos as pa/pb/pc.jpg, gv.jpg = assets/places/gandhinagar/swarnim_sankul_1.jpg. Reusable in `sc.py`: proverb that flips, founding-date pair, 30+ years counter to election card, two guide cards, swinging broom
+
+## Amreli Congress 142nd foundation day, 28 Dec 2026, no reporter name (desk)
+- `videos/2026-12-28-amreli-congress-sthapana/`: long 16:9 (111.6 s), Short 14.0 s, Instagram 14.3 s, thumbnail, covers, WhatsApp plate, links.md
+- `assets/photos/amreli_congress_sthapana/`: 6 own photos (p1-p6) and 4 own clips; Amreli Congress office inside, reuse
+- `assets/people/amreli_congress_nara_karyakar_cutout.png`: worker with raised fist, name not confirmed, this story only
+- `tools/amreli_congress_sthapana/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: copy p1-p6.jpg here, voice.wav by tools/voice_clean.sh, clips at 30 fps (bhashan=vb, vande_mataram=vg, nara_1=vn, nara_2=vr), long mp4 copied here for short.py. Reusable in `sc.py`: assembly chairs that pop in and slide away, proverb pair, government report card. Amreli map pin (681,746)
