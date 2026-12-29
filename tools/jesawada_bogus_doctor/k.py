@@ -10,9 +10,12 @@ import repcard
 V=False;T=Theme(V,"જેસાવાડા, જિ. દાહોદ");W,H=T.W,T.H;C=T.card
 
 AL,IN=11.62,4.3
-PC=[("voice",12.05,118.02,.06)]
-END=PC[0][2]-PC[0][1]+PC[0][3];TOT=AL+IN+END+5.3
-def v(x): return x-12.05
+# the new law and police part (voice2.wav) replaces voice.wav 97.98-115.2; its times are written as 1000+t
+PC=[("voice",12.05,97.95,.1),("voice2",0,46.88,.12),("voice",115.18,118.02,.06)]
+OF=[];_x=0
+for p in PC: OF.append(_x);_x+=p[2]-p[1]+p[3]
+END=_x;TOT=AL+IN+END+5.3
+def v(x): return OF[1]+x-1000 if x>=1000 else OF[2]+x-115.18 if x>=115 else x-12.05
 class Clip:
     def __init__(s,n): s.p,s.i,s.c=f"v{n}.mp4",-1,None
     def at(s,t):
@@ -44,13 +47,13 @@ KV(31.5,32.8,"એસ.ઓ.જી.ની રેઈડ",[("પોલીસના ",
 KV(51.95,55.3,"₹9,776નો મુદ્દામાલ",[("દવાઓ અને સાધનો ",0),("કબજે",1)])
 KV(63.7,64.8,"સવાલ સરકારને!",[("આરોગ્ય ખાતું ",0),("જવાબ આપે",1)]);KV(65.2,66.5,"ભરબજારે ક્લિનિક!",[("કોઈને ",0),("દેખાયું નહીં?",1)])
 KV(72.8,74.2,"પહેલો કિસ્સો નથી!",[("આંકડા ",0),("જુઓ",1)]);KV(74.45,76.1,"સરકારે જ કહ્યું!",[("વિધાનસભામાં ",0),("આપેલા આંકડા",1)])
-KV(84.7,85.5,"હવે પેલો જવાબ!",[("ધ્યાનથી ",0),("સાંભળજો",1)]);KV(112.95,114.15,"તમે શું કહો છો?",[("પાંચસો રૂપિયા ",0),("પૂરતા છે?",1)]);KV(114.42,115.2,"કોમેન્ટમાં લખજો",[("તમારો ",0),("જવાબ",1)])
+KV(84.7,85.5,"હવે પેલો જવાબ!",[("ધ્યાનથી ",0),("સાંભળજો",1)]);KV(1044.6,1045.85,"તમે શું કહો છો?",[("કડક કલમ ",0),("લાગવી જોઈએ?",1)]);KV(1045.95,1046.8,"કોમેન્ટમાં લખજો",[("તમારો ",0),("જવાબ",1)])
 S_=[]
 def g(k,a,b,*x): return (k,0,1,v(a),v(b),x)
 def c_(k,s0,sp,a,b,z=F_): return (k,s0,sp,v(a),v(b),z)
 SC_=[g("MAP",12.05,14.6),c_("cl",2.2,.75,14.6,17.2,None),g("STEP",17.2,19.75,17.2,18.38,19.12),g("DEG",19.75,23.2,22.0),g("TEAM",23.2,31.42,24.4,26.75,29.0,30.4),c_("sog",12.0,1,31.42,32.9),c_("sog",6.0,.65,32.9,34.8,(1.1,.42,.5)),c_("cl",3.9,.8,34.8,36.75,None),
 g("CHECK",36.75,41.55,37.15,38.2,38.95,40.2),g("SONG",41.55,46.6,44.2),g("MOFF",46.6,48.95),g("ITEM",48.95,51.75,49.0,49.7,50.28,51.16),c_("sog",2.7,.7,51.75,55.4),g("PROV",55.4,63.45,57.75,59.45,60.8,61.75),("meet",0,1,v(63.45),v(65.05),(1.0,.5,.4)),c_("cl",1.2,.8,65.05,66.72,None),g("SEEN",66.72,70.4,68.5),g("EYE",70.4,72.75),
-("sw",0,1,v(72.75),v(76.2),(1.02,.5,.42)),g("STAT",76.2,84.35,81.78),c_("sog",9.0,1,84.35,85.7),g("LAW",85.7,89.0),g("ASKF",89.0,92.0,90.85),g("FIVE",92.0,95.25),g("SCALE",95.25,97.95),g("BNS",97.95,106.2,101.2,102.95,105.0),g("MIN",106.2,110.95,108.65),g("SICK",110.95,112.95),c_("cl",1.2,.8,112.95,115.22,None),c_("sog",16.5,1,115.22,118.02+.09)]
+("sw",0,1,v(72.75),v(76.2),(1.02,.5,.42)),g("STAT",76.2,84.35,81.78),c_("sog",9.0,1,84.35,85.7),g("LAW",85.7,89.0),g("ASKF",89.0,92.0,90.85),g("FIVE",92.0,95.25),g("SCALE",95.25,98.05),g("BNS2",1000,1009.7,1003.3,1004.7,1006.75,1008.55),g("DP",1009.7,1016.55,1011.8,1013.6,1015.3),g("COMP",1016.55,1024.8,1019.0,1022.55),g("TIGER",1024.8,1027.25,1025.9),g("NMC",1027.25,1032.6,1028.9,1030.3,1031.8),g("CPL",1032.6,1038.5,1032.62,1035.75,1036.2,1037.5),g("ANS",1038.5,1044.6,1041.85,1042.9),c_("cl",1.2,.8,1044.6,115.13,None),c_("sog",16.5,1,115.13,118.02+.09)]
 SC=SC_
 def clinic(f,u,D):
     h=538;y0=60+30*u/D;p=f[int(y0):int(y0)+h];p=cv2.resize(p,(960,1080),interpolation=cv2.INTER_CUBIC);p=cv2.addWeighted(p,1.4,cv2.GaussianBlur(p,(0,0),2.5),-.4,0)
@@ -61,12 +64,12 @@ def raw(s,t):
     if k=="CERT": return SH.degree(u,.75,1)
     if k not in CL:
         if k=="MAP": return ms.frame(t,s[3],s[4])
-        q=[v(x)-s[3] for x in s[5]];return dict(STEP=lambda:SH.steps(u,q),DEG=lambda:SH.degree(u,*q),TEAM=lambda:SH.team(u,q),CHECK=lambda:SH.check(u,*q),SONG=lambda:SH.song(u,*q),ITEM=lambda:SH.items(u,q),PROV=lambda:SH.prov(u,*q),SEEN=lambda:SH.seen(u,*q),EYE=lambda:SH.eye(u),STAT=lambda:SH.stat(u,*q),LAW=lambda:SH.law(u),ASKF=lambda:SH.ask(u,*q),FIVE=lambda:SH.five(u),SCALE=lambda:SH.scale(u),BNS=lambda:SH.bns(u,q),MIN=lambda:SH.mini(u,q[0],D),MOFF=lambda:SH.moff(u),SICK=lambda:SH.sick(u))[k]()
+        q=[v(x)-s[3] for x in s[5]];return dict(STEP=lambda:SH.steps(u,q),DEG=lambda:SH.degree(u,*q),TEAM=lambda:SH.team(u,q),CHECK=lambda:SH.check(u,*q),SONG=lambda:SH.song(u,*q),ITEM=lambda:SH.items(u,q),PROV=lambda:SH.prov(u,*q),SEEN=lambda:SH.seen(u,*q),EYE=lambda:SH.eye(u),STAT=lambda:SH.stat(u,*q),LAW=lambda:SH.law(u),ASKF=lambda:SH.ask(u,*q),FIVE=lambda:SH.five(u),SCALE=lambda:SH.scale(u),BNS2=lambda:SH.bail_(u,q[:3],q[3]),DP=lambda:SH.dp(u,*q,D),COMP=lambda:SH.comp(u,*q),TIGER=lambda:SH.tiger(u,*q),NMC=lambda:SH.nmc(u,*q),CPL=lambda:SH.comp2(u,q[:3],q[3]),ANS=lambda:SH.ans(u,*q,D),MOFF=lambda:SH.moff(u),SICK=lambda:SH.sick(u))[k]()
     f=CL[k].at(s[1]+u*s[2])
     if k=="cl": q=clinic(f,u,D)
     else: z,cx,cy=s[5];q=T.fit(f,cx,cy,z*(1+.05*u/D),0)
     return mutef(q) if s in SA else q
-RT=v(115.25);RP=np.array(repcard.rep());GF={"STEP","DEG","TEAM","CHECK","SONG","ITEM","PROV","SEEN","EYE","LAW","ASKF","FIVE","SCALE","BNS","SICK","MOFF"}
+RT=v(115.2);RP=np.array(repcard.rep());GF={"STEP","DEG","TEAM","CHECK","SONG","ITEM","PROV","SEEN","EYE","LAW","ASKF","FIVE","SCALE","BNS2","COMP","TIGER","NMC","CPL","MOFF"}
 def wmark(fr,g,b=0):
     P=[(660,24),(1080,96),(660,96),(1080,24)];P=[(40,600)]*4 if b else [(40,700)]*4;k=g%5;x,y=P[int(g//5)%4];T.blit(fr,T.wm,x,y,.8*min(1,k/.4,(5-k)/.4))
 def over(fr,part,t,s):
@@ -113,9 +116,11 @@ O=AL+IN;IR=jb.R+"assets/brand/BharatSetu_RedIntro_16x9.mp4"
 put(vs(0,11.6),0);put(bg(AL),0);put(S["boom"],0)
 for x,_,_ in LA[1:]: put(S["whoosh"],x);put(S["ding"],x+.2,.8)
 put(S["stamp"],4.65,1.4)
-put(load(IR),AL);put(vs(PC[0][1],PC[0][2]),O);put(bg(TOT-O),O);put(load(jb.R+"assets/brand/closing_voice.wav"),O+END,1.9);put(S["ding"],O+END+1.2,.6)
+put(load(IR),AL);v2=load('voice2.wav')
+for p,o in zip(PC,OF): put(fade((vo if p[0]=='voice' else v2)[int(p[1]*SR):int(p[2]*SR)]),O+o)
+put(bg(TOT-O),O);put(load(jb.R+"assets/brand/closing_voice.wav"),O+END,1.9);put(S["ding"],O+END+1.2,.6)
 for a,_,_ in L: put(S["whoosh"],O+a,.7);put(S["ding"],O+a+.25,.6)
-for x,n in [(17.2,"ding"),(18.38,"ding"),(19.12,"ding"),(19.75,"whoosh"),(22.0,"stamp"),(23.2,"whoosh"),(24.4,"ding"),(26.75,"ding"),(29.0,"ding"),(30.4,"whoosh"),(36.75,"whoosh"),(37.15,"stamp"),(38.2,"stamp"),(38.95,"whoosh"),(40.2,"boing"),(46.65,"whoosh"),(99.3,"stamp"),(49.0,"ding"),(49.7,"ding"),(50.28,"ding"),(51.16,"ding"),(55.4,"whoosh"),(57.75,"boing"),(59.45,"whoosh"),(60.8,"ding"),(61.75,"boing"),(66.72,"ding"),(68.5,"stamp"),(70.4,"whoosh"),(78.1,"whoosh"),(79.7,"ding"),(81.78,"stamp"),(85.7,"whoosh"),(86.2,"stamp"),(89.0,"whoosh"),(90.85,"boing"),(92.65,"boom"),(92.65,"stamp"),(95.6,"whoosh"),(97.95,"whoosh"),(101.2,"ding"),(102.95,"ding"),(105.0,"ding"),(106.2,"whoosh"),(108.65,"whoosh"),(110.1,"stamp"),(110.95,"whoosh"),(111.75,"stamp"),(115.25,"whoosh")]+[(41.6+.55*i,"kick") for i in range(9)]: put(S[n],O+v(x),.9)
+for x,n in [(17.2,"ding"),(18.38,"ding"),(19.12,"ding"),(19.75,"whoosh"),(22.0,"stamp"),(23.2,"whoosh"),(24.4,"ding"),(26.75,"ding"),(29.0,"ding"),(30.4,"whoosh"),(36.75,"whoosh"),(37.15,"stamp"),(38.2,"stamp"),(38.95,"whoosh"),(40.2,"boing"),(46.65,"whoosh"),(49.0,"ding"),(49.7,"ding"),(50.28,"ding"),(51.16,"ding"),(55.4,"whoosh"),(57.75,"boing"),(59.45,"whoosh"),(60.8,"ding"),(61.75,"boing"),(66.72,"ding"),(68.5,"stamp"),(70.4,"whoosh"),(78.1,"whoosh"),(79.7,"ding"),(81.78,"stamp"),(85.7,"whoosh"),(86.2,"stamp"),(89.0,"whoosh"),(90.85,"boing"),(92.65,"boom"),(92.65,"stamp"),(95.6,"whoosh"),(1003.3,"ding"),(1004.7,"ding"),(1006.75,"ding"),(1008.55,"stamp"),(1009.7,"whoosh"),(1011.8,"ding"),(1013.6,"whoosh"),(1015.3,"stamp"),(1016.55,"whoosh"),(1019.0,"stamp"),(1022.55,"whoosh"),(1024.8,"whoosh"),(1025.9,"boing"),(1027.25,"whoosh"),(1028.9,"ding"),(1030.3,"stamp"),(1031.8,"ding"),(1032.6,"whoosh"),(1035.75,"ding"),(1036.2,"ding"),(1037.5,"stamp"),(1038.5,"boom"),(1041.85,"stamp"),(1042.9,"whoosh"),(1043.6,"stamp"),(115.2,"whoosh")]+[(41.6+.55*i,"kick") for i in range(9)]: put(S[n],O+v(x),.9)
 subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ac","2","-ar",str(SR),"-i","-","-af","alimiter=limit=0.85:level=0","mix_169.wav"],input=M.tobytes())
 import os
 if os.environ.get("AUDIO"): sys.exit()
