@@ -3,5 +3,6 @@
 - YouTube Short: https://youtube.com/shorts/ocfNJ9080QQ (Public; ટૅગ્સ, લોકેશન, તારીખ, Paid No, AI No, Related video = લોંગ, પ્લેલિસ્ટ "સુરત સમાચાર | Surat News" નવું બનાવ્યું; લોંગ વીડિયો પણ તેમાં ઉમેર્યો)
 - Instagram: https://www.instagram.com/reel/Dhh4oUFxCDM/ (કૅપ્શન અને કવર બરાબર; લોકેશન Mota Varachha, Surat ઉમેર્યું)
 - WhatsApp પ્લેટ: આપી દીધી
-- Facebook (Instagram વાળો 9:16 વીડિયો): તેમની હા બાકી
-- X: લખાણ પર તેમની OK બાકી
+- Facebook પેજ: રીલ મૂકી (post id 1491212284078659_122114605359574143), તેમની OK સાથે
+- X: વીડિયો સાથે પોસ્ટ થઈ (Buffer post 6b338f8fe37a0bfc402b8dcb), તેમની OK સાથે
+- બાકી: YouTube Short નું કવર તેમણે જાતે મૂકવાનું; ભાગ 2 માટે મૂળ વાયરલ રીલ અને FIR/કલમોની વિગત
