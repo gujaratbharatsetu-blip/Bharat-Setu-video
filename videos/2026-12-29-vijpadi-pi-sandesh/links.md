@@ -6,4 +6,5 @@
 - WhatsApp plate and message with the YouTube link: given
 - Facebook page reel: published 29 Dec 2026 through Windsor, post id 1491212284078659_122114623089574143 (the Instagram video and caption)
 - X: posted 29 Dec 2026 after his OK, Buffer post 6b33a15d08b98c8bb3fa58ff, with the Instagram 9:16 video
-- Nothing left open. Facebook reel's location and cover not set (not offered through the connector)
+- Facebook reel (https://www.facebook.com/reel/29660485550310155): location Vijapadi and the cover set by Claude in Chrome. How: reel > ... > Edit reel > Location; Thumbnail > 'Choose a thumbnail' opens a dialog whose own file input takes the cover image (file_upload), then Save
+- Nothing left open
