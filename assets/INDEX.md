@@ -714,3 +714,8 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 ## Upleta KING film protest, 29 Dec 2026
 - `assets/people/rameshbhai_ramchandani_vhp_upleta_cutout.png`: Rameshbhai Ramchandani, vice-president VHP Upleta, cut out of the bite clip
 - `tools/upleta_king/` (builder k.py, short.py, thumb.py, voice.mp3, the reporter's clips), `videos/2026-12-29-upleta-king/`, reporter Nayan Ravrani
+
+## Gir Gadhada liquor car (Jhankhiya checkpost), 29 Dec 2026
+- `assets/people/harsh_sanghavi_mic_speech_1.jpg`, `harsh_sanghavi_mic_speech_2.jpg`, `harsh_sanghavi_topi_wide.jpg`, `harsh_sanghavi_topi_portrait.jpg`: four photos sent by the owner for the Harsh Sanghavi (home department) question in liquor and crime stories; use these new ones first, then the older portrait
+- `assets/places/gujarat/court_building_lawn_from_owner.jpg`: large court building with lawn and flag, sent by the owner for the part where law sections are spoken; reuse in any crime or law story, label "પ્રતીકાત્મક તસવીર"
+- Owner's rule (29 Dec 2026): while sections and punishments are spoken, show a court photo full screen with a medium-size card, never a screen of numbers only
