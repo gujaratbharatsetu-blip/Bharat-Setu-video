@@ -1,0 +1,1 @@
+Weekly long video "આ અઠવાડિયાના ટોપ સમાચાર" (made 26-27 Dec 2026 from finished stories, no new voice): build.py is the main script, cut.py/tr*.py find the cuts, thumb.py the thumbnail. mus.py, q7.py, q8.py: music and first samples of the quiz "ગામડાંની ગુગલી". The other scripts are trials. Input videos come from videos/ on main.
