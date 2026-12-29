@@ -10,3 +10,7 @@ Reporter as in the source: રિપોર્ટર રસીદ સુમરા
 - May 2026 Jafrabad coast: SMC raid, 6,859 bottles, Rs 33.89 lakh total, 4 held, 11 fled: Sandesh
 - Gujarat Prohibition Act s.65: up to 10 years and Rs 5 lakh (minimum first-offence fine differs between sources, not used)
 - Not found: this year's seizure figure from the 17 points
+## Other platforms (29 Dec 2026)
+- Facebook page reel: post id 1491212284078659_122114643669574143, video id 4494693250796596 (location Jafarabad, Gujarat; cover = Facebook's own frame, the custom cover was not uploaded)
+- X: Buffer post 6b33b3418c7ad6599fc19848
+- Instagram location: Jafrabad. YouTube: all details filled on long and Short (end screen from 1:35, Amreli News card at 1:00, Short cover and related video)
