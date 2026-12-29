@@ -695,3 +695,8 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/places/amreli/savarkundla_rural_police_station.jpg`, `savarkundla_town_police_station.jpg`: from the owner, reuse for Savarkundla stories
 - `assets/people/vijpadi_pi_chaudhary_with_accused_cutout.png`: PI Jayesh Chaudhary (Savarkundla Rural) with the two accused, cut from the clip; this case only. Not the same person as jayesh_chaudhary_dhoraji_cutout.png
 - `tools/vijpadi_pi_sandesh/`: `k.py 169`, `short.py yt|ig`, `thumb.py`; `voice.mp3` + `voice2.mp3` (reuse, do not regenerate). Reusable: `panel()` in k.py (title bar with rows appearing one by one), `foot()` (vertical phone clip in a 16:9 frame). Vijpadi map pin (733,823)
+
+## Vadhera (Jafrabad) seaweed farming, GHCL Foundation, 29 Dec 2026, news desk
+- `videos/2026-12-29-vadhera-shevad-kheti/` (વઢેરા, જાફરાબાદ: દરિયાઈ શેવાળની ખેતી, 8 પરિવાર; 16:9 124 s, Short, Instagram, thumbnail, covers, WhatsApp plate, script.md)
+- `assets/photos/vadhera_seaweed/`: h,i (group photos on the beach with bamboo rafts), j (tying seaweed), k (raft with seaweed in water), l (raft at sea), fisherman_cutout.png
+- `tools/vadhera_seaweed/`: build.py, short.py, thumb.py, voice.mp3, raw clips (A,B,C vertical; d,e training hall; f,g beach)
