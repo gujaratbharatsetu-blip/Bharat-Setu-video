@@ -12,7 +12,7 @@ A part of the roof of the under-construction Shri Krishna Museum in Dwarka, Guja
 Tags: Dwarka, Dwarka News, દ્વારકા, દ્વારકા સમાચાર, Devbhumi Dwarka, દેવભૂમિ દ્વારકા, Dwarka Museum, Krishna Museum Dwarka, Dwarka Museum Roof Collapse, શ્રીકૃષ્ણ મ્યુઝિયમ, Pal Ambaliya, પાલ આંબલિયા, Kamalam, Gujarat Congress, Gujarat Politics, Gujarat News, Gujarati News, ગુજરાતી સમાચાર, Bharat Setu News, ભારત સેતુ ન્યૂઝ
 # Short
 Title: છત પડી ત્યારે અંદર શું ચાલતું હતું? દ્વારકા | Dwarka Museum Roof #Shorts
-Description: પૂરો અહેવાલ 👉 (long link) + 2 lines + અહેવાલ: ભારત સેતુ ન્યુઝ ડેસ્ક
+Description: પૂરો અહેવાલ 👉 https://youtu.be/hd3cvZPfIGM + 2 lines + અહેવાલ: ભારત સેતુ ન્યુઝ ડેસ્ક
 # Instagram and Facebook
 93 કરોડની છત, રિબિન કપાય એ પહેલાં જ પડી ગઈ! 🏛️
 દ્વારકામાં બની રહેલા શ્રીકૃષ્ણ મ્યુઝિયમની છતનો એક ભાગ લોકાર્પણ પહેલાં જ ધરાશાયી. કોંગ્રેસ નેતા પાલ આંબલિયાનો સવાલ: કમલમની છત કેમ નથી પડતી? પણ છત પડી ત્યારે અંદર ચાલતું શું હતું?

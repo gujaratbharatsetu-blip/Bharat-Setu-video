@@ -1,6 +1,7 @@
 # Dwarka Shri Krishna Museum roof, 29 Dec 2026, no reporter named: ભારત સેતુ ન્યુઝ ડેસ્ક
-- Status: script OK'd by the owner (highlight 1, Kamalam line added), all files made. Nothing uploaded yet
-- YouTube long: / Short: / Instagram: / Facebook: / X:
+- Status: script OK'd by the owner (highlight 1, Kamalam line added), all files made. Upload in progress
+- YouTube long: https://youtu.be/hd3cvZPfIGM (Public, uploaded by the owner, 29 Dec 2026; tags, playlist, date, location Dwarka, end screen and card at 1:37 added; paid promotion No, AI use Yes because of the 3D scenes)
+- Short: / Instagram: / Facebook: / X:
 ## Facts (checked on the web 29 Dec 2026)
 - 28 Dec 2026, about 6:30 am: part of the atrium roof truss fell; about 98% complete; about Rs 92.70 crore; nobody there, no injuries (Times Now Hindi, Inshorts, NewsBytes)
 - Reported to have fallen during a load-bearing test (Times Now Hindi, VTV). Cause not announced. Team from Gandhinagar on the way; museum director and experts due 29 Dec (VTV)
