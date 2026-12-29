@@ -676,3 +676,6 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - Amreli Congress foundation day: all links (YouTube, Short, Instagram, Facebook, X) in `videos/2026-12-28-amreli-congress-sthapana/links.md`, 29 Dec 2026, ALL DONE
 - `assets/people/sj_rana_pi_sog_dahod.jpg`, `sj_rana_pi_sog_dahod_cutout.png`: PI S.J. Rana, SOG Dahod (named by the owner), 29 Dec 2026. `assets/places/dahod/jesawada_police_station_board.jpg`: Jesawada police station board
 - Jesawada builder also needs voice2.wav (voice2.mp3 by voice_clean.sh) and jps.jpg (police station board). More reusable scenes in `sc.py`: two police forces compared, tiger in a paper cage, NMC Act book, complaint to court steps, PI and minister question
+
+## assets/app (28 Dec 2026)
+Samples and pictures of the app: announcement post (not approved), New Year card, install steps, 3D સેતુ, village report card, reference IDs, admin. Names and numbers in them are invented. See tools/APP_NOTES.md.

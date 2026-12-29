@@ -1,0 +1,12 @@
+const fs=require('fs'),cr=require('crypto');
+const mk=(rows)=>({rows,getDataRange(){return{getDisplayValues:()=>rows.map(r=>r.map(String)),getValues:()=>rows.map(r=>r.slice())}},getRange(a,b){return{setNumberFormat(){return this},setValues(v){rows[a-1]=v[0]},setValue(){}}},appendRow(r){rows.push(r)},setFrozenRows(){},deleteRow(i){rows.splice(i-1,1)}});
+const T={'લોકો':mk([['n','m','j','c','p'],...[1,2,3,4,5,6].map(i=>['માણસ'+i,'900000000'+i,'x','00000000000'+i,''])]),'લાઈક':mk([['a','b','c','d','e','f','g']])};
+const P={SHEET:'x',SECRET:'s'};
+global.PropertiesService={getScriptProperties:()=>({getProperty:k=>P[k]||null,setProperty(){}})};
+global.Utilities={DigestAlgorithm:{SHA_256:1},computeHmacSha256Signature:(a,k)=>[...cr.createHmac('sha256',k).update(a).digest()],computeDigest:(a,x)=>[...cr.createHash('sha256').update(x).digest()],formatDate:(d,z,f)=>f.includes('HH')?'28-12-2026 05:30':'28-12-2026'};
+global.SpreadsheetApp={openById:()=>({getSheetByName:n=>T[n]||null,insertSheet:n=>T[n]=mk([])})};
+let s=fs.readFileSync('tools/login/Code.gs','utf8').replace("const OWNER = '9326358974'","const OWNER = '9000000001'");
+eval(s+`;const tk=i=>sign('00000000000'+i);const q=(i,o)=>{try{return JSON.stringify(A.gam(Object.assign({t:tk(i),v:'ડુંગર',d:'અમરેલી',k:'રાજુલા',g:[1,2,2,1,2,1,0],m:3,x:'=પુલ <b>'},o)))}catch(e){return 'ERR '+(e.message||e)}};
+for(let i=1;i<6;i++)console.log(q(i));console.log(q(6,{v:'રાજુલા',g:[0,0,0,0,0,0,0],m:10}));console.log(q(2,{g:[-1,0,0,-1,0,0,0],m:9}));
+console.log(q(1,{m:11}),q(1,{g:[1]}),q(1,{v:''}),q(1,{g:Array(7).fill(-1)}),q(1,{t:'zz'}),q(1,{m:'3'}));
+console.log(T['ગામ'].rows.length,JSON.stringify(T['ગામ'].rows[1]));const z=A.adm({t:asign('000000000001')});console.log(JSON.stringify(z.gam).slice(0,260),z.gam.r[0].length);A.del({t:tk(3)});console.log(T['ગામ'].rows.length,T['લોકો'].rows.length);`);
