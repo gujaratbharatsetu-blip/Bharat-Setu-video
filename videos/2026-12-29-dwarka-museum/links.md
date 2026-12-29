@@ -1,0 +1,12 @@
+# Dwarka Shri Krishna Museum roof, 29 Dec 2026, no reporter named: ભારત સેતુ ન્યુઝ ડેસ્ક
+- Status: script OK'd by the owner (highlight 1, Kamalam line added), all files made. Nothing uploaded yet
+- YouTube long: / Short: / Instagram: / Facebook: / X:
+## Facts (checked on the web 29 Dec 2026)
+- 28 Dec 2026, about 6:30 am: part of the atrium roof truss fell; about 98% complete; about Rs 92.70 crore; nobody there, no injuries (Times Now Hindi, Inshorts, NewsBytes)
+- Reported to have fallen during a load-bearing test (Times Now Hindi, VTV). Cause not announced. Team from Gandhinagar on the way; museum director and experts due 29 Dec (VTV)
+- 40-60% corruption, gaushala land, no culprit from past committees: Pal Ambaliya's claims only. His exact post is not confirmed: "કોંગ્રેસ નેતા"
+- BJP reply not found by 29 Dec. The contractor's name is in one report only and is not used
+- Left out: cow curse / Dwarkadhish angry lines
+- The collapse scenes are symbolic 3D, labelled on screen. Another journalist's photo (@kinjal journalist) was NOT used or saved
+## For part 2
+- Findings of the inquiry, BJP or government reply, own footage of the fallen roof

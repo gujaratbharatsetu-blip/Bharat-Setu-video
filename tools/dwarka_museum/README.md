@@ -1,0 +1,2 @@
+Dwarka museum: `python3 r3.py v ext|fall|load|top <sec>` renders the 3D (saved in assets/photos/dwarka_museum), `k.py 169` long, `short.py yt|ig`, `thumb.py`. voice.mp3: reuse, do not regenerate.
+Before running: link /home/claude/repo to the repo, voice.wav by tools/voice_clean.sh, speaker clip at 30 fps as vpal.mp4, the four 3D clips here, kamal_front/kamal_close/temple/sankul.jpg from assets/places, long mp4 here for short.py. The 3D building is reusable for any public building roof story.

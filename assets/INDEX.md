@@ -679,3 +679,9 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 
 ## assets/app (28 Dec 2026)
 Samples and pictures of the app: announcement post (not approved), New Year card, install steps, 3D સેતુ, village report card, reference IDs, admin. Names and numbers in them are invented. See tools/APP_NOTES.md.
+
+## Dwarka museum roof, 29 Dec 2026
+- `assets/people/pal_ambaliya_congress_cutout.png`: Pal Ambaliya, Congress leader, from his own statement clip; reuse
+- `assets/places/dwarka/bjp_dwarkesh_kamalam_front.jpg`, `_close.jpg`: BJP district office Shri Dwarkesh Kamalam, given by the user
+- `assets/photos/dwarka_museum/`: statement clip and four symbolic 3D clips (building, roof falling inside, load test, roof from above), 1920x1080
+- `tools/dwarka_museum/`: builder and voice.mp3, see README; finished files in `videos/2026-12-29-dwarka-museum/`
