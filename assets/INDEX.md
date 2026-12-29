@@ -704,3 +704,9 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 ## Bhavnagar (Kaliyabid) rent-car extortion, 29 Dec 2026
 - `assets/photos/bhavnagar_khandani/*.mp4` (from user): 7 hospital clips of the injured Jigar Siddhpura, incl. his statement (1000315668)
 - `assets/people/jigar_siddhpura_bhavnagar_round.png`: round portrait from his statement clip
+## Gir Gadhada lion cubs case, part 3 (bail rejected), 29 Dec 2026
+- `videos/2026-12-29-girgadhada-sinhbal-bhag3/`: 16:9 (143 s), 12 s Short and Instagram, thumbnail, cover, WhatsApp plate, links.md (facts)
+- `tools/girgadhada_jamin/`: builder (`k.py`, `short.py yt|ig`, `thumb.py`, graphics in `gs.py`: order with stamp, timeline, duha card, minister question card); `pfit()` puts an upright clip on 16:9
+- `assets/people/arjun_modhwadia_van_mantri.png`: Arjun Modhwadia, forest minister (from owner); `danabhai_ratadiya_chairman_portrait.jpg`: Danabhai Ratadiya, accused, chairman of the Social Justice Committee (from owner)
+- `assets/places/gir_somnath/girgadhada_nyaymandir_court.jpg`, `girgadhada_court_board.jpg`, `taluka_seva_sadan_girgadhada.jpg`: Gir Gadhada court building, court board, Taluka Seva Sadan (from owner)
+- `assets/photos/girgadhada_sinhbal_bhag3/`: court arch clip, viral lion cubs clip (own footage from owner)
