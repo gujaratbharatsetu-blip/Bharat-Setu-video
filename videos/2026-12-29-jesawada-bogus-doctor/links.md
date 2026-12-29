@@ -1,5 +1,6 @@
 # Jesawada (Garbada, Dahod) bogus doctor, 29 Dec 2026, reporter કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
-- Status: all files ready, long video given first. Nothing uploaded yet. Long video REPLACED on 29 Dec 2026 (157.1 s) after the owner pointed out the NMC Act; the first 127 s version must not be used
+- YouTube long: https://youtu.be/ezt5YF91N0c (Public, uploaded by the owner, 29 Dec 2026; description corrected, tags, playlist, location Jesawada, date 28 Dec, end screen, card at 2:15 added; paid promotion No, AI use No)
+- Status: all files ready, long video given first. Long video REPLACED on 29 Dec 2026 (157.1 s) after the owner pointed out the NMC Act; the first 127 s version must not be used
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so
 ## Facts
 - Dahod SOG press note 28/12/2026. Accused Kalidas Manindranath Haldar: accused, not convicted. Seized Rs 9,776. BNS 125; Gujarat Medical Practitioners Act 1963 s.30, 33

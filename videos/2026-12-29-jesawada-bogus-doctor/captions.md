@@ -17,7 +17,7 @@ Tags: Jesawada, Jesawada news, જેસાવાડા, Dahod news, દાહ�
 # YouTube Short
 Title: ડિગ્રી વગરનો ડોક્ટર! દંડ કેટલો? જેસાવાડા, દાહોદ | Fake Doctor Dahod #Shorts
 Description:
-પૂરો અહેવાલ 👉 <long link>
+પૂરો અહેવાલ 👉 https://youtu.be/ezt5YF91N0c
 પાંચ હજાર? પચાસ હજાર? તમારો અંદાજ કોમેન્ટમાં લખો!
 A man accused of treating patients without a degree was caught in Jesawada, Dahod. Guess the fine!
 અહેવાલ: કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
