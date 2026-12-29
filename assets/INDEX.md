@@ -688,3 +688,10 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 
 - surat_reel_yuvak_kan_pakad_cutout.png (assets/people): મોટા વરાછા લક્ઝરી કાર રીલ, કાન પકડેલો યુવક, 29 Dec 2026
 - assets/photos/surat_luxury_car_reel/: ઉત્રાણ પોલીસ સ્ટેશન, ગાડીઓ, કાન પકડાવી માફી, 19 મૂળ ક્લિપ (footage/)
+
+## Vijpadi (Savarkundla) part 2: PI's message during reconstruction, 29 Dec 2026, reporter રસીદ સુમરા, અમરેલી જિલ્લા પત્રકાર
+- `videos/2026-12-29-vijpadi-pi-sandesh/`: long 16:9 (150.6 s), Short 17.3 s, Instagram 17.7 s, thumbnail, covers, WhatsApp plate, script.md (facts and sources)
+- `assets/photos/vijpadi_pi_sandesh/vijpadi_reconstruction_pi_viral_video.mp4`: the viral clip the owner sent (360x640)
+- `assets/places/amreli/savarkundla_rural_police_station.jpg`, `savarkundla_town_police_station.jpg`: from the owner, reuse for Savarkundla stories
+- `assets/people/vijpadi_pi_chaudhary_with_accused_cutout.png`: PI Jayesh Chaudhary (Savarkundla Rural) with the two accused, cut from the clip; this case only. Not the same person as jayesh_chaudhary_dhoraji_cutout.png
+- `tools/vijpadi_pi_sandesh/`: `k.py 169`, `short.py yt|ig`, `thumb.py`; `voice.mp3` + `voice2.mp3` (reuse, do not regenerate). Reusable: `panel()` in k.py (title bar with rows appearing one by one), `foot()` (vertical phone clip in a 16:9 frame). Vijpadi map pin (733,823)
