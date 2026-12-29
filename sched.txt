@@ -2,6 +2,7 @@
 1914 vaat1.ts
 1919 vaat2.ts
 1925 a1.ts vaat3.ts
+1934 a1.ts
 1958 vaat4.ts ../../../raw/live-bulletin/promo/bethak/bethak.ts
 2010 q2.ts
 2014 vaat1.ts
