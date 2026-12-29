@@ -21,3 +21,9 @@ Description: પૂરો અહેવાલ 👉 https://youtu.be/hd3cvZPfIGM +
 Dwarka's ₹93 crore Krishna Museum: part of the roof collapsed before inauguration. Full report: link in bio.
 અહેવાલ: ભારત સેતુ ન્યુઝ ડેસ્ક | દૃશ્યો પ્રતીકાત્મક ગ્રાફિક્સ
 #Dwarka #દ્વારકા #KrishnaMuseum #GujaratNews #BharatSetuNews
+# WhatsApp
+93 કરોડની છત, રિબિન કપાય એ પહેલાં જ પડી ગઈ! 🏛️
+દ્વારકાના શ્રીકૃષ્ણ મ્યુઝિયમમાં છત પડી ત્યારે અંદર ચાલતું શું હતું?
+પૂરો અહેવાલ જુઓ 👉 https://youtu.be/hd3cvZPfIGM
+જવાબદાર કોણ? જોઈને કોમેન્ટ કરો અને આગળ મોકલો.
+ભારત સેતુ ન્યૂઝ
