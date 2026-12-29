@@ -48,11 +48,11 @@ def save(name,obs):
         L.append(dict(m=k,r=round(g['r'],2),co=round(g['co'],2),n=len(V),t=len(I),v=put(sw(V)),nn=put((np.clip(sw(Nn),-1,1)*127).astype('i1').reshape(-1,3).repeat(1,0)) if 0 else put(sw(Nn)),c=put((np.sqrt(np.clip(C,0,1))*255).astype('u1')),i=put(I.astype('u4'))))
     man[name]=L;print(name,sum(x['n'] for x in L),flush=True)
     for o in obs:bpy.data.objects.remove(o)
-Hh=.026
-save('tH0',head('tiku',mouth=.35,smile=.9,brow=.2,look=(0,0),h=Hh))
+Hh=.021
+save('tH0',head('tiku',mouth=.42,smile=.62,brow=.35,look=(0,0),h=Hh))
 save('tH1',head('tiku',mouth=1.15,smile=-.5,brow=1.6,look=(0,.15),h=Hh))
-save('tH2',head('tiku',mouth=0,smile=-.5,brow=.9,look=(.35,-.1),h=Hh))
-save('bH0',head('bapa',smile=.2,brow=.1,look=(0,0),h=Hh))
+save('tH2',head('tiku',mouth=0,smile=-.22,brow=.9,look=(.35,-.1),h=Hh))
+save('bH0',head('bapa',smile=.35,brow=.3,look=(0,0),h=Hh))
 save('bH1',head('bapa',mouth=.7,smile=-.4,brow=1.4,look=(-.1,.15),h=Hh))
 def B(n,who,l,r,pl,pr,h=.042):
     HP.update({(who,-1):pl,(who,1):pr});save(n,body(who,l,r,h)+legs(who))

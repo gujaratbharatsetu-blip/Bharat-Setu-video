@@ -19,8 +19,18 @@ def sub(a,b,k):return -un(-a,b,k)
 def vn(p,f,s=0):
     x,y,z=p[...,0]*f+s,p[...,1]*f+s*1.7,p[...,2]*f-s
     return (np.sin(x+1.3*np.sin(y*.9))*np.cos(y*1.1+np.sin(z))+np.sin(z*1.2+1.7*np.sin(x*.8)))*.5
+def taubin(v,f,n):
+    import scipy.sparse as sp
+    e=np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]);N=len(v);W=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(N,N)).tocsr();W.data[:]=1;W=sp.diags(1/np.maximum(1,np.asarray(W.sum(1)).ravel()))@W
+    for _ in range(n):
+        v=v+.55*(W@v-v);v=v-.57*(W@v-v)
+    return v
 def mesh(name,d,lo,h,mt,col=None):
-    v,f,n,_=marching_cubes(d,0,spacing=(h,)*3);v=v+A(lo);me=bpy.data.meshes.new(name);me.from_pydata(v.tolist(),[],f[:,::-1].tolist());me.materials.append(mt)
+    v,f,n,_=marching_cubes(d,0,spacing=(h,)*3);v=v+A(lo)
+    if name.endswith('_h'):v=taubin(v,f,14)
+    elif name=='hand':v=taubin(v,f,6)
+    elif name in('jacket','shirt','kurta','legs','hem','collar','col'):v=taubin(v,f,6)
+    me=bpy.data.meshes.new(name);me.from_pydata(v.tolist(),[],f[:,::-1].tolist());me.materials.append(mt)
     me.polygons.foreach_set('use_smooth',np.ones(len(f),bool))
     if col is not None:
         c=np.ones((len(v),4),'f4');c[:,:3]=col(v);at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',c.ravel())
@@ -53,52 +63,46 @@ def head(who,mouth=0.,smile=0.,lid=.0,brow=0.,look=(0,0),h=.022):
     mats();old=who=='bapa';lo=(-1.15,-1.45,-1.75);p=grid(lo,(1.15,1.1,1.25),h);x,y,z=p[...,0],p[...,1],p[...,2];q=p.copy();q[...,0]=np.abs(x)
     W=.86 if old else .9
     d=ell(q,(0,.1,.3),(.76,.84,.82));d=un(d,ell(q,(0,-.2,-.5-.10*mouth),(.44*W+.03,.52,.50)),.45)
-    d=un(d,ell(q,(.40,-.50,-.16+.04*smile),(.20,.17,.17)if old else(.24,.22,.21)),.28)
-    d=un(d,ell(q,(0,-.62,-.86-.17*mouth),(.17,.15,.13)),.25)
+    d=un(d,ell(q,(.40,-.50,-.16+.04*smile),(.23,.20,.20)if old else(.25,.22,.22)),.45)
+    d=un(d,ell(q,(0,-.62,-.86-.17*mouth),(.18,.15,.14)),.38)
     ze=.13
-    d=sub(d,ell(q,(.31,-.86,ze),(.24,.2,.2)),.25)
-    d=un(d,cap(q,(.10,-.76,.40+.05*brow),(.50,-.60,.38+.03*brow),.085,.06),.18)
+    d=sub(d,ell(q,(.31,-.90,ze+.04),(.24,.17,.15)),.36)
+    d=un(d,cap(q,(.20,-.74,.40+.05*brow),(.50,-.60,.38+.03*brow),.075,.055),.24)
     # nose
     nz=.0 if not old else .04
-    n=chain(q,[(0,-.74,.22),(0,-.93-nz,-.02),(0,-1.04-nz,-.20)],[.07,.095,.135],.08);n=un(n,ell(q,(.115,-.92,-.23),(.085,.11,.08)),.09);n=sub(n,ell(q,(.065,-.98,-.325),(.04,.06,.05)),.05);d=un(d,n,.12)
+    n=chain(q,[(0,-.74,.22),(0,-.93-nz,-.02),(0,-1.04-nz,-.20)],[.065,.085,.125],.10);n=un(n,ell(q,(.115,-.92,-.23),(.085,.11,.08)),.09);n=sub(n,ell(q,(.065,-.98,-.325),(.04,.06,.05)),.05);d=un(d,n,.16)
     # ears
     e=ell(q,(.80,.12,.02),(.09,.17,.25));e=sub(e,ell(q,(.88,.03,.04),(.07,.10,.16)),.06);e=un(e,ell(q,(.80,.02,-.19),(.06,.08,.08)),.08);d=un(d,e,.08)
     # neck
     d=un(d,cap(q,(0,.12,-.6),(0,.2,-1.8),.36 if old else .33),.3)
     # lids
     R=.215;ey=(.31,-.60,ze);ball=np.sqrt(((q-A(ey,'f4'))**2).sum(-1))
-    up=lerp(.115 if old else .165,-.02,lid);dn=-.12+.05*max(0,smile)
-    zz=z-ze+.25*(q[...,0]-.31)**2/.2*(1) ; shell=np.abs(ball-(R+.018))-.024
+    up=lerp(.115 if old else .165,-.02,lid);dn=-.165+.05*max(0,smile)
+    zz=z-ze+.25*(q[...,0]-.31)**2/.2*(1) ; shell=np.abs(ball-(R+.016))-.019
     lids=np.maximum(shell,np.minimum(up-zz,zz-dn)) # keep zz>up or zz<dn
     lids=np.maximum(lids,-(0.0)+(y+.52)*1)
-    d=sub(d,ball-(R+.02),.03);d=un(d,lids,.05)
+    d=sub(d,ball-(R+.02),.03);d=un(d,lids,.075)
     # mouth
     mw=.27+.10*smile;mz=-.53-.03*mouth;cx=q[...,0]/mw;cv=.10*smile*cx**2
     d0=d.copy()
     yy=-.80-.0*smile+.22*cx**2*mw/.3*.6
     if mouth>.02:
         zm=(z-cv-mz+.10*mouth);g=((q[...,0]/(mw*1.05))**2+(zm/np.where(zm>0,.115*mouth+.012,.235*mouth+.015))**2)**.5-1;hole=np.maximum(g*(.05+.09*mouth),y+.35)
-        d=sub(d,hole,.05);lip=np.sqrt((np.minimum(g,3)*(.05+.09*mouth))**2+(d0*.85)**2)-.036;lip=np.maximum(lip,y+.3);d=un(d,lip,.07)
+        d=sub(d,hole,.05);lip=np.sqrt(np.maximum(np.minimum(g,3)*(.05+.09*mouth),(q[...,0]-mw*.98)*1.3)**2+(d0*.85)**2)-.036+.022*np.clip(q[...,0]/mw,0,1)**2;lip=np.maximum(lip,y+.3);d=un(d,lip,.06)
     else:
-        u_=np.sqrt(((z-cv-mz-.035)*1)**2+(d0*.8)**2)-.043;l_=np.sqrt(((z-cv-mz+.045))**2+(d0*.8)**2)-.052;L=np.maximum(np.maximum(np.minimum(u_,l_),q[...,0]-mw),y+.3);d=un(d,L,.07)
+        u_=np.sqrt(((z-cv-mz-.035)*1)**2+(d0*.8)**2)-.043*(1-.62*np.minimum(1,cx)**2);l_=np.sqrt(((z-cv-mz+.045))**2+(d0*.8)**2)-.052*(1-.66*np.minimum(1,cx)**2);L=np.maximum(np.maximum(np.minimum(u_,l_),q[...,0]-mw),y+.3);d=un(d,L,.10)
         d=sub(d,np.maximum(np.sqrt((z-cv-mz)**2+(d0-.03)**2)-.018,q[...,0]-mw*1.02),.03)
-    d=sub(d,cap(q,(.20,-.90,-.24),(.36+.05*smile,-.74,-.50),.022),.09 if old else .07)
-    if old:
-        for k in(0,1,2):d=sub(d,cap(q,(0,-.80+.03*k,.56+.09*k),(.36,-.62+.03*k,.60+.09*k),.009),.05)
-        for a in(-.10,.0,.10):d=sub(d,cap(q,(.545,-.52,ze+a*.6),(.66,-.36,ze+a*1.5),.008),.04)
-        d=sub(d,cap(q,(.20,-.80,-.04),(.42,-.70,-.10),.014),.06)
-        d=sub(d,ell(q,(.52,-.42,-.42),(.14,.14,.2)),.22)
-    base=A((.40,.185,.085) if old else (.52,.27,.135));red=A((.50,.13,.07) if old else (.62,.19,.10))
+    base=A((.50,.25,.125) if old else (.60,.33,.175));red=A((.60,.21,.12) if old else (.70,.25,.15))
     def col(v):
         ax=np.abs(v[:,0]);g=lambda c,s:np.exp(-(((np.stack([ax,v[:,1],v[:,2]],-1)-A(c))/s)**2).sum(-1))
-        t=.75*g((.42,-.62,-.18),.22)+.6*g((0,-1.05,-.2),.16)+.6*g((.85,.1,0),.2);c=base*(1-t[:,None])+red*t[:,None]
+        t=.38*g((.42,-.62,-.18),.30)+.18*g((0,-1.05,-.2),.20)+.35*g((.85,.1,0),.25);c=base*(1-t[:,None])+red*t[:,None]
         l=np.exp(-(((ax/(mw*1.02))**12)))*np.exp(-((v[:,2]-.10*smile*(ax/mw)**2-mz+.08*mouth)/(.075+.16*mouth))**4)*sm(-v[:,1],.58,.70)*(v[:,1]>-1.0);lc=A((.36,.10,.075)if old else(.52,.14,.10));c=c*(1-.8*l[:,None])+lc*.8*l[:,None]
         from scipy.ndimage import map_coordinates as mc0
         dv_=mc0(d0,((v-A(lo))/h).T,order=1);ins=(dv_<-.05)*(v[:,1]<-.2)*(np.abs(v[:,2]-mz+.1*mouth)<.2*mouth+.02)*(ax<mw)*(mouth>.02);c[ins>0]=(.10,.015,.012)
         if not old:
-            st=sm(-v[:,2],.28,.5)*sm(-v[:,1],-.12,.15)*(1-l)*.42;c=c*(1-st[:,None])+A((.10,.065,.05))*st[:,None]
+            st=sm(-v[:,2],.28,.5)*sm(-v[:,1],-.12,.15)*(1-l)*.0;c=c*(1-st[:,None])+A((.10,.065,.05))*st[:,None]
         return c
-    out=[mesh(who+'_h',d,lo,h,M('skin_'+who,r=.42,sss=.35,attr=True,bump=.12,bs=60 if not old else 45),col)]
+    out=[mesh(who+'_h',d,lo,h,M('skin_'+who,r=.5,sss=.35,attr=True),col)]
     # eyes
     for s in(-1,1):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=160,ring_count=120,radius=R,location=(s*.31,-.60,ze));o=bpy.context.object;me=o.data;bpy.ops.object.shade_smooth()
@@ -119,7 +123,7 @@ def head(who,mouth=0.,smile=0.,lid=.0,brow=0.,look=(0,0),h=.022):
     # brows
     for s in(-1,1):
         for i in range(520 if old else 420):
-            t=rnd.random();px=.09+.46*t;pz=.40+.10*math.sin(t*2.4)+rnd.normal(0,.030)-(.05*t)+(.10*brow*(1-t*.3));py=-.86+.27*t**1.5-.012;ln=(.17 if old else .12)*rnd.uniform(.6,1.2)
+            t=rnd.random();px=.09+.46*t;pz=.40+.10*math.sin(t*2.4)+rnd.normal(0,.021)-(.05*t)+(.10*brow*(1-t*.3));py=-.86+.27*t**1.5-.012;ln=(.17 if old else .12)*rnd.uniform(.6,1.2)
             a=np.array([px,py+.05,pz]);dr=np.array([.8,-.10 if t<.5 else .25,.42-.6*t+rnd.normal(0,.15)]);dr/=np.linalg.norm(dr)
             pts=[a+dr*ln*u+np.array([0,-.05*math.sin(u*2.6),-.03*u*u*(2 if old else 1)]) for u in np.linspace(0,1,5)];S.append([(s*b[0],b[1],b[2]) for b in pts])
     if old:
@@ -202,7 +206,7 @@ def hand(who,el,wr,pd,s,pose=None):
             an+=c*m;pt=pt+(f*math.cos(an)+pd*math.sin(an)+sd*b*.35)*L*ll*1.38;pts.append(pt)
         d=un(d,chain(p,pts,[.060,.054,.049,.040],.03),.045)
     th=[T(.10,.13,.02),T(.24,.25,.07),T(.36,.29 if pose!='fist' else .16,.13),T(.46,.29 if pose!='fist' else .02,.17)];d=un(d,chain(p,th,[.08,.07,.062,.05],.04),.06)
-    return mesh('hand',d,lo,.0165,M('skh_'+who,(.40,.185,.085) if who=='bapa' else (.52,.27,.135),.45,sss=.3,bump=.12,bs=50))
+    return mesh('hand',d,lo,.0165,M('skh_'+who,(.50,.25,.125) if who=='bapa' else (.60,.33,.175),.5,sss=.3))
 HP={}
 def place(obs,loc,rot,sc,name,par=None):
     e=bpy.data.objects.new(name,None);bpy.context.scene.collection.objects.link(e);e.location=loc;e.rotation_euler=rot;e.scale=(sc,)*3
