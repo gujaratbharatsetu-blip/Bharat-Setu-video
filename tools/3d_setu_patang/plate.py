@@ -1,0 +1,17 @@
+import base64,threading,http.server,functools
+from playwright.sync_api import sync_playwright
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a):pass
+def serve(d):
+    sv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=d));threading.Thread(target=sv.serve_forever,daemon=True).start();return sv.server_port
+pw=sync_playwright().start();b=pw.chromium.launch(args=['--ignore-gpu-blocklist']);g=b.new_page()
+g.goto(f'http://127.0.0.1:{serve("/home/claude/w/dori/pub")}/index.html?w=1080');g.wait_for_function('window.ready',timeout=240000)
+d=g.evaluate("()=>raw(0.6+4.65)")
+open('/home/claude/w/out/scene_dori.jpg','wb').write(base64.b64decode(d[23:]))
+s=open('/home/claude/w/plate.py').read();h=s[s.index("h=f'''")+6:];h=h[:h.index("'''")].replace('{{','{').replace('}}','}')
+for x,y in (('w/out/scene.jpg) 0 -650px/1080px','w/out/scene_dori.jpg) 0 -330px/1080px'),('ઓખા - બેટ દ્વારકા','ઉત્તરાયણ 2027'),('500 મીટર, થાંભલો નહીં!','પતંગની દોરી'),('તો પડતો કેમ નથી?','ગળું કેમ કાપે?'),('દરિયાની વચ્ચે 500 મીટરનો ગાળો','બાઇક પર વાળેલો સળિયો લગાવો'),('એક થાંભલો 130 મીટર ઊંચો','ગળે જાડો રૂમાલ, ઝડપ ધીમી'),('તમારા ગામના નાળા પર પુલ ક્યારે?','ચાઇનીઝ દોરી તમારા ગામમાં મળે છે?')):
+    assert x in h,x;h=h.replace(x,y)
+open('/home/claude/plate.html','w').write(h)
+p=b.new_page(viewport={'width':1080,'height':1920});p.goto(f'http://127.0.0.1:{serve("/home/claude")}/plate.html');p.evaluate('document.fonts.ready');p.wait_for_timeout(700)
+print(p.evaluate("[...document.querySelectorAll('.h,li,.r')].map(e=>{const r=document.createRange();r.selectNodeContents(e);return Math.round(r.getBoundingClientRect().width)})"))
+p.screenshot(path='/home/claude/w/out/4_WhatsApp_Plate_Dori.jpg',type='jpeg',quality=93);b.close();pw.stop()
