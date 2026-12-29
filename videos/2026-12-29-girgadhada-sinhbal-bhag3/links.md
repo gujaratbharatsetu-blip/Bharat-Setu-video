@@ -11,5 +11,9 @@ Reporter: રજાક નાયા, જિલ્લા પત્રકાર, �
 - YouTube long: https://youtu.be/xpZX3E4Metc (details filled, card and end screen checked)
 - YouTube Short: https://youtube.com/shorts/4plwvjhdvQ0 (details filled; cover changed to "જજે શું કહ્યું?", builder cover_q.py)
 - Instagram reel: https://www.instagram.com/reel/DhiNCFdRt-M/ (cover and caption right, location Gir Gadhada added)
+- Facebook page reel: https://www.facebook.com/reel/2266446713957654 (post id 1491212284078659_122114681229574143; location Gir Gadhada and cover set)
+- X: https://x.com/2062859882676793344/status/2137908802951291280 (Buffer post 6b33ba5483506ddaddbf936f)
+- WhatsApp plate and message given
 ## Part 4 needs
 FSL report, where the cubs are, who shot the video, bail in the Sessions Court if applied.
+Raw arrest clips (accused being taken) were never in the repo; ask the owner for them.
