@@ -1,6 +1,7 @@
 # Jesawada (Garbada, Dahod) bogus doctor, 29 Dec 2026, reporter કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
 - YouTube long: https://youtu.be/ezt5YF91N0c (Public, uploaded by the owner, 29 Dec 2026; description corrected, tags, playlist, location Jesawada, date 28 Dec, end screen, card at 2:15 added; paid promotion No, AI use No)
 - YouTube Short: https://youtube.com/shorts/9y-IGuN4jO4 (Public, uploaded by the owner, 29 Dec 2026; police cover, related video = long, playlist, tags, location Jesawada, date 28 Dec, paid promotion No, AI use No added)
+- Instagram: https://www.instagram.com/reel/DhhVGt6xVbB/ (uploaded by the owner, 29 Dec 2026; caption correct, location Jesawada added)
 - Thumbnail and covers in use: the versions WITH PI S.J. Rana photo (owner asked for the police photo in the thumbnail)
 - Status: all files ready, long video given first. Long video REPLACED on 29 Dec 2026 (157.1 s) after the owner pointed out the NMC Act; the first 127 s version must not be used
 - Order: long, Short, Instagram, WhatsApp plate with the real YouTube link, Facebook and X only when he says so

@@ -30,3 +30,10 @@ A man accused of treating patients without a degree was caught in Jesawada, Daho
 A man accused of treating patients without a medical degree was caught by Dahod SOG in Jesawada, Gujarat. Guess the fine! Full report: link in bio.
 અહેવાલ: કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
 #Jesawada #Dahod #FakeDoctor #GujaratNews #BharatSetuNews
+# WhatsApp
+💊 *ડિગ્રી વગરનો ડોક્ટર પકડાયો!*
+દાહોદના જેસાવાડામાં ડિગ્રી વગર ક્લિનિક ચલાવવાનો આરોપ. એસ.ઓ.જી.એ ₹9,776ની દવાઓ અને સાધનો કબજે કર્યાં.
+પણ દંડ કેટલો? આંકડો સાંભળીને તાવ ચડી જશે! 🤒
+પૂરો અહેવાલ 👉 https://youtu.be/ezt5YF91N0c
+અહેવાલ: કિશોર ડબગર, દાહોદ જિલ્લા પત્રકાર
+જુઓ, અને તમારા ગામના ગ્રુપમાં મોકલો. 🙏 *ભારત સેતુ ન્યૂઝ*
