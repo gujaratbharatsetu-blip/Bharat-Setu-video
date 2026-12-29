@@ -673,3 +673,4 @@ Label "પ્રતીકાત્મક ગ્રાફિક" in video.
 - `assets/people/jesawada_accused_kalidas_haldar_cutout.png`: accused, not convicted, this story only
 - `assets/photos/jesawada_bogus_doctor/`: own clips and press note. Clinic clip is saved with bystanders' faces blurred; use only 0.8-5.6 s
 - `tools/jesawada_bogus_doctor/`: `k.py 169`, `short.py yt|ig`, `thumb.py`, `voice.mp3` (reuse, do not regenerate). Before running: voice.wav by tools/voice_clean.sh, clinic clip as vcl.mp4, SOG clip as vsog.mp4, plus team.jpg, board.jpg, meet.jpg, minph.jpg from assets. Reusable in `sc.py`: degree frame with stamp, confidence meter, spinning swivel chair song, eye chart, who saw it and who did not, law book, sick law book, Rs scale, health minister question. Jesawada map pin (1299,487), approximate
+- Amreli Congress foundation day: all links (YouTube, Short, Instagram, Facebook, X) in `videos/2026-12-28-amreli-congress-sthapana/links.md`, 29 Dec 2026, ALL DONE
