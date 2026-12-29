@@ -55,8 +55,8 @@ def chg(v):
     return f"<div class=num style='font-size:36px;line-height:1.25;color:{c}'><svg width=26 height=23 viewBox='0 0 34 30'><path d='{'M0 2H34L17 30Z' if dn else 'M0 28H34L17 0Z'}' fill='{c}'/></svg> {v.lstrip('+-')}</div>"
 def block(r):
     c=lambda x,l:f"<div style='background:var(--t);text-align:center;border-left:{l}'><div style='background:var(--m);color:var(--a);font-size:42px;line-height:1.3;padding:15px 0 7px'>{x[0]}</div><div class=num style='font-size:55px;line-height:1.2;padding-top:20px'>{x[1]}</div>{chg(x[2])}"+(f"<div style='font-size:27px;line-height:1.3;opacity:.75'>{x[3]}</div>" if x[3] else '')+"<div style='height:16px'></div></div>"
-    return f"<div style='display:grid;grid-template-columns:230px 1fr 1fr;border-radius:24px;overflow:hidden;margin-bottom:26px'><div style='background:var(--d);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:40px;line-height:1.3;padding:8px'>{r[0]}<span style='font-size:30px;color:var(--a)'>{r[1]}</span></div>{c(r[2],'0')}{c(r[3],'4px solid #fff')}</div>"
-if k: P['3_bajar']=page('gold.jpg','50% 50%',k['asof'],'સુરત બજાર<br><b>સોનું-ચાંદી</b>',''.join(block(k[x]) for x in ('idx','metal','fx') if k.get(x)),k['source'])
+    return f"<div style='display:grid;grid-template-columns:230px {'1fr 1fr' if len(r)>3 else '1fr'};border-radius:24px;overflow:hidden;margin-bottom:26px'><div style='background:var(--d);color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:40px;line-height:1.3;padding:8px'>{r[0]}<span style='font-size:30px;color:var(--a)'>{r[1]}</span></div>{c(r[2],'0')}{c(r[3],'4px solid #fff') if len(r)>3 else ''}</div>"
+if k: P['3_bajar']=page('gold.jpg','50% 50%',k['asof'],k.get('title','સુરત બજાર<br><b>સોનું-ચાંદી</b>'),''.join(block(k[x]) for x in ('idx','metal','fx') if k.get(x)),k['source'])
 # choghadiya: 8 equal parts from sunrise to sunset, first one fixed by weekday (0=Monday)
 import datetime
 CY=['ઉદ્વેગ','ચલ','લાભ','અમૃત','કાળ','શુભ','રોગ']; GOOD={'ચલ','લાભ','અમૃત','શુભ'}
