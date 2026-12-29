@@ -21,6 +21,12 @@ def chat_id():
                 i=x.get('liveStreamingDetails',{}).get('activeLiveChatId')
                 if i:return i
     raise RuntimeError('no live chat')
+GJ=dict(zip('કખગઘચછજઝટઠડઢણતથદધનપફબભમયરલવશષસહળ','k kh g gh ch chh j z t th d dh n t th d dh n p f b bh m y r l v sh sh s h l'.split()))
+def sk(w):return re.sub(r'(.)\1+',r'\1',re.sub('h','',re.sub('[aeiou]','',w.lower().replace('w','v').replace('ph','f').replace('x','ks'))))
+def gsk(w):return sk(''.join(GJ.get(c,'') for c in w))
+def handle(d):
+    """a person's name out of the handle YouTube shows: @HANSABENVaghasiya-n9o5p -> HANSABEN Vaghasiya"""
+    d=re.sub(r'-[a-z0-9]{3,6}$','',d.strip().lstrip('@'));return re.sub(r'(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|[_.]+',' ',d).strip()
 def choice(t,o):
     """number of the option meant, or None"""
     t=t.translate(DG);n=re.findall(r'(?<![\d.])\d+(?!\d)',t)
@@ -28,7 +34,11 @@ def choice(t,o):
     for x in n:
         if x in num:return num.index(x)
         if x in '1234' and len(x)==1:return int(x)-1
-    h=[i for i,x in enumerate(o) if x in t];return h[0] if len(h)==1 else None
+    h=[i for i,x in enumerate(o) if x in t]
+    if not h:   # misspelt, or written in English letters: compared by consonants
+        W={k(w) for w in re.findall(r'[A-Za-z]{4,}|[\u0A80-\u0AFF]{3,}',t) for k in((sk if w.isascii() else gsk),)}
+        h=[i for i,x in enumerate(o) if len(gsk(x))>=3 and gsk(x) in W]
+    return h[0] if len(h)==1 else None
 def who(texts,o):
     """(name, village) as written in the messages of one person; either may be None"""
     t=' , '.join(texts).translate(DG)
@@ -59,7 +69,7 @@ def winner(M,o,ans,done=()):
         if w is None:continue
         n,gm=w
         if not n or len(n)<3:   # no name written: the name the person carries on YouTube, unless it is a made-up handle
-            n=by[i][0][1].strip().lstrip('@');n=n if re.fullmatch(r'[A-Za-z\u0A80-\u0AFF\u0900-\u097F .]{3,28}',n) and not BAD.search(n) else None
+            n=handle(by[i][0][1]);n=n if re.fullmatch(r'[A-Za-z\u0A80-\u0AFF\u0900-\u097F .]{3,28}',n) and not BAD.search(n) else None
         if n and len(n)<=34 and not(gm and len(gm)>24):return i,nice(n),nice(gm)
 def say(text,out):
     for m in('eleven_v4','eleven_v3'):
@@ -69,9 +79,14 @@ def say(text,out):
         except urllib.error.HTTPError as e:print('voice',m,e.code,e.read().decode()[:200],flush=True)
     return False
 def line(n,gm):return f"[excited, loud, clear pronunciation] પહેલો સાચો જવાબ આપ્યો {gm+'થી ' if gm else ''}{n}! વાહ, શું મગજ દોડે છે!"
+def fixed(q,i):
+    """a winner read from the chat by eye: tv/quiz/fixed.json {"2026-12-29-1":["name","village"]}"""
+    try:x=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/quiz/fixed.json')).get(q['day']+'-'+str(i))
+    except OSError:x=None
+    return ('fixed',x[0],x[1]) if x else None
 def slot(i,q,M,pick,done,speak=say,n=6):
     import googly as g
-    v=dict(q['v'],f=g.Q+q['id']+'.mp3');w=winner(M,q['o'],q['ans'],done);os.makedirs('q',exist_ok=True);f=f'q/a{i}.ts';last=i==n
+    v=dict(q['v'],f=g.Q+q['id']+'.mp3');w=fixed(q,i) or winner(M,q['o'],q['ans'],done);os.makedirs('q',exist_ok=True);f=f'q/a{i}.ts';last=i==n
     if w:
         ok=speak(line(*w[1:]),'q/name.mp3');g.answer(q['o'],q['ans'],v,pick(2),f,w[1],w[2],'q/name.mp3' if ok else None,last=last);done.add(w[0])
     elif any(choice(x[3],q['o']) is not None for x in M):g.answer(q['o'],q['ans'],v,pick(2),f,none=True,last=last)
@@ -98,7 +113,7 @@ def main():
         M={};tok=None;bad=0
         while True:
             try:
-                C=C or chat_id();r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=C,maxResults=2000,**(dict(pageToken=tok) if tok else {}));tok=r.get('nextPageToken');bad=0
+                C=C or chat_id();r=ask('liveChat/messages',part='snippet,authorDetails',liveChatId=C,maxResults=2000,**(dict(pageToken=tok) if tok else {}));tok=None;bad=0;print('fetched',len(r.get('items',[])),{x['snippet'].get('type') for x in r.get('items',[])},flush=True)
                 for x in r.get('items',[]):
                     s=x['snippet'];t=time.mktime(time.strptime(s['publishedAt'][:19],'%Y-%m-%dT%H:%M:%S'))-time.timezone
                     if t>=a and s.get('type')=='textMessageEvent' and not x['authorDetails'].get('isChatOwner'):M[x['id']]=(t,x['authorDetails']['channelId'],x['authorDetails']['displayName'],s.get('displayMessage',''))
