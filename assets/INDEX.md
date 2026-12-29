@@ -685,3 +685,6 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/places/dwarka/bjp_dwarkesh_kamalam_front.jpg`, `_close.jpg`: BJP district office Shri Dwarkesh Kamalam, given by the user
 - `assets/photos/dwarka_museum/`: statement clip and four symbolic 3D clips (building, roof falling inside, load test, roof from above), 1920x1080
 - `tools/dwarka_museum/`: builder and voice.mp3, see README; finished files in `videos/2026-12-29-dwarka-museum/`
+
+- surat_reel_yuvak_kan_pakad_cutout.png (assets/people): મોટા વરાછા લક્ઝરી કાર રીલ, કાન પકડેલો યુવક, 29 Dec 2026
+- assets/photos/surat_luxury_car_reel/: ઉત્રાણ પોલીસ સ્ટેશન, ગાડીઓ, કાન પકડાવી માફી, 19 મૂળ ક્લિપ (footage/)
