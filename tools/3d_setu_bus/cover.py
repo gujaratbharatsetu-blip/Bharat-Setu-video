@@ -1,0 +1,1 @@
+exec(open('r.py').read().split("    F=lambda")[0].replace('mode,w=sys.argv[1],sys.argv[2]','mode,w="c","1080"')+"    open('cover.jpg','wb').write(base64.b64decode(g.evaluate('()=>cover()')[23:]));b.close()\n")
