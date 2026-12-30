@@ -726,3 +726,8 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 ## Gir Gadhada ration short-weight complaint, 29 Dec 2026, reporter Rajak Naya
 - `videos/2026-12-29-girgadhada-anaj/`: long 16:9 (137.9 s), Short, Instagram, thumbnail, covers, WhatsApp plate, script.md, links.md
 - `tools/girgadhada_anaj/`: builder (`k.py`, `short.py yt|ig`, `thumb.py`), `voice.mp3` (reuse, do not regenerate), `blur.py`, blurred `shop.mp4`; reusable cards in `gs.py`: SMS phone against scales, helpline 1967, supply minister question, four-point check list
+
+## ગોપાલપુર સ્ટેશન (ગાંધીધામ) — 30 Dec 2026
+- `assets/people/ashwini_vaishnaw_1.jpg`, `_2.jpg`: રેલવે મંત્રી અશ્વિની વૈષ્ણવ
+- `assets/people/trikam_chhanga.jpg`: રાજ્યમંત્રી ત્રિકમ છાંગા
+- `assets/places/kutch/gopalpur_station_1-4.jpg`: ઉખડેલી ટાઇલ્સ (1,2), તૂટેલા ગેટ (3,4), 25 Dec 2026
