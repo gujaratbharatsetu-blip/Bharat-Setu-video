@@ -752,3 +752,5 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 
 ## સૈયદ રાજપરા ગટર (30 Dec 2026)
 - `assets/photos/syed_rajpara_gatar/` — stills cut from the reporter clips
+
+- `assets/people/lakhabhai_gohil_dudhala_cutout.png`: દુધાળાના લાખાભાઈ ગોહિલ (પોતાના વિડિયોમાંથી). વિડિયો v2 માં પત્રકાર રસીદ સુમરાનું નામ; ફાઇલ ફોટાની ક્રેડિટ ડિસ્ક્રિપ્શનમાં

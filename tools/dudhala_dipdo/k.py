@@ -86,16 +86,21 @@ def wide(f):
     bg=cv2.resize(f,(W,H));bg=(cv2.GaussianBlur(bg,(0,0),30)*.45).astype(np.uint8);return bg
 fn=dict(MAP=MAP,NIGHT=NIGHT,CAGE=CAGE,SAR=SAR,TWO=TWO,TEA=TEA,PAST=PAST,STAT=STAT,ASK=ASK)
 IMG={}
+PH={"lp1":"stock/rajkot_zoo_dipdo/leopard_gir_kmh4321.jpg","lp2":"stock/timbi_gauchar/leopard_geoff_brooks.jpg","ln1":"graphics/gir_lions/lioness_roar_vivek_doshi.jpg","ln2":"graphics/gir_lions/lioness_road_mihir_kalyani.jpg","ln3":"graphics/gir_lions/lioness_portrait_vivek_doshi.jpg","farm":"stock/timbi_gauchar/dry_farm_land_satish_dharmavarapu.jpg"}
 def img(n):
     if n not in IMG:
-        if n=="hosp": q=cv2.imread("hosp.jpg");IMG[n]=cv2.resize(q[60:960],(1920,1080),interpolation=cv2.INTER_CUBIC)
+        if n in PH:
+            q=cv2.imread(R+"assets/"+PH[n]);k=max(1920/q.shape[1],1080/q.shape[0]);q=cv2.resize(q,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC);y,x=(q.shape[0]-1080)//2,(q.shape[1]-1920)//2;IMG[n]=q[y:y+1080,x:x+1920]
         else: IMG[n]=cv2.imread(n+".png")
     return IMG[n]
 v=lambda a,b,c,o:("s",(c,o),a,b);i_=lambda a,b,n,cx=.5,cy=.5,z=1.:("i",(n,cx,cy,z),a,b);g=lambda n,a,b:(n,None,a,b)
-SA=[v(0,2.5,"c1",2.6),v(2.5,4.9,"c3",4.0),v(4.9,AL,"c2",2.6)]
-SB=[g("MAP",AL,11.2),v(11.2,13.4,"c2",.3),v(13.4,15.8,"c3",.3),g("NIGHT",15.8,23.0),v(23.0,23.9,"c2",5.0),i_(23.9,25.5,"hosp",.5,.5,1.0),
-g("SAR",25.5,29.85),g("TWO",29.85,32.1),v(32.1,35.0,"c3",1.0),v(35.0,38.7,"c2",6.0),g("CAGE",38.7,47.2),g("TEA",47.2,49.3),v(49.3,51.0,"c1",4.0),
-g("PAST",51.0,61.4),g("STAT",61.4,68.5),g("ASK",68.5,75.4),v(75.4,78.0,"c2",8.0),v(78.0,80.3,"c3",6.0),i_(80.3,BE,"hosp",.5,.55,1.1)]
+SA=[v(0,1.7,"d1",10.0),i_(1.7,2.55,"lp1",.5,.5,1.12),v(2.55,4.95,"d1",6.2),v(4.95,AL,"d2",2.0)]
+SB=[g("MAP",AL,11.2),v(11.2,13.6,"d2",8.0),v(13.6,15.8,"d1",12.0),g("NIGHT",15.8,18.15),i_(18.15,19.5,"lp1",.55,.5,1.15),g("NIGHT",19.5,23.0),
+v(23.0,24.2,"d2",27.0),v(24.2,25.5,"d4",0.5),g("SAR",25.5,27.6),i_(27.6,29.85,"ln1",.5,.5,1.05),g("TWO",29.85,32.1),
+i_(32.1,33.6,"lp2",.45,.5,1.1),i_(33.6,35.05,"ln2",.5,.5,1.15),v(35.05,36.9,"d1",1.0),i_(36.9,38.7,"ln3",.5,.45,1.05),
+g("CAGE",38.7,41.6),v(41.6,42.6,"d1",15.2),g("CAGE",42.6,47.2),g("TEA",47.2,49.3),i_(49.3,51.0,"lp2",.4,.5,1.2),
+g("PAST",51.0,53.6),i_(53.6,54.95,"lp1",.6,.45,1.1),g("PAST",54.95,57.4),v(57.4,58.6,"d2",45.0),g("PAST",58.6,61.4),
+i_(61.4,63.55,"ln1",.55,.4,1.2),g("STAT",63.55,68.5),g("ASK",68.5,75.4),i_(75.4,77.0,"farm",.5,.5,1.05),v(77.0,78.6,"d1",13.0),v(78.6,80.3,"d2",62.0),v(80.3,BE,"d4",6.0)]
 LA=[(0,2.3,C_("ઊંઘ પણ જોખમી!",[("ધારી પંથકમાં ",0),("શું બન્યું?",1)])),(2.55,4.85,C_("અડધી રાતે બૂમો!",[("ઘરના લોકો ",0),("કેમ જાગ્યા?",1)])),(5.05,AL+1,C_("જુઓ પૂરો અહેવાલ",[("અસલી વાત ",0),("અંદર છે",1)]))]
 LB=[(11.3,13.3,C_("વાડીમાં સૂતા હતા",[("તુલસીશ્યામ ",0),("રોડ પર",1)])),(13.5,15.75,C_("લાખાભાઈ ગોહિલ",[("ઉંમર ",0),("65 વર્ષ",1)])),(23.05,25.45,C_("લાખાભાઈને ઈજા",[("દીપડાનો ",0),("હુમલો",1)])),
 (49.4,50.95,C_("પહેલી ઘટના નથી",[("યાદી ",0),("લાંબી છે",1)])),(75.6,80.2,C_("સૂવું કે જાગવું?",[("ખેડૂત ",0),("ક્યાં જાય?",1)])),(80.4,BE+1,C_("જવાબ કોણ આપશે?",[("કોમેન્ટમાં ",0),("લખો",1)]))]
@@ -108,12 +113,18 @@ def raw(sc,f,t,mute):
     elif n=="i": q=T.fit(img(p[0]),p[1],p[2],p[3]*(1+.022*(t-a)))
     else: q=fn[n](t,a,b)
     if mute: q=cv2.addWeighted(q,.8,cv2.cvtColor(cv2.cvtColor(q,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR),.2,-3)
-    if sc[0]=="i" and p[0]=="hosp": T.blit(q,HT,40,215)
+    if sc[0]=="i" and p[0] in PH: T.blit(q,FF,40,215)
+    if sc[0]=="s" and p[0]=="d4": T.blit(q,HT,40,215)
     return q
-HT=tag("શાંતાબા જનરલ હોસ્પિટલ, અમરેલી")
+FF=tag("ફાઇલ ફોટો");HT=tag("શાંતાબા જનરલ હોસ્પિટલ, અમરેલી")
+def _rp(im,d,p):
+    d.rounded_rectangle((p,p,p+620,p+150),20,fill="white");d.rounded_rectangle((p,p,p+18,p+150),9,fill=RED)
+    txt(d,p+325,p+40,"અહેવાલ",40,GR,0);txt(d,p+325,p+105,"પત્રકાર રસીદ સુમરા",54,RED,mw=570)
+RPT=box(620,150,_rp)
 def draw(fr,part,t,n):
     T.blit(fr,T.ov[H-T.bh:],0,H-T.bh);T.logo(fr,t)
-    if n in("s","i") and not 32<=t<38.7: T.watermark(fr,t)
+    if n=="i": T.watermark(fr,t)
+    if part=="B" and 77.0<=t: T.blit(fr,RPT,40,190,min(1,(t-77.0)/.3))
     T.cards(fr,LA if part=="A" else LB,t)
     if part=="B": SG(fr,t)
 def its(sc,off,n): return clip(sc[1][0],sc[1][1]+off,n) if sc[0]=="s" else (None for _ in range(n))
@@ -144,10 +155,10 @@ if __name__=="__main__":
     put(load(R+"assets/brand/redlogo.wav")[:int(IN*SR)],BE,.55)
     put(load(R+"assets/brand/closing_voice.wav"),BE+IN,1.9);put(S["ding"],BE+IN+1.2,.6)
     for sc in SA+SB:
-        if sc[0]=="s": put(fade(load(sc[1][0]+".mp4",sc[1][1],sc[1][1]+min(sc[3]-sc[2],3),"loudnorm=I=-28:TP=-6"),.15,.2),sc[2],.08)
+        if sc[0]=="s" and sc[1][0][0]=="c": put(fade(load(sc[1][0]+".mp4",sc[1][1],sc[1][1]+min(sc[3]-sc[2],3),"loudnorm=I=-28:TP=-6"),.15,.2),sc[2],.08)
     put(fade(bed(TOT),.3,.6),0,.9);put(S["stamp"],.1,.9)
     for a,_,_ in LA[1:]+LB: put(S["whoosh"],a,.8);put(S["ding"],a+.28,.7)
-    for x in(15.8,18.1,25.9,29.95,30.6,40.0,45.3,47.3,51.6,55.0,58.6,63.6,68.8,71.8,73.4): put(S["whoosh"],x-.1,.5);put(S["stamp"],x+.1,.8)
+    for x in(1.7,27.6,32.1,33.6,36.9,49.3,53.6,61.4,75.4,15.8,18.1,25.9,29.95,30.6,40.0,45.3,47.3,51.6,55.0,58.6,63.6,68.8,71.8,73.4): put(S["whoosh"],x-.1,.5);put(S["stamp"],x+.1,.8)
     M=M[:int(TOT*SR)];subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ac","2","-ar",str(SR),"-i","-","-af","alimiter=limit=0.85:level=0","mix.wav"],input=M.tobytes())
     out="1_YouTube_Long_Dudhala_Dipdo_16x9.mp4"
     e=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-i","mix.wav","-c:v","libx264","-preset","veryfast","-crf","21","-maxrate","5M","-bufsize","10M","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","tmp_"+out],stdin=subprocess.PIPE)

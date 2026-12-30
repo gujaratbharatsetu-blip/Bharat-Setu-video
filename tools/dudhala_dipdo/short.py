@@ -33,15 +33,16 @@ def tn():
     w,h=790,445;x,y=145,735;im=Image.new("RGBA",(W,H));im.alpha_composite(shadowed(w+16,h+16,40,24,170,18),(x-48,y-48));ImageDraw.Draw(im).rounded_rectangle((x-8,y-8,x+w+8,y+h+8),22,fill="white")
     t=Image.open("1_YouTube_Long_Dudhala_Dipdo_Thumbnail.jpg").convert("RGB").resize((w,h),Image.LANCZOS);m=Image.new("L",(w,h));ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,h-1),16,fill=255);im.paste(t,(x,y),m);return np.array(im)[680:1240]
 TN=tn()
+RPc=boxc(760,92,40,480,"અહેવાલ: પત્રકાર રસીદ સુમરા",48,DK,"white",20);FF=boxc(230,64,40,450,"ફાઇલ ફોટો",36,"white",DK,14)
 vo=load("voice.wav")
 def fade(x,a=.01,b=.04):
     x=x.copy();i,j=int(a*SR),int(b*SR);x[:i]*=np.linspace(0,1,i)[:,None];x[-j:]*=np.linspace(1,0,j)[:,None];return x
 vs=lambda a,b:fade(vo[int(a*SR):int(b*SR)])
 A=6.55;J=A;QE=A+.2;QS,QEv=83.75,85.94;EL=(QEv-QS)+(3.1 if YT else 3.55)+.6;TOT=QE+EL
 # (clip,offset,a,b,cx,zoom,cy)
-SG=[("c1",2.6,0,2.4,.5,1.0,.4),("c3",4.0,2.4,4.9,.45,1.0,.4),("c2",2.6,4.9,QE,.5,1.0,.4)]
+SG=[("d1",10.0,0,1.7,.5,1.0,.4),("@lp1",0,1.7,2.6,.5,1.08,.5),("d1",6.2,2.6,4.9,.62,1.0,.4),("d2",2.0,4.9,QE,.42,1.0,.4)]
 CD=[(0,2.35,C("ઊંઘ પણ જોખમી!",[("ધારી પંથકમાં ",0),("શું બન્યું?",1)])),(2.5,4.9,C("અડધી રાતે બૂમો!",[("ઘરના લોકો ",0),("કેમ જાગ્યા?",1)])),(5.05,QE+.3,C("જુઓ પૂરો અહેવાલ",[("અસલી વાત ",0),("અંદર છે",1)]))]
-f0=cv2.imread("f2_1.0.png");BG=cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(cv2.resize(f0,(135,240),interpolation=cv2.INTER_AREA),(0,0),4),(W,H),interpolation=cv2.INTER_CUBIC),alpha=.42)
+f0=cv2.imread("q6.png");BG=cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(cv2.resize(f0,(135,240),interpolation=cv2.INTER_AREA),(0,0),4),(W,H),interpolation=cv2.INTER_CUBIC),alpha=.42)
 def endf(t):
     fr=BG.copy();T.logo(fr,t);T.blit(fr,HD,0,175);T.blit(fr,QC,0,500)
     i=ease(t/.35);T.blit(fr,TN,0,680+(1-i)*140,i);r=PB[int(round(6+6*np.sin(t*2*np.pi*1.1)))];T.blit(fr,r,400-r.shape[1]//2,1085-r.shape[0]//2,ease((t-.25)/.25))
@@ -50,8 +51,10 @@ def endf(t):
     if not YT: T.blit(fr,BIO,0,1360,ease((t-c-.4)/.3))
     return fr
 def sf(x,f,s):
-    z=s[5]*(1+.025*(x-s[2]));fr=T.fit(f,s[4],s[6],z);T.blit(fr,T.ov,0,0);T.logo(fr,x);T.blit(fr,HD,0,175);_wm(fr,x);T.cards(fr,CD,x);return fr
-def src(s,off,n): return frames(s[0]+".mp4",off,n)
+    z=s[5]*(1+.025*(x-s[2]));fr=T.fit(f,s[4],s[6],z);T.blit(fr,FF,0,420) if s[0]=="@lp1" else None;T.blit(fr,T.ov,0,0);T.logo(fr,x);T.blit(fr,HD,0,175);T.cards(fr,CD,x);T.blit(fr,RPc,0,450,ease((x-4.9)/.3)) if x>=4.9 else None;return fr
+def src(s,off,n):
+    if s[0]=="@lp1": im=cv2.imread(jb.R+"assets/stock/rajkot_zoo_dipdo/leopard_gir_kmh4321.jpg");return (im for _ in range(n))
+    return frames(s[0]+".mp4",off,n)
 if ST:
     o=[]
     for x in ST:
@@ -60,7 +63,7 @@ if ST:
     cv2.imwrite(f"st_{MODE}.jpg",np.hstack([cv2.resize(x,(405,720),interpolation=cv2.INTER_AREA) for x in o]));sys.exit()
 S=sfx();M=np.zeros((int(TOT*SR),2),np.float32)
 def put(x,t,g=1): i=int(t*SR);x=x[:max(0,len(M)-i)];M[i:i+len(x)]+=x*g
-put(vs(0,A),0);put(fade(load("c1.mp4",2.6,5.0,"loudnorm=I=-28:TP=-6"),.15,.2),0,.08);put(vs(QS,QEv),QE+.1)
+put(vs(0,A),0);put(vs(QS,QEv),QE+.1)
 cta=load(jb.R+"assets/brand/"+("cta_youtube" if YT else "cta_instagram")+".wav");r=lambda x:np.sqrt((x**2).mean());put(cta,QE+(QEv-QS)+.25,r(vs(QS,QEv))/r(cta))
 put(fade(bed(TOT,.05),.1,.3),0);put(S["stamp"],0,.9);put(S["stamp"],QE,.9);put(S["whoosh"],QE+QEv-QS,.6);put(S["ding"],QE+QEv-QS+.4,.8)
 for a,_,_ in CD[1:]: put(S["whoosh"],a,.8);put(S["ding"],a+.28,.7)
