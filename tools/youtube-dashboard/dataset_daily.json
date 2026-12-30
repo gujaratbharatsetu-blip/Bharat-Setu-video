@@ -1,0 +1,1 @@
+{"title": "રોજના વ્યૂઝ અને સમય", "source": {"kind": "call", "connector": "Windsor.ai", "tool": "get_data", "args": {"connector": "youtube", "fields": ["date", "views", "estimated_minutes_watched", "subscribers_gained_channel", "subscribers_lost_channel"], "reasoning": "daily channel numbers for the dashboard", "date_preset": "last_30dT"}}}

@@ -1,0 +1,1 @@
+{"title": "ચેનલના કુલ આંકડા", "source": {"kind": "call", "connector": "Windsor.ai", "tool": "get_data", "args": {"connector": "youtube", "fields": ["subscriber_count", "view_count", "video_count"], "reasoning": "channel totals for the dashboard"}}}

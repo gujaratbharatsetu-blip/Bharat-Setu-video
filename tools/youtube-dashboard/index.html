@@ -1,0 +1,53 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bs{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.bs-h1{font:400 var(--cds-font-size-title) var(--font-anthropic-serif);margin:0}
+.bs-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.bs-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0}
+.bs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:var(--cds-gap-sm)}
+.bs-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);min-width:0}
+.bs-num{font:400 var(--cds-font-size-title) var(--font-anthropic-serif);font-variant-numeric:tabular-nums;display:block}
+.bs-tabs{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-sm)}
+.bs-tab{font:inherit;color:var(--color-fg);background:transparent;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-md);cursor:pointer}
+.bs-tab[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.bs-chart{position:relative;min-height:260px}
+.bs-flex{display:flex}.bs-pan{overflow-x:auto;flex:1;min-width:0;-webkit-overflow-scrolling:touch}
+.bs-info{margin-top:var(--cds-gap-sm);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);white-space:pre-line;font-variant-numeric:tabular-nums}
+.bs-nw{white-space:nowrap}
+.bs-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.bs-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:pre-line;top:0}
+.bs-scroll{overflow-x:auto}
+.bs-t{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.bs-t th,.bs-t td{text-align:right;padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bs-t th:first-child,.bs-t td:first-child{text-align:left}
+.bs-up{color:var(--color-ok)}.bs-down{color:var(--color-bad)}
+</style>
+<div class="bs">
+<header><h1 class="bs-h1">ભારત સેતુ YouTube ડેશબોર્ડ</h1>
+<p class="bs-note">રોજના વ્યૂઝ અને કલાક YouTube Analytics પરથી 2–3 દિવસ મોડા આવે છે. વિડિયોના વ્યૂઝ આજ સુધીના છે.</p></header>
+<section class="bs-tiles" id="totals">
+<div class="bs-card">કુલ સબસ્ક્રાઇબર<b class="bs-num dash-skeleton" data-draw="subs" data-source="channel" data-field="subscriber_count" data-row="0">—</b></div>
+<div class="bs-card">કુલ વ્યૂઝ<b class="bs-num dash-skeleton" data-draw="views" data-source="channel" data-field="view_count" data-row="0">—</b></div>
+<div class="bs-card">કુલ વિડિયો<b class="bs-num dash-skeleton" data-draw="vids" data-source="channel" data-field="video_count" data-row="0">—</b></div>
+</section>
+<section class="bs-card" id="stock">
+<h2 class="bs-h2">શેર બજાર જેવો ચાર્ટ</h2>
+<div class="bs-tabs"><button type="button" class="bs-tab" data-m="views" aria-pressed="true">રોજના વ્યૂઝ</button><button type="button" class="bs-tab" data-m="hours" aria-pressed="false">જોવાયાના કલાક</button><button type="button" class="bs-tab" data-m="pub" aria-pressed="false">દિવસે મૂકેલા વિડિયો (આજ સુધી)</button></div>
+<div class="bs-chart" data-draw="chart" data-source="days byday"></div>
+<p class="bs-note"><span class="bs-up">■ લીલો</span>: આગલા દિવસ કરતાં વધ્યું. <span class="bs-down">■ લાલ</span>: ઘટ્યું. ખાનું આગલા દિવસના આંકડાથી આ દિવસના આંકડા સુધી છે. ચાર્ટને આંગળીથી ડાબે-જમણે ખસેડો. કોઈ દિવસ પર દબાવો તો નીચે વિગત દેખાશે. વધુમાં વધુ 30 દિવસ.</p>
+</section>
+<section class="bs-card" id="datewise">
+<h2 class="bs-h2">તારીખ પ્રમાણે વિગત</h2>
+<div class="bs-scroll"><table class="bs-t" data-source="days" data-row-key="day"><thead><tr><th data-field="day">તારીખ</th><th data-field="views">વ્યૂઝ</th><th data-field="diff">વધ-ઘટ</th><th data-field="hours">કલાક</th><th data-field="net">નવા સબ.</th></tr></thead><tbody data-draw="datewise"></tbody></table></div>
+</section>
+<section class="bs-card" id="compare">
+<h2 class="bs-h2">આજે અને ગઈકાલે મૂકેલા વિડિયો</h2>
+<div class="bs-scroll"><table class="bs-t" data-source="cmp" data-row-key="day"><thead><tr><th data-field="label">દિવસ</th><th data-field="shorts">Shorts</th><th data-field="longs">લાંબા</th><th data-field="views">વ્યૂઝ</th></tr></thead><tbody data-draw="cmp"></tbody></table></div>
+<p class="bs-note">ગઈકાલના વિડિયોને વ્યૂઝ ભેગા કરવા વધુ સમય મળ્યો છે. #Shorts લખેલા વિડિયો Shorts ગણ્યા છે. <span class="bs-up">લીલો</span>: 5,000 થી ઉપર, <span class="bs-down">લાલ</span>: 500 થી નીચે.</p>
+</section>
+<section class="bs-card" id="tshorts"><h2 class="bs-h2">આજના Shorts</h2><div class="bs-scroll"><table class="bs-t" data-source="tshorts" data-row-key="id"><thead><tr><th data-field="title">વિડિયો</th><th data-field="views">વ્યૂઝ</th><th data-field="comments">કોમેન્ટ</th></tr></thead><tbody data-draw="tshorts"></tbody></table></div></section>
+<section class="bs-card" id="tlong"><h2 class="bs-h2">આજના લાંબા વિડિયો</h2><div class="bs-scroll"><table class="bs-t" data-source="tlong" data-row-key="id"><thead><tr><th data-field="title">વિડિયો</th><th data-field="views">વ્યૂઝ</th><th data-field="comments">કોમેન્ટ</th></tr></thead><tbody data-draw="tlong"></tbody></table></div></section>
+<section class="bs-card" id="yshorts"><h2 class="bs-h2">ગઈકાલના Shorts</h2><div class="bs-scroll"><table class="bs-t" data-source="yshorts" data-row-key="id"><thead><tr><th data-field="title">વિડિયો</th><th data-field="views">વ્યૂઝ</th><th data-field="comments">કોમેન્ટ</th></tr></thead><tbody data-draw="yshorts"></tbody></table></div></section>
+</div>
+<script src="page.js"></script>

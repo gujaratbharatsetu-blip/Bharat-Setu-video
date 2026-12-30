@@ -1,0 +1,1 @@
+{"title": "બધા વિડિયોના વ્યૂઝ", "source": {"kind": "call", "connector": "Windsor.ai", "tool": "get_data", "args": {"connector": "youtube", "fields": ["published_at", "video_title", "video", "video_view_count", "video_comment_count"], "reasoning": "videos with their views for the dashboard", "date_preset": "last_7dT"}}}
