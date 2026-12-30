@@ -754,3 +754,9 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/photos/syed_rajpara_gatar/` — stills cut from the reporter clips
 
 - `assets/people/lakhabhai_gohil_dudhala_cutout.png`: દુધાળાના લાખાભાઈ ગોહિલ (પોતાના વિડિયોમાંથી). વિડિયો v2 માં પત્રકાર રસીદ સુમરાનું નામ; ફાઇલ ફોટાની ક્રેડિટ ડિસ્ક્રિપ્શનમાં
+
+## Jetpur Chinese kite string seizure, 30 Dec 2026
+- `videos/2026-12-30-jetpur-chinese-dori/`: 16:9 long (137 s), YouTube Short, Instagram, covers, thumbnail, WhatsApp plate
+- `assets/photos/jetpur_chinese_dori/c1.mp4, c3.mp4`: police station footage, 194 firkis on table (Jetpur City Police)
+- `tools/jetpur_chinese_dori/`: k.py (long), s.py (yt|ig), cv.py, th.py, voice.mp3 (ElevenLabs, 944 credits, do not regenerate)
+- Facts: 4 booked, 164 Mono Sky + 30 German Technology, Rs 77,600, PI A. D. Parmar, BNS 223/54, GP Act 131; no reporter (news desk)
