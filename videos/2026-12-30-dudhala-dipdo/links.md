@@ -22,6 +22,8 @@ tools/dudhala_dipdo/ (builder: k.py, short.py, pics.py)
 https://youtu.be/KBLGP7i-qpI
 #Amreli
 
+## YouTube AI use
+Long અને Short બંનેમાં "No" (30 Dec 2026)
+
 ## બાકી
-- YouTube Long અને Short: "AI use → No" સેટ કરવાનું
 - ક્લિપ 317586 માંનો કાળા જેકેટવાળો યુવાન કોણ તે ખબર નથી (વાપર્યો નથી)
