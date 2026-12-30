@@ -735,3 +735,5 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/photos/morbi_mayor_pm/` : Morbi mayor Uttambhai Surani meeting the PM at Sansad Bhavan, group photo sent by the owner 30 Dec 2026 (reporter Nayanbhai Ravrani) and the 4:5 Instagram picture; builder `tools/morbi_mayor_plate/plate.py`
 
 - photos/dushkal_sahay/isudan_cut.png: ઈસુદાન ગઢવી કટઆઉટ (વિડિયોમાંથી, 30 Dec 2026)
+- news/2026-12-30-jhalod-ration/ : ઝાલોદ રેશન દુકાનદાર સ્ટોરી (ફાઈનલ વિડિયો, કવર, પ્લેટ, વોઈસ, બિલ્ડર, links.md)
+- people/mla_mahesh_bhuria.jpg : ઝાલોદના ધારાસભ્ય મહેશ ભૂરિયા (યુઝરે આપેલો)
