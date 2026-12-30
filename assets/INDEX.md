@@ -749,3 +749,6 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/people/surabhi_gautam_collector_dahod_portrait.jpg`, `..._office.jpg`: Collector Dahod Surabhi Gautam (named by the owner, 30 Dec 2026)
 - `assets/places/dahod/apmc_dahod_building.jpg`, `jilla_seva_sadan_dahod_wide.jpg`, `jilla_seva_sadan_dahod_close.jpg`
 - Script: highlight 2 chosen by the owner. Open: were the tins full and sealed or empty?
+
+## સૈયદ રાજપરા ગટર (30 Dec 2026)
+- `assets/photos/syed_rajpara_gatar/` — stills cut from the reporter clips
