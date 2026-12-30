@@ -737,3 +737,9 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - photos/dushkal_sahay/isudan_cut.png: ઈસુદાન ગઢવી કટઆઉટ (વિડિયોમાંથી, 30 Dec 2026)
 - news/2026-12-30-jhalod-ration/ : ઝાલોદ રેશન દુકાનદાર સ્ટોરી (ફાઈનલ વિડિયો, કવર, પ્લેટ, વોઈસ, બિલ્ડર, links.md)
 - people/mla_mahesh_bhuria.jpg : ઝાલોદના ધારાસભ્ય મહેશ ભૂરિયા (યુઝરે આપેલો)
+
+
+## દુધાળા દીપડો હુમલો (ધારી) — 30 Dec 2026
+- `assets/people/jv_kakadiya_mla_dhari*`: ધારીના ધારાસભ્ય જે. વી. કાકડિયા (માલિકે મોકલેલ)
+- `assets/people/pravin_mali_mos_forest*`: રાજ્યકક્ષાના વન મંત્રી પ્રવીણ માળી (માલિકે મોકલેલ)
+- `tools/dudhala_dipdo/`: builder, voice, finished videos, thumbnail, covers, WhatsApp plate
