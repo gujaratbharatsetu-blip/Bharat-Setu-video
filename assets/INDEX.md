@@ -743,3 +743,9 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/people/jv_kakadiya_mla_dhari*`: ધારીના ધારાસભ્ય જે. વી. કાકડિયા (માલિકે મોકલેલ)
 - `assets/people/pravin_mali_mos_forest*`: રાજ્યકક્ષાના વન મંત્રી પ્રવીણ માળી (માલિકે મોકલેલ)
 - `tools/dudhala_dipdo/`: builder, voice, finished videos, thumbnail, covers, WhatsApp plate
+
+## Dahod APMC Anganwadi (ICDS) oil tins, 30 Dec 2026, reporter કિશોર ડબગર, દાહોદ
+- `assets/photos/dahod_icds_tel/`: 5 photos of the rickshaw and tins, plus source.txt
+- `assets/people/surabhi_gautam_collector_dahod_portrait.jpg`, `..._office.jpg`: Collector Dahod Surabhi Gautam (named by the owner, 30 Dec 2026)
+- `assets/places/dahod/apmc_dahod_building.jpg`, `jilla_seva_sadan_dahod_wide.jpg`, `jilla_seva_sadan_dahod_close.jpg`
+- Script: highlight 2 chosen by the owner. Open: were the tins full and sealed or empty?
