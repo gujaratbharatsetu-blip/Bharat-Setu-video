@@ -1,0 +1,62 @@
+from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
+import random
+R='/home/claude/bharat-setu-video/'
+W,H=1080,1920
+def F(s,w=900): return ImageFont.truetype(R+f'tools/fonts/NotoGuj{w}.ttf',s,layout_engine=ImageFont.Layout.RAQM)
+RED=(206,16,38);BLUE=(18,28,140);YEL=(255,222,30);WHITE=(255,255,255)
+def grad(w,h,a,b):
+    g=Image.new('RGBA',(w,h));d=ImageDraw.Draw(g)
+    for y in range(h): d.line([(0,y),(w,y)],fill=tuple(int(p+(q-p)*y/max(1,h-1)) for p,q in zip(a,b))+(255,))
+    return g
+def make(src,box,name,post,msg,out):
+    random.seed(11)
+    bg=grad(W,H,(255,250,214),(255,236,170))
+    bk=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(bk)
+    for _ in range(150):
+        x,y,r=random.randrange(W),random.randrange(480,1800),random.randrange(14,80)
+        d.ellipse([x-r,y-r,x+r,y+r],fill=random.choice([(255,255,255,120),(150,200,60,70),(255,190,40,70),(255,255,255,80)]))
+    bg.alpha_composite(bk.filter(ImageFilter.GaussianBlur(9)))
+    bg.alpha_composite(grad(W,360,(255,255,255),(232,240,255)),(0,0))
+    logo=Image.open(R+'assets/brand/bharat_setu_logo.png').convert('RGBA')
+    logo=logo.crop(logo.getbbox());logo.thumbnail((500,330),Image.LANCZOS)
+    bg.alpha_composite(logo,((W-logo.width)//2,20))
+    bg.alpha_composite(grad(W,120,(30,50,190),(10,18,100)),(0,360))
+    d=ImageDraw.Draw(bg);d.rectangle([0,480,W,494],fill=YEL);d.rectangle([0,494,W,506],fill=RED)
+    def text(x,y,s,size,fill,maxw,w=900,st=0,sf=WHITE):
+        f=F(size,w)
+        while f.getlength(s)>maxw: size-=2;f=F(size,w)
+        d.text((x,y),s,font=f,fill=fill,anchor='mm',stroke_width=st,stroke_fill=sf)
+    text(540,422,'ભારત સેતુ ન્યૂઝ ચેનલ',76,WHITE,1010)
+    text(540,585,'જન્મદિવસની',94,BLUE,900,st=10)
+    text(540,715,'હાર્દિક શુભકામનાઓ',112,RED,1030,st=12)
+    # photo
+    im=Image.open(src).convert('RGB').crop(box).resize((590,690),Image.LANCZOS)
+    im=ImageEnhance.Sharpness(im).enhance(1.25)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0));ImageDraw.Draw(sh).rounded_rectangle([44,806,674,1536],34,fill=(60,30,0,110))
+    bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    d=ImageDraw.Draw(bg);d.rounded_rectangle([30,790,660,1520],34,fill=WHITE,outline=RED,width=8)
+    m=Image.new('L',(590,690),0);ImageDraw.Draw(m).rounded_rectangle([0,0,589,689],20,fill=255)
+    bg.paste(im,(50,810),m)
+    cake=Image.open('cake.png');k=410/cake.width;cake=cake.resize((410,int(cake.height*k)),Image.LANCZOS)
+    bg.alpha_composite(cake,(664,830))
+    d=ImageDraw.Draw(bg)
+    d.rounded_rectangle([712,1360,1032,1450],45,fill=BLUE,outline=YEL,width=5)
+    text(872,1405,'તા. 1/1/2027',44,WHITE,290)
+    ro=Image.open('roses.png');ro=ro.resize((220,int(ro.height*220/ro.width)),Image.LANCZOS)
+    bg.alpha_composite(ro,(-24,1385));bg.alpha_composite(ro.transpose(Image.FLIP_LEFT_RIGHT),(480,1385))
+    d=ImageDraw.Draw(bg)
+    # name
+    d.rounded_rectangle([20,1500,1060,1612],30,fill=RED,outline=WHITE,width=6)
+    text(540,1556,name,84,WHITE,960)
+    d.rounded_rectangle([110,1604,970,1668],20,fill=YEL)
+    text(540,1636,post,42,BLUE,820)
+    d.rounded_rectangle([40,1684,1040,1818],24,fill=WHITE,outline=BLUE,width=5)
+    text(540,1724,msg[0],38,BLUE,940,700);text(540,1777,msg[1],38,RED,940,700)
+    bg.alpha_composite(grad(W,88,(30,50,190),(10,18,100)),(0,1832))
+    d=ImageDraw.Draw(bg);d.rectangle([0,1826,W,1832],fill=YEL)
+    text(540,1876,'ભારત સેતુ ન્યુઝ પરિવાર તરફથી',46,YEL,760)
+    bg.convert('RGB').save(out,quality=95)
+make('rj.jpg',(650,430,1204,1078),'રજાક નાયા','જિલ્લા પત્રકાર, ગીર સોમનાથ',('ઉપરવાળો તમારી બધી મનોકામના પૂરી કરે,','ખૂબ પ્રગતિ કરો અને સમાજમાં નામ રોશન કરો!'),'BharatSetu_Birthday_Rajak_Naya.jpg')
+make('ref.jpg',(38,328,636,1028),'એન. વિશ્વકર્મા','પત્રકાર, ભચાઉ (કચ્છ)',('કુળદેવી અને ઇષ્ટદેવ તમારી મનોકામના પૂરી કરે,','વિશ્વકર્મા સમાજમાં તમારું નામ રોશન થાય!'),'BharatSetu_Birthday_N_Vishwakarma.jpg')
+a=Image.open('BharatSetu_Birthday_Rajak_Naya.jpg');b=Image.open('BharatSetu_Birthday_N_Vishwakarma.jpg')
+c=Image.new('RGB',(2180,1920),(80,80,80));c.paste(a,(0,0));c.paste(b,(1100,0));c.resize((1308,1152)).save('both.jpg')
