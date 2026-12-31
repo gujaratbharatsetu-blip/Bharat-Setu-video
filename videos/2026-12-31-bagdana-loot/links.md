@@ -7,3 +7,5 @@
 
 Instagram Reel: https://www.instagram.com/reel/Dhm_tDGTyNR/ (location બગદાણા)
 Facebook Reel: https://www.facebook.com/reel/2155080548707508 (location Bagdana, cover set)
+X: posted 31 Dec (Buffer post 6b362ea42d966fc1e31fe04f)
+All platforms done; nothing left.
