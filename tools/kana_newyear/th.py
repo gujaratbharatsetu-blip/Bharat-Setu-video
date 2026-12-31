@@ -1,0 +1,10 @@
+exec(open('ov.py').read().split("o=Image.new")[0])
+im=Image.open('f.png').convert('RGBA'); g=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(g)
+for y in range(1250,H): d.line([(0,y),(W,y)],fill=(30,0,0,int(215*min(1,(y-1250)/250))))
+im.alpha_composite(g); d=ImageDraw.Draw(im)
+def T(y,t,s,c):
+    f=font(s)
+    while d.textlength(t,font=f)>W-70: s-=2; f=font(s)
+    d.text((W/2,y),t,font=f,fill=c,anchor='mm',stroke_width=8,stroke_fill=(60,0,0,255))
+T(1500,'કાના તું તો ભારે',150,(255,215,70,255)); T(1665,'નવા વર્ષનું રાધા કૃષ્ણ ગીત',72,(255,255,255,255))
+im.convert('RGB').save('Thumbnail_Kana.jpg',quality=92)
