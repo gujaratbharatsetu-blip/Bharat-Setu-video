@@ -18,12 +18,14 @@ def make(kind,name,sub,out):
     ti=ti.rotate(5.3,expand=True,resample=Image.BICUBIC);bg.alpha_composite(ti,((W-ti.width)//2,390-ti.height//2))
     fw,fh=480,1080;fx,fy=34,600
     ph=Image.new('RGBA',(fw,fh))
-    s=Image.radial_gradient('L').resize((1200,2000)).crop((360,640,840,1720))
-    ph.paste(Image.composite(Image.new('RGB',(fw,fh),(12,22,70)),Image.new('RGB',(fw,fh),(70,110,200)),s),(0,0))
+    G=R+'assets/generated/2026-12-25-christmas-gujarat/'
+    if kind=='rj': sc=Image.open(G+'santa_somnath.jpg').convert('RGB').crop((772,0,1152,855))
+    else: sc=Image.open(G+'santa_kutch.jpg').convert('RGB').crop((845,140,1152,831))
+    ph.paste(ImageEnhance.Sharpness(sc.resize((fw,fh),Image.LANCZOS)).enhance(1.25),(0,0))
     c=cut(kind);c=c.crop(c.getbbox())
-    h=1180 if kind=='rj' else 820
+    h=900 if kind=='rj' else 640
     p=c.resize((int(c.width*h/c.height),h),Image.LANCZOS)
-    x=(fw-p.width)//2;y=50 if kind=='rj' else fh-h
+    x=(fw-p.width)//2-(40 if kind=='rj' else 0);y=fh-int(h*(.80 if kind=='rj' else 1))
     ph.alpha_composite(p.crop((max(0,-x),0,min(p.width,fw-x),min(p.height,fh-y))),(max(0,x),y))
     bg.paste(ph,(fx,fy))
     d=ImageDraw.Draw(bg);d.rectangle([fx-6,fy-6,fx+fw+5,fy+fh+5],outline=WHITE,width=8)
