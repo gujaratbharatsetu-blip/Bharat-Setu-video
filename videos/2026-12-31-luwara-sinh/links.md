@@ -8,3 +8,5 @@ YouTube long: https://youtu.be/2BdhYfGO21g (Studio વિગતો ભરાઈ 
 
 - YouTube Short: https://youtube.com/shorts/7y17Ag_nyG4 (Studio: Related video, કવર, પ્લેલિસ્ટ, ટૅગ, લોકેશન ભરાઈ ગયા)
 - Instagram વિડિયો આપી દીધો; લિંક બાકી
+- Instagram: https://www.instagram.com/reel/DhnfmBQRLMR/ (ચેક થયું; લોકેશન Savarkundla ઉમેર્યું)
+- WhatsApp પ્લેટ અને મેસેજ આપ્યા; Facebook અને X બાકી
