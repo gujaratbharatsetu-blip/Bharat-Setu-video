@@ -10,6 +10,7 @@ Read this first in a new chat about the app. No keys, names or phone numbers bel
 
 ## Google Apps Script (Google account of the channel, u/1; never the salon account u/0)
 - "Bharat Setu Login": source `tools/login/Code.gs`. Live is Version 11 (28 Dec 2026, 07:42). Changing the file here does nothing until it is pasted into the project, saved, and deployed: Deploy > Manage deployments > pencil > **New version** > Deploy. Check that the version number went up. Fetch the code by commit hash.
+- Google Play reviewer test login (31 Dec 2026): `reviewer()` in Code.gs makes a made-up number and code, kept in Script properties and in the private sheet tab "Google ટેસ્ટ". The owner types them into Play Console > Sign-in details. Never write them here.
 - "Bharat Setu Stats": source `tools/stats/Code.gs`, runs every 5 minutes.
 - Do not open Project settings: the secret keys are shown there. Names and numbers are only in the private sheet and the admin app.
 - Limits: 100 OTPs a day, 4 per number (`DAY_MAX`, `NUM_MAX`).

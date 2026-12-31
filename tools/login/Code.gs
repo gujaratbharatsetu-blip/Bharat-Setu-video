@@ -64,13 +64,26 @@ const phone = d => /^[0-9a-f]{16}$/.test(String(d || '')) ? d : '';
 const newref = (rf, n, m, u, dv) => { const T = team(rf); if (!T || T[2] === m) return 0; const h = hex(Utilities.computeHmacSha256Signature('m' + m, PR.getProperty('SECRET'))).slice(0, 24), old = rows(RR); if (old.some(x => x[5] === h)) return 0; dv = phone(dv);
   book(RR, ['જોડાયા', 'રેફરન્સ ID', 'નામ', 'મોબાઇલ', 'કોડ', 'નિશાની', 'ફોન', 'એપ પહેલી વાર ખોલી', 'એપ છેલ્લે ખોલી', 'કેટલી વાર', 'એ જ ફોન']).appendRow([now(), T[0], n, m, u, h, dv, '', '', '0', dv && old.some(x => x[6] === dv) ? '1' : '']); return 1; };
 const rteam = () => { const d = now().slice(0, 10), R = rows(RR); return rows(RT).map(t => { const o = { id: t[0], n: t[1], m: t[2], d: t[3], on: +t[4], t: 0, mo: {} }; R.forEach(x => { if (x[1] !== t[0]) return; const k = x[0].slice(3, 10), c = o.mo[k] = o.mo[k] || { l: 0 }; c.l++; const s = rstate(x); c[s] = (c[s] || 0) + 1; if (x[0].slice(0, 10) === d) o.t++; }); return o; }); };
+// Google Play reviewers cannot receive an SMS: one made-up number with its own code, kept only in Script properties and in the private sheet, never in this file.
+// Run reviewer() once from the editor. To switch the test login off, delete TEST_NUM and TEST_CODE there.
+function reviewer() {
+  if (!PR.getProperty('TEST_NUM') || !PR.getProperty('TEST_CODE')) { const h = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid()));
+    PR.setProperties({ TEST_NUM: '6' + String(parseInt(h.slice(0, 8), 16) % 1e9).padStart(9, '0'), TEST_CODE: String(100000 + parseInt(h.slice(8, 16), 16) % 900000) }); }
+  const S = SpreadsheetApp.openById(PR.getProperty('SHEET')), t = S.getSheetByName('Google ટેસ્ટ') || S.insertSheet('Google ટેસ્ટ');
+  t.getRange('B:B').setNumberFormat('@'); t.getRange(1, 1, 2, 2).setValues([['ટેસ્ટ મોબાઇલ નંબર', PR.getProperty('TEST_NUM')], ['ટેસ્ટ કોડ', PR.getProperty('TEST_CODE')]]); t.setColumnWidth(1, 200).setColumnWidth(2, 160);
+  console.log('OK');
+}
 const A = {
-  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; if (q.rf && !team(q.rf)) throw 'ref'; return { r: sendotp(m, 'r') }; },
+  otp(q) { const m = mob(q.m); if (q.adm && m !== OWNER) throw 'owner'; if (q.rf && !team(q.rf)) throw 'ref'; if (!q.adm && !q.rf && m === PR.getProperty('TEST_NUM')) { const id = 'test-' + Utilities.getUuid(); CacheService.getScriptCache().put('r' + id, m, 600); return { r: id }; } // no SMS
+    return { r: sendotp(m, 'r') }; },
   ok(q) { const m = CacheService.getScriptCache().get('r' + q.r); if (!m) throw 'late'; if (q.adm && m !== OWNER) throw 'owner'; const n = q.adm ? 'માલિક' : text(q.n, 40); if (n.length < 2) throw 'name';
     if (!/^\d{4,6}$/.test(q.c)) throw 'code';
-    checkotp(q.r, q.c, 'r');
+    const test = String(q.r).indexOf('test-') === 0;
+    if (test) { const C = CacheService.getScriptCache(), f = +C.get('tf') || 0; if (q.adm || m !== PR.getProperty('TEST_NUM')) throw 'code'; if (f >= 20) throw 'many';
+      if (q.c !== PR.getProperty('TEST_CODE')) { C.put('tf', String(f + 1), 21600); throw 'code'; } C.remove('r' + q.r); }
+    else checkotp(q.r, q.c, 'r');
     const t = tab('લોકો'), v = t.getDataRange().getValues(), i = v.findIndex(x => String(x[1]) === m); let u, rf = 0;
-    if (i > 0) { u = v[i][3]; if (!q.adm) { t.getRange(i + 1, 1).setValue(n); if (v[i][6]) t.getRange(i + 1, 7).setValue(''); } } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); if (q.rf && !q.adm) rf = newref(q.rf, n, m, u, q.dv); }
+    if (i > 0) { u = v[i][3]; if (!q.adm) { t.getRange(i + 1, 1).setValue(n); if (v[i][6]) t.getRange(i + 1, 7).setValue(''); } } else { u = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid())).slice(0, 12); t.appendRow([n, m, now(), u]); if (q.rf && !q.adm && !test) rf = newref(q.rf, n, m, u, q.dv); }
     return { t: q.adm ? asign(u) : sign(u), n: n, rf: rf }; },
   // The installed app was opened by a logged-in person: the time goes to their row, and to the reference ID if they came through one
   act(q) { const w = who(q.t), T = Date.now(), dv = phone(q.dv); mark(w.u, String(T), ''); const t = book(RR), v = t ? t.getDataRange().getDisplayValues() : [], i = v.findIndex((x, n) => n && x[4] === w.u); if (i < 1) return {}; const x = v[i];
