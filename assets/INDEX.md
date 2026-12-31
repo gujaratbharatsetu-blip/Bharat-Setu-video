@@ -786,3 +786,6 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `videos/2027-01-01-kana-newyear/`: final 60 s 9:16 video, thumbnail, cover, logo board. AI visuals
 - `tools/kana_newyear/`: build scripts
 - YouTube https://youtube.com/shorts/gq-6gnMEzdk | Instagram https://www.instagram.com/reel/Dhn7au-xJVP/ | Facebook https://www.facebook.com/reel/4153355821634955 | X posted
+
+## Jesar Shantinagar leopard attack (1 Jan 2027)
+- `videos/2027-01-01-jesar-dipdo/`: reporter Aslam Gaha; 9:16 highlight (YouTube + Instagram), voice, builder, thumbnail, source clips. Long video pending script OK.
