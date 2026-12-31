@@ -788,7 +788,7 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - YouTube https://youtube.com/shorts/gq-6gnMEzdk | Instagram https://www.instagram.com/reel/Dhn7au-xJVP/ | Facebook https://www.facebook.com/reel/4153355821634955 | X posted
 
 ## Jesar Shantinagar leopard attack (1 Jan 2027)
-- `videos/2027-01-01-jesar-dipdo/`: reporter Aslam Gaha; 9:16 highlight (YouTube + Instagram), voice, builder, thumbnail, source clips. Long video pending script OK.
+- `videos/2027-01-01-jesar-dipdo/`: reporter Aslam Gaha; 9:16 highlight (YouTube + Instagram), voice, builder, thumbnail, source clips. Long 16:9 video built.
 
 ## Official letterhead (confirmed by owner, 1 Jan 2027)
 - Always use `assets/posters/newyear_2027_letters/ny.py` header/footer with the standard logo `assets/brand/bharat_setu_logo.png`. Do not swap in festival or New Year logos
