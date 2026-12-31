@@ -775,3 +775,4 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - posters/Magazine_*, Poster_*, Newspaper_* (Rajak Naya, N. Vishwakarma), 31 Dec 2026, builder posters/birthday_cards_v2.py
 - posters/Heavy_Rajak_Naya.jpg, Heavy_N_Vishwakarma.jpg, 31 Dec 2026, builder posters/birthday_cards_heavy.py
 - posters/Poem_Rajak_Naya.jpg, Poem_N_Vishwakarma.jpg (channel theme + original poem), 31 Dec 2026, builder posters/birthday_cards_poem.py
+- posters/Ring_Rajak_Naya.jpg, Ring_N_Vishwakarma.jpg (gold glitter + ring theme), 31 Dec 2026, builder posters/birthday_cards_ring.py
