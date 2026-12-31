@@ -103,7 +103,7 @@ def live(tok,last=''):
     if not on: return '',''
     i=max(on,key=lambda i:i.get('liveStreamingDetails',{}).get('actualStartTime','')); return i['id'],i['snippet']['title']
 # Reporters: page name -> how their name is written in video descriptions
-REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani','kishor':r'કિશોર\S*\s+(?:બાબુ\S*\s+)?ડબગર|Kishor\S*\s+(?:Babu\S*\s+)?Dabgar','narsinh':r'(?<![\w.])એન\.?\s*વિશ્વકર્મા|(?<![\w.])N\.?\s*Vish?wakarma|નરસ(?:િં|ીં|િ|ી)\S*\s+(?:હરિ\S*\s+)?સુથાર|Narsin\S*\s+(?:Hari\S*\s+)?Suthar'}
+REP={'rasid':r'રસીદ\S*\s+સુમરા|Rasid\S*\s+Sumra','aslam':r'અસ્લમ\S*\s+ગાહા|Aslam\S*\s+Gaha','nayan':r'નયન\S*\s+રાવ?રાણી|Nayan\S*\s+Rav?rani','chirag':r'ચિરાગ\S*\s+સોલંકી|Chirag\S*\s+Solanki','rajak':r'રજાક\S*\s+નાયા|Raj+ak\S*\s+Naya','abbas':r'અબ્બાસ\S*\s+(?:બરકત\S*\s+)?ર(?:વ|ાવ)જાણી|Abb?as\S*\s+(?:Barkat\S*\s+)?Rav?jani','kishor':r'કિશોર\S*\s+(?:બાબુ\S*\s+)?ડબગર|Kishor\S*\s+(?:Babu\S*\s+)?Dabgar','narsinh':r'(?<![\w.])એન\.?\s*વિશ્વકર્મા|(?<![\w.])N\.?\s*Vish?wakarma|નરસ(?:િં|ીં|િ|ી)\S*\s+(?:હરિ\S*\s+)?સુથાર|Narsin\S*\s+(?:Hari\S*\s+)?Suthar'}
 # 3D Setu: the channel's 3D explainer videos (a: 1), shown on their own page. Found by these words in the title or description; others can be listed by hand
 D3=r'(?:3\s?-?\s?D|૩ડી|3ડી|થ્રી\s?ડી)\s*(?:સેતુ|એનિમેશન|એનીમેશન|Setu|Animat|Explain)|#3D\w*'; D3ID={'KUES2WOjBEY'}
 def details(tok,vs):
