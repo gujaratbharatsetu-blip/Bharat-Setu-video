@@ -1,3 +1,3 @@
 # Links
 - YouTube Short: https://youtube.com/shorts/cVjYBG-LRAc
-- Instagram: awaited
+- Instagram: https://www.instagram.com/reel/Dhmb0kfR276/
