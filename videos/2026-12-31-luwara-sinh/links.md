@@ -3,4 +3,5 @@
 CCTV તારીખ: 31-12-2026, 3:06 AM.
 વૉઇસ: tools/luwara_sinh/voice.mp3 (ફરી જનરેટ ન કરવો). Short/Insta સવાલ 95.59 s થી અંત સુધી.
 બિલ્ડર: tools/luwara_sinh (python3 mk.py; python3 k.py; python3 cover.py; voice.wav = tools/voice_clean.sh)
-સ્થિતિ: YouTube long આપ્યો; Short, Instagram, WhatsApp, Facebook, X બાકી.
+YouTube long: https://youtu.be/2BdhYfGO21g (Studio વિગતો ભરાઈ ગઈ)
+સ્થિતિ: Short આપ્યો (tools/luwara_sinh/short.py yt, cover_v.py); Instagram, WhatsApp, Facebook, X બાકી.
