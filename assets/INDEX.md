@@ -780,3 +780,4 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 
 ## New Year 2027 letters to reporters (31 Dec 2026)
 - `assets/posters/newyear_2027_letters/`: one letterhead greeting letter per reporter (8), combined PDF and builder `ny.py` (reusable letterhead)
+- `assets/people/aslam_gaha_reporter.jpg`: Aslam Gaha (અસ્લમ ગાહા), associate reporter, Amreli; portrait on white, from user (1 Jan 2027)
