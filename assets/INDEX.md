@@ -777,3 +777,6 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - posters/Poem_Rajak_Naya.jpg, Poem_N_Vishwakarma.jpg (channel theme + original poem), 31 Dec 2026, builder posters/birthday_cards_poem.py
 - posters/Ring_Rajak_Naya.jpg, Ring_N_Vishwakarma.jpg (gold glitter + ring theme), 31 Dec 2026, builder posters/birthday_cards_ring.py
 - posters/Letter_Rajak_Naya.jpg, Letter_N_Vishwakarma.jpg (greeting letter), 1 Jan 2027, builder posters/birthday_cards_letter.py
+
+## New Year 2027 letters to reporters (31 Dec 2026)
+- `assets/posters/newyear_2027_letters/`: one letterhead greeting letter per reporter (8), combined PDF and builder `ny.py` (reusable letterhead)
