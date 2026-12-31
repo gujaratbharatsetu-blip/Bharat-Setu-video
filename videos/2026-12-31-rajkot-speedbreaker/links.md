@@ -1,6 +1,6 @@
 # રાજકોટ લક્ષ્મીનગર સ્પીડ બ્રેકર (31 Dec 2026)
 Reporter: નયનભાઈ રાવરાણી, રાજકોટ જિલ્લા રિપોર્ટર. Highlight A chosen. Voice: ElevenLabs Ritesh, eleven_v4, one take (tools/rajkot_speedbreaker/voice.mp3, 882 credits). Builders: k.py, short.py yt|ig, cover.py, cut.py.
-Status: files built; nothing uploaded yet.
+Status: published everywhere (31 Dec 2026).
 
 ## Facts
 - Application 29/12/2026 to City Engineer RMC Central Zone, by મનોજભાઈ એલ અમરેલીયા (AAP ward 13 president), inward 2052.
