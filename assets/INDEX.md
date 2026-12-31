@@ -793,3 +793,4 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 ## Official letterhead (confirmed by owner, 1 Jan 2027)
 - Always use `assets/posters/newyear_2027_letters/ny.py` header/footer with the standard logo `assets/brand/bharat_setu_logo.png`. Do not swap in festival or New Year logos
 - Viewers letter BSN/2027/09: `assets/posters/newyear_2027_viewers/` (build `hd.py`, 600 dpi)
+- videos/2027-01-01-jesar-dipdo/: long 16:9 video built 1 Jan 2027 (71.8 s), builder long.py; not uploaded
