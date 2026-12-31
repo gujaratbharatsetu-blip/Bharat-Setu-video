@@ -770,3 +770,4 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/posters/BharatSetu_Birthday_Rajak_Naya.jpg`, `BharatSetu_Birthday_N_Vishwakarma.jpg`: 1080x1920
 - `assets/people/rajak_naya_full_red_shirt.jpg`: Rajak Naya full photo, red shirt (sent by owner 31 Dec 2026)
 - `assets/posters/reference_birthday_style_vishwakarma.jpg`: birthday card style the owner wants (rich, colourful; not the plain style); builder `assets/posters/birthday_card_builder.py`
+- `assets/posters/birthday_card_news_theme.py` (+ `birthday_cake_cutout.png`): channel-theme birthday story card (red intro look, district map, lower third), 31 Dec 2026
