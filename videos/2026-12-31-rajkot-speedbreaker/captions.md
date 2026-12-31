@@ -23,7 +23,7 @@ Rajkot news, રાજકોટ સમાચાર, Laxminagar underbridge, લ�
 રાજકોટ: રસ્તો નવો, પણ બ્રેક ક્યાં? 🚧 | Rajkot Speed Breaker #Shorts
 
 ### ડિસ્ક્રિપ્શન
-પૂરો અહેવાલ 👉 {LONG_LINK}
+પૂરો અહેવાલ 👉 https://youtu.be/xYlJH3H2iyA
 
 લક્ષ્મીનગર અંડરબ્રિજ પાસે સ્પીડ બ્રેકરની માંગ. અરજી પહોંચી ગઈ, બમ્પ ક્યારે પહોંચશે? કોમેન્ટમાં લખો.
 Speed breaker demand near Laxminagar underbridge, Rajkot.
@@ -44,4 +44,4 @@ Rajkot: speed breaker demand near Laxminagar underbridge.
 ## 4. WhatsApp મેસેજ
 🚧 રાજકોટ: નવો રોડ, પણ બ્રેક ક્યાં? લક્ષ્મીનગર અંડરબ્રિજ પાસે સ્પીડ બ્રેકરની માંગ.
 📝 અહેવાલ: નયનભાઈ રાવરાણી, રાજકોટ જિલ્લા રિપોર્ટર
-પૂરો અહેવાલ 👉 {LONG_LINK}
+પૂરો અહેવાલ 👉 https://youtu.be/xYlJH3H2iyA

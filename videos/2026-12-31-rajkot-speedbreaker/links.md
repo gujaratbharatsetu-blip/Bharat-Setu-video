@@ -13,3 +13,9 @@ Status: files built; nothing uploaded yet.
 
 ## YouTube details to fill
 Playlists Rajkot News + Gujarat and India News; location Rajkot; recording date 29 Dec 2026; language Gujarati; paid promotion No; AI use No; end screen + card; Short: related video = long.
+
+## Upload status (31 Dec 2026)
+- YouTube long: https://youtu.be/xYlJH3H2iyA (public; playlists Gujarat and India + Rajkot News, tags, location Rajkot, recording date 29 Dec, paid No, AI No, end screen 1:54, Rajkot News card 1:00)
+- YouTube Short: https://youtube.com/shorts/DpT5Eoj37WE (cover, related = long, same playlists, tags, location, date, paid No, AI No)
+- Instagram: video, cover, caption given; link awaited
+- Then: WhatsApp plate + message, Facebook, X
