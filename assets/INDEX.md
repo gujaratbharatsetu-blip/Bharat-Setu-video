@@ -760,3 +760,8 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/photos/jetpur_chinese_dori/c1.mp4, c3.mp4`: police station footage, 194 firkis on table (Jetpur City Police)
 - `tools/jetpur_chinese_dori/`: k.py (long), s.py (yt|ig), cv.py, th.py, voice.mp3 (ElevenLabs, 944 credits, do not regenerate)
 - Facts: 4 booked, 164 Mono Sky + 30 German Technology, Rs 77,600, PI A. D. Parmar, BNS 223/54, GP Act 131; no reporter (news desk)
+
+## Bagdana ₹6,500 robbery complaint (Mahuva, Bhavnagar), 31 Dec 2026
+- `assets/photos/bagdana_loot/`: 4 own clips, civilians already blurred (police station, spot reconstruction). Raw clips are deliberately not stored
+- `tools/mahuva_loot/`: builder; `officer_up.png` police officer cutout (name not known, never label). One accused is a minor: never identify
+- `videos/2026-12-31-bagdana-loot/`: long 98 s, Short 17 s, Instagram 17 s, thumbnail, covers, WhatsApp plate
