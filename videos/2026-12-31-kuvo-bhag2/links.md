@@ -7,5 +7,5 @@
 - X: ભાગ 1 અને 2 પોસ્ટ થયા (31 Dec 2026)
 - ભાગ 1 YouTube: https://www.youtube.com/watch?v=F1YlSClIyhs
 
-## YouTube ભાગ 2 માં બાકી (Studio)
-Related video = ભાગ 1, AI use Yes, location Gujarat, recording date 31-12-2026, paid promotion No
+## YouTube ભાગ 2 (Studio)
+બધી વિગતો ભરાઈ અને સેવ થઈ (31 Dec 2026).
