@@ -765,3 +765,6 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/photos/bagdana_loot/`: 4 own clips, civilians already blurred (police station, spot reconstruction). Raw clips are deliberately not stored
 - `tools/mahuva_loot/`: builder; `officer_up.png` police officer cutout (name not known, never label). One accused is a minor: never identify
 - `videos/2026-12-31-bagdana-loot/`: long 98 s, Short 17 s, Instagram 17 s, thumbnail, covers, WhatsApp plate
+
+## Birthday story cards, 1 Jan 2027 (Rajak Naya, N. Vishwakarma)
+- `assets/posters/BharatSetu_Birthday_Rajak_Naya.jpg`, `BharatSetu_Birthday_N_Vishwakarma.jpg`: 1080x1920
