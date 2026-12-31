@@ -32,19 +32,20 @@ def make(cutf,ph,dist,name,post,out,dx=0,cx=818):
         while f.getlength(s)>maxw: size-=2;f=F(size,w)
         if sh: d.text((x+4,y+6),s,font=f,fill=(70,0,8),anchor=anchor)
         d.text((x,y),s,font=f,fill=fill,anchor=anchor)
-    # logo plate
-    poly(bg,[(252,36),(866,36),(828,372),(214,372)],WHITE)
-    logo=Image.open(R+'assets/brand/bharat_setu_logo.png').convert('RGBA');logo=logo.crop(logo.getbbox());logo.thumbnail((470,316),Image.LANCZOS)
-    bg.alpha_composite(logo,((W-logo.width)//2,48))
+    logo=Image.open(R+'assets/brand/bharat_setu_logo.png').convert('RGBA');logo=logo.crop(logo.getbbox());logo=logo.resize((590,int(logo.height*590/logo.width)),Image.LANCZOS)
+    lx,ly=(W-logo.width)//2,30
+    a=Image.new('L',(W,H),0);a.paste(logo.getchannel('A'),(lx,ly+10))
+    sh=Image.new('RGBA',(W,H),(40,0,6,0));sh.putalpha(a.filter(ImageFilter.GaussianBlur(18)).point(lambda v:int(v*0.75)));bg.alpha_composite(sh)
+    bg.alpha_composite(logo,(lx,ly))
     d=ImageDraw.Draw(bg)
     # headline
-    text(540,455,'જન્મદિવસની',100,WHITE,900,sh=True)
-    poly(bg,[(0,548),(1080,520),(1080,668),(0,696)],NAVY)
-    d=ImageDraw.Draw(bg);d.line([(0,548),(1080,520)],fill=WHITE,width=4)
-    text(540,610,'હાર્દિક શુભેચ્છાઓ',100,YEL,980)
+    text(540,545,'જન્મદિવસની',100,WHITE,900,sh=True)
+    poly(bg,[(0,630),(1080,602),(1080,740),(0,768)],NAVY)
+    d=ImageDraw.Draw(bg);d.line([(0,630),(1080,602)],fill=WHITE,width=4)
+    text(540,687,'હાર્દિક શુભેચ્છાઓ',100,YEL,980)
     # person
     c=Image.open(cutf).convert('RGBA');k=ph/c.height;c=c.resize((int(c.width*k),ph),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2))
-    y0=710;c=c.crop((0,0,c.width,min(c.height,1500-y0)))
+    y0=780;c=c.crop((0,0,c.width,min(c.height,1500-y0)))
     x=(W-c.width)//2+dx
     a=Image.new('L',(W,H),0);a.paste(c.getchannel('A'),(x,y0))
     glow=Image.new('RGBA',(W,H),(255,255,255,0));glow.putalpha(a.filter(ImageFilter.GaussianBlur(22)).point(lambda v:min(255,int(v*0.9))));bg.alpha_composite(glow)
@@ -66,7 +67,7 @@ def make(cutf,ph,dist,name,post,out,dx=0,cx=818):
     bg.convert('RGB').save(out,quality=95)
 names=[n for n,_ in DIST]
 print([n for n in names if 'ગીર' in n or 'કચ્છ' in n])
-make('rj_cut.png',1120,'ગીર સોમનાથ','રજાક નાયા','જિલ્લા પત્રકાર, ગીર સોમનાથ','BharatSetu_Birthday_Rajak_Naya.jpg',dx=230,cx=40)
-make('vk_cut.png',800,'કચ્છ','એન. વિશ્વકર્મા','પત્રકાર, ભચાઉ (કચ્છ)','BharatSetu_Birthday_N_Vishwakarma.jpg')
+make('rj_cut.png',1050,'ગીર સોમનાથ','રજાક નાયા','જિલ્લા પત્રકાર, ગીર સોમનાથ','BharatSetu_Birthday_Rajak_Naya.jpg',dx=230,cx=40)
+make('vk_cut.png',730,'કચ્છ','એન. વિશ્વકર્મા','પત્રકાર, ભચાઉ (કચ્છ)','BharatSetu_Birthday_N_Vishwakarma.jpg')
 a=Image.open('BharatSetu_Birthday_Rajak_Naya.jpg');b=Image.open('BharatSetu_Birthday_N_Vishwakarma.jpg')
 c=Image.new('RGB',(2180,1920),(80,80,80));c.paste(a,(0,0));c.paste(b,(1100,0));c.resize((1308,1152)).save('both.jpg')
