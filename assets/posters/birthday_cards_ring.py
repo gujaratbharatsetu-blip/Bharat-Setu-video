@@ -51,7 +51,21 @@ def make(kind,name,sub,out,seed):
     d.rectangle([0,1825,W,H],fill=BR);d.rectangle([0,1825,W,1833],fill=WHITE)
     d.text((40,1878),'ગુજરાતનો અવાજ, ભારત સેતુ',font=N(34,700),fill=WHITE,anchor='lm')
     d.text((1040,1878),'01.01.2027',font=N(40,900),fill=WHITE,anchor='rm')
-    bg.convert('RGB').save(out,quality=95)
+    B=36
+    fr=Image.new('RGB',(W,H),BR);fr.paste(bg.convert('RGB').resize((W-2*B,H-2*B),Image.LANCZOS),(B,B))
+    f=N(22,900);unit='ભારત સેતુ  •  ન્યુઝ  •  '
+    def strip(L):
+        n=max(1,round(L/f.getlength(unit)));u=Image.new('RGBA',(int(f.getlength(unit)*n)+1,B))
+        ImageDraw.Draw(u).text((0,B//2),unit*n,font=f,fill=WHITE,anchor='lm')
+        return u.resize((L,B),Image.LANCZOS)
+    a=strip(W-2*B);b=strip(H-2*B)
+    for im,pos in [(a,(B,0)),(a,(B,H-B)),(b.rotate(90,expand=True),(0,B)),(b.rotate(-90,expand=True),(W-B,B))]:
+        fr.paste(im,pos,im)
+    d=ImageDraw.Draw(fr)
+    for x in (B//2,W-B//2):
+        for y in (B//2,H-B//2): d.ellipse([x-7,y-7,x+7,y+7],fill=OR)
+    d.rectangle([B-3,B-3,W-B+2,H-B+2],outline=OR,width=3)
+    fr.save(out,quality=95)
 make('rj','રજાક નાયા','જિલ્લા પત્રકાર, ગીર સોમનાથ','Ring_Rajak_Naya.jpg',3)
 make('vk','એન. વિશ્વકર્મા','પત્રકાર, ભચાઉ (કચ્છ)','Ring_N_Vishwakarma.jpg',8)
 s=Image.new('RGB',(1080,960))
