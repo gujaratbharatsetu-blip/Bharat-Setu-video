@@ -10,3 +10,6 @@ YouTube long: https://youtu.be/2BdhYfGO21g (Studio વિગતો ભરાઈ 
 - Instagram વિડિયો આપી દીધો; લિંક બાકી
 - Instagram: https://www.instagram.com/reel/DhnfmBQRLMR/ (ચેક થયું; લોકેશન Savarkundla ઉમેર્યું)
 - WhatsApp પ્લેટ અને મેસેજ આપ્યા; Facebook અને X બાકી
+- Facebook રીલ: મૂકાઈ ગઈ (post 1491212284078659_122115382701574143)
+- X: મૂકાઈ ગઈ (Buffer 6b3674a05871fb99d5ed524d)
+- સ્ટોરી પૂરી. નોંધ: Instagram કૅપ્શનમાં 5 જ હૅશટૅગ.
