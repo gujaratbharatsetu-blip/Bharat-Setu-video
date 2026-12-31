@@ -19,4 +19,5 @@ Playlists Rajkot News + Gujarat and India News; location Rajkot; recording date 
 - YouTube Short: https://youtube.com/shorts/DpT5Eoj37WE (cover, related = long, same playlists, tags, location, date, paid No, AI No)
 - Instagram: https://www.instagram.com/reel/DhmitVoRcZu/ (caption and cover ok, location Rajkot, Gujarat added)
 - WhatsApp plate and message given
-- Facebook and X: awaiting OK on X text
+- Facebook Reel: https://www.facebook.com/reel/943796882087840 (location Rajkot, custom cover)
+- X: https://x.com/2062859882676793344/status/2138520119617765657
