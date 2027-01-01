@@ -1,0 +1,17 @@
+import sys,re
+src=open('hl.py').read().split('# thumbnail 16:9')[0]
+exec(src)
+im=Image.new('RGB',(W,H),(251,250,247))
+ph=ImageOps.fit(frames(35,1.0,.1)[0],(1080,1000),centering=(.45,.5));m=Image.new('L',(1080,1000),255);dm=ImageDraw.Draw(m)
+for y in range(220): dm.line((0,y,1080,y),fill=int(255*y/220))
+im.paste(ph,(0,800),m);d=ImageDraw.Draw(im)
+p=Image.open(R+'assets/people/ramanbhai_solanki_minister_cutout.png').convert('RGBA');p=p.crop(p.getbbox());k=min(620/p.width,760/p.height);p=p.resize((int(p.width*k),int(p.height*k)),Image.LANCZOS)
+put(im,p,1075-p.width,1720-p.height)
+put(im,TOLI[0],555,190)
+d.text((50,320),'જામનગર',font=F(140),fill=RED,anchor='lm')
+d.text((54,440),'રેશન દુકાન હડતાળ',font=F(58),fill=DK,anchor='lm')
+d.text((54,590),'નવા વર્ષની ભેટ',font=F(92),fill=DK,anchor='lm')
+d.text((50,750),'અનાજ બંધ!',font=F(165),fill=RED,anchor='lm')
+d.rectangle((0,1720,W,H),fill=NAVY)
+d.text((W/2,1780),'અહેવાલ: અસ્લમ ગાહા',font=F(46),fill=WH,anchor='mm');d.text((W/2,1850),'અમરેલી સહયોગી પત્રકાર',font=F(38),fill=WH,anchor='mm')
+im.save('2_YouTube_Short_Cover_Jamnagar_9x16.jpg',quality=94)
