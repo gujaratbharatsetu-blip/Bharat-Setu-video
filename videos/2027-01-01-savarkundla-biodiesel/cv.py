@@ -1,0 +1,20 @@
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+R='/tmp/w/repo/';W,H=1080,1920;RED,DK,NAVY=(190,14,28),(42,43,51),(14,30,80)
+F=lambda s:ImageFont.truetype(R+'tools/fonts/NotoGuj900.ttf',s)
+im=Image.new('RGB',(W,H),(250,249,246));b=Image.open('thbg.png').convert('RGB')
+s=1100/b.height;b=b.resize((int(b.width*s),1100),Image.LANCZOS);cx=int(b.width*.42);b=b.crop((cx-540,0,cx+540,1100))
+m=Image.new('L',(1080,1100),255);d=ImageDraw.Draw(m)
+for y in range(200): d.line((0,y,1080,y),fill=int(255*y/200))
+im.paste(b,(0,820),m)
+p=Image.open(R+'assets/people/ramanbhai_solanki_minister_cutout.png').convert('RGBA');p=p.crop(p.getbbox());p=p.resize((int(p.width*900/p.height),900),Image.LANCZOS)
+G=Image.new('L',(W,H));x,y=(W-p.width)//2+110,1920-900;G.paste(p.getchannel('A'),(x,y));im.paste('white',mask=G.filter(ImageFilter.MaxFilter(13)));im.paste(p,(x,y),p)
+l=Image.open(R+'assets/brand/bharat_setu_logo.png').convert('RGBA');l=l.crop(l.getbbox());l=l.resize((330,int(l.height*330/l.width)),Image.LANCZOS);im.paste(l,(720,60),l)
+d=ImageDraw.Draw(im)
+def t(x,y,s,z,c,w=1000):
+    while F(z).getlength(s)>w:z-=2
+    d.text((x,y),s,font=F(z),fill=c,anchor='lm',stroke_width=8,stroke_fill='white')
+t(45,360,'સાવરકુંડલા',170,RED);t(50,490,'જિ. અમરેલી  •  બાયોડીઝલ',56,DK)
+t(45,640,'સેમ્પલ ફેલ!',180,RED);t(50,785,'બે પંપ સામે ફરિયાદ',80,DK)
+d.rounded_rectangle((40,1640,1040,1830),20,fill='white');d.rectangle((40,1640,62,1830),fill=RED)
+d.text((550,1695),'પુરવઠા મંત્રી રમણભાઈ સોલંકી',font=F(52),fill=NAVY,anchor='mm');d.text((550,1775),'જવાબ આપો!',font=F(70),fill=RED,anchor='mm')
+im.save('Savarkundla_Short_Cover_9x16.jpg',quality=93)
