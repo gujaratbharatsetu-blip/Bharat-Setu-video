@@ -3,5 +3,5 @@
 - YouTube Short: https://youtube.com/shorts/ylVqH5nUvng (link in description, cover, related video, 2 playlists, tags, location Jesar, date 31 Dec, AI use No, paid No)
 - Instagram: https://www.instagram.com/reel/DhpDpVIRG45/ (location Jesar added; AI label off)
 - WhatsApp plate: 4_WhatsApp_Plate_Jesar_Dipdo.jpg (sent)
-- WhatsApp plate: pending
-- Facebook, X: pending
+- Facebook reel: https://www.facebook.com/reel/1159421470211769 (location Jesar, auto captions off)
+- X: pending (text awaiting OK)
