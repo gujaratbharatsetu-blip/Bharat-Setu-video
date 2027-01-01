@@ -799,3 +799,8 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/people/mahesh_kaswala_mla_savarkundla.jpg`, `..._cutout.png`: Mahesh Kaswala, MLA Savarkundla (from user)
 - `videos/2027-01-01-khodiyana-sinh/` (ખોડિયાણા, સાવરકુંડલા: CCTVમાં 2 સાવજ; no reporter named), builder `tools/khodiyana_sinh/`
 - assets/people/virendrasinh_jadeja_rapar_mla.jpg: વીરેન્દ્રસિંહ જાડેજા, ધારાસભ્ય, રાપર (તેમણે મોકલેલો, 1 Jan 2027)
+
+## Lathi maize fraud, 1 Jan 2027
+- `assets/people/sp_amreli_sanjay_kharat.jpg`: Sanjay Kharat, SP Amreli (from user)
+- `assets/places/amreli/lathi_police_station_1.jpg`, `_2.jpg`: Lathi police station (from user)
+- `videos/2027-01-01-lathi-makai/` (ફેસબુક મકાઈ છેતરપિંડી; ભારત સેતુ ન્યુઝ ડેસ્ક), builder `tools/lathi_makai/`
