@@ -1,0 +1,26 @@
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+R='/home/claude/repo/';W,H=1080,1920;RED,DK=(190,14,28),(42,43,51)
+F=lambda s:ImageFont.truetype(R+'tools/fonts/NotoGuj900.ttf',s)
+im=Image.new('RGB',(W,H),'white')
+h=660;ph=ImageOps.fit(Image.open('ph_rot.jpg').convert('RGB'),(W,h),Image.LANCZOS,centering=(.5,.5))
+mp=Image.open('minister.png').convert('RGBA');mp=mp.crop(mp.getbbox());mp=mp.resize((int(mp.width*480/mp.height),480),Image.LANCZOS)
+ph.paste(mp,(W-mp.width+20,h-mp.height),mp)
+m=Image.new('L',(W,h),255);d=ImageDraw.Draw(m)
+for y in range(70): d.line((0,y,W,y),fill=int(255*y/70)); d.line((0,h-1-y,W,h-1-y),fill=int(255*y/70))
+im.paste(ph,(0,340),m)
+l=Image.open(R+'assets/brand/bharat_setu_logo.png').convert('RGBA');l=l.crop(l.getbbox());l.thumbnail((420,300),Image.LANCZOS);im.paste(l,((W-l.width)//2,40),l)
+d=ImageDraw.Draw(im);d.rectangle((0,0,W,16),fill=RED)
+def t(x,y,s,z,c,a='mm',w=1010):
+    while F(z).getlength(s)>w:z-=2
+    d.text((x,y),s,font=F(z),fill=c,anchor=a)
+lab='રામગઢ, તા. ધારી • અમરેલી';n=F(40).getlength(lab)
+d.rounded_rectangle((40,350,40+n+70,432),14,fill=RED);t(75+n/2,391,lab,40,'white')
+t(540,1085,'વાડીમાંથી મળ્યો દીપડો',96,DK)
+t(540,1240,'મોતનું કારણ શું?',96,RED)
+for i,s in enumerate(['4-5 વર્ષના દીપડાનો મૃતદેહ','પ્રાથમિક તારણ: ઇનફાઇટ','સાચું કારણ પીએમ રિપોર્ટ પછી']):
+    y=1370+i*76;d.ellipse((50,y-11,72,y+11),fill=RED);t(100,y,s,46,DK,'lm',930)
+d.rounded_rectangle((70,1640,1010,1732),14,fill='white',outline=(200,200,200),width=3)
+d.rounded_rectangle((70,1640,260,1732),14,fill=RED);t(165,1686,'અહેવાલ',44,'white')
+t(635,1686,'અસ્લમ ગાહા, અમરેલી સહયોગી પત્રકાર',42,DK,w=720)
+d.rectangle((0,1800,W,H),fill=RED);t(540,1860,'પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ',48,'white')
+im.save('4_WhatsApp_Plate_Dhari_Dipdo.jpg',quality=94)
