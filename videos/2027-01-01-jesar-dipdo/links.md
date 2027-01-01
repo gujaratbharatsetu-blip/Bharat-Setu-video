@@ -4,4 +4,6 @@
 - Instagram: https://www.instagram.com/reel/DhpDpVIRG45/ (location Jesar added; AI label off)
 - WhatsApp plate: 4_WhatsApp_Plate_Jesar_Dipdo.jpg (sent)
 - Facebook reel: https://www.facebook.com/reel/1159421470211769 (location Jesar, auto captions off)
-- X: pending (text awaiting OK)
+- X: https://twitter.com/BharatSetunews/status/2138876618772738505
+
+બધી જગ્યાએ પોસ્ટ પૂરી (1 Jan 2027, 11:25 IST). નોંધ: FB create_reel પછી Edit reel માં લોકેશન ભરવું અને auto captions બંધ કરવા.
