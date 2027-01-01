@@ -804,3 +804,9 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - `assets/people/sp_amreli_sanjay_kharat.jpg`: Sanjay Kharat, SP Amreli (from user)
 - `assets/places/amreli/lathi_police_station_1.jpg`, `_2.jpg`: Lathi police station (from user)
 - `videos/2027-01-01-lathi-makai/` (ફેસબુક મકાઈ છેતરપિંડી; ભારત સેતુ ન્યુઝ ડેસ્ક), builder `tools/lathi_makai/`
+
+## ધોરાજી ટાઉનહોલ (1 જાન્યુઆરી 2027)
+- people/padalia_mla_dhoraji.jpg, padalia_cut.png: ધારાસભ્ય ડૉ. મહેન્દ્ર પાડલિયા
+- people/vaghela_chief_officer_banner_keshod2023.jpg, vaghela_cut.png: ચીફ ઓફિસર મુકેશ વાઘેલા (યુઝરે ઓળખ આપી; 2023નું કેશોદ બેનર)
+- people/chavda_cut.png: પ્રશાંત ચાવડા (બાઈટમાંથી)
+- people/dhoraji_2027-01-01_unnamed.jpg: યુઝરે આપેલો ફોટો, નામ જણાવ્યું નથી, વપરાયો નથી
