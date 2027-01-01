@@ -798,3 +798,4 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 ## Khodiyana lions, 1 Jan 2027
 - `assets/people/mahesh_kaswala_mla_savarkundla.jpg`, `..._cutout.png`: Mahesh Kaswala, MLA Savarkundla (from user)
 - `videos/2027-01-01-khodiyana-sinh/` (ખોડિયાણા, સાવરકુંડલા: CCTVમાં 2 સાવજ; no reporter named), builder `tools/khodiyana_sinh/`
+- assets/people/virendrasinh_jadeja_rapar_mla.jpg: વીરેન્દ્રસિંહ જાડેજા, ધારાસભ્ય, રાપર (તેમણે મોકલેલો, 1 Jan 2027)
