@@ -794,3 +794,7 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - Always use `assets/posters/newyear_2027_letters/ny.py` header/footer with the standard logo `assets/brand/bharat_setu_logo.png`. Do not swap in festival or New Year logos
 - Viewers letter BSN/2027/09: `assets/posters/newyear_2027_viewers/` (build `hd.py`, 600 dpi)
 - videos/2027-01-01-jesar-dipdo/: long 16:9 video built 1 Jan 2027 (71.8 s), builder long.py; not uploaded
+
+## Khodiyana lions, 1 Jan 2027
+- `assets/people/mahesh_kaswala_mla_savarkundla.jpg`, `..._cutout.png`: Mahesh Kaswala, MLA Savarkundla (from user)
+- `videos/2027-01-01-khodiyana-sinh/` (ખોડિયાણા, સાવરકુંડલા: CCTVમાં 2 સાવજ; no reporter named), builder `tools/khodiyana_sinh/`
