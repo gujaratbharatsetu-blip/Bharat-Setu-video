@@ -31,5 +31,5 @@ for i,s in enumerate(["આરોપી: હેડ કોન્સ્ટેબલ
 f=F(44);a=int(d.textlength("સ્રોત",font=f))+60;w=a+int(d.textlength("ACB ગુજરાત",font=f))+70;x=(W-w)//2;y=1665
 d.rounded_rectangle((x,y,x+w,y+96),16,fill="white",outline=(200,200,206),width=3);d.rounded_rectangle((x,y,x+a,y+96),16,fill=RED)
 d.text((x+a/2,y+50),"સ્રોત",font=f,fill="white",anchor="mm");d.text((x+a+(w-a)/2,y+50),"ACB ગુજરાત",font=f,fill=DK,anchor="mm")
-d.rectangle((0,H-120,W,H),fill=RED);s="પૂરો અહેવાલ YouTube પર: ભારત સેતુ ન્યૂઝ";d.text((W/2,H-60),s,font=fit(s,50,W-80,0),fill="white",anchor="mm")
+d.rectangle((0,H-120,W,H),fill=RED);s="ફોલો કરો: ભારત સેતુ ન્યૂઝ";d.text((W/2,H-60),s,font=fit(s,50,W-80,0),fill="white",anchor="mm")
 im.save("4_WhatsApp_Plate_Bhuj_ACB.jpg",quality=95,subsampling=0)
