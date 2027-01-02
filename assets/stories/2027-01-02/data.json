@@ -1,0 +1,30 @@
+{
+ "date": "2 જાન્યુઆરી 2027",
+ "day": "2",
+ "month": "જાન્યુઆરી 2027",
+ "weekday": "શનિવાર",
+ "morning": {
+  "tithi": "માગશર વદ દશમ",
+  "tithi_note": "બપોરે 2:24 સુધી, પછી અગિયારસ",
+  "samvat": "૨૦૮૩",
+  "rashi": "તુલા",
+  "sunrise": "07:17",
+  "sunset": "06:09",
+  "special": "",
+  "source": "તાપમાન: yr.no (સુરત) | પંચાંગ: Shubh Panchang, KundliGPT, Vaya | સૂર્યોદય-અસ્ત: sunrisesunsettime.org (સુરત)",
+  "tmax": "35",
+  "tmin": "22"
+ },
+ "fuel": {
+  "asof": "",
+  "tag": "",
+  "rows": [],
+  "source": ""
+ },
+ "market": {
+  "asof": "",
+  "tag": "",
+  "source": ""
+ },
+ "iso": "2027-01-02"
+}
