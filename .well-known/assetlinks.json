@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bharatsetu.news",
+      "sha256_cert_fingerprints": ["AA:86:4C:58:EB:0D:AC:56:03:D6:0D:77:DD:47:C0:53:CC:83:67:5C:BF:E3:A1:D4:1E:62:E0:62:F3:70:05:14"]
+    }
+  }
+]
