@@ -1,0 +1,18 @@
+import sys
+exec(open('build/short.py').read().split("VO=load('hl_clean.wav')")[0])
+W,H=1080,1920
+fr=Image.new('RGB',(W,H),(251,250,247))
+ban=Image.open('ban.png').convert('RGB');b=ImageOps.fit(ban,(1080,900),Image.LANCZOS,centering=(.4,.4))
+m=Image.new('L',(1080,900),255);d=ImageDraw.Draw(m)
+for y in range(220): d.line((0,y,1080,y),fill=int(255*y/220))
+fr.paste(b,(0,900),m)
+p=Image.open('person.png').convert('RGBA');p=p.crop(p.getbbox());p=p.resize((int(p.width*900/p.height),900),Image.LANCZOS)
+halo=Image.new('RGBA',p.size,(255,255,255,0));halo.paste((255,255,255,255),(0,0),p.getchannel('A').filter(ImageFilter.MaxFilter(11)))
+put(fr,halo,(W-p.width)//2+120,900);put(fr,p,(W-p.width)//2+120,900)
+d=ImageDraw.Draw(fr)
+d.text((540,450),'રામવાવ',font=F(170),fill=RED,anchor='mm')
+d.text((540,575),'તા. રાપર, જિ. કચ્છ',font=F(52),fill=DK,anchor='mm')
+d.text((540,700),'ગાયનું ઘાસ',font=F(130),fill=DK,anchor='mm')
+d.text((540,865),'ગયું ક્યાં?',font=F(160),fill=RED,anchor='mm')
+put(fr,box([('ચોથી વાર અનશન!',76,WH)],w=760,fill=RED,bar=False),40,1620)
+put(fr,lg(300),750,60);bottom(fr);fr.save('2_3_Short_Cover_Ramvav.jpg',quality=93)
