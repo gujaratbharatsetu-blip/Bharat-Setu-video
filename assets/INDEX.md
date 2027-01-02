@@ -810,3 +810,8 @@ Samples and pictures of the app: announcement post (not approved), New Year card
 - people/vaghela_chief_officer_banner_keshod2023.jpg, vaghela_cut.png: ચીફ ઓફિસર મુકેશ વાઘેલા (યુઝરે ઓળખ આપી; 2023નું કેશોદ બેનર)
 - people/chavda_cut.png: પ્રશાંત ચાવડા (બાઈટમાંથી)
 - people/dhoraji_2027-01-01_unnamed.jpg: યુઝરે આપેલો ફોટો, નામ જણાવ્યું નથી, વપરાયો નથી
+
+## અમરાઈવાડી હત્યા (2 જાન્યુઆરી 2027)
+- `people/anupamsinh_gahlaut_cp_surat_bg.jpg`, `_desk.jpg`, `_cp_cutout.png`: અનુપમસિંહ ગહલૌત, પોલીસ કમિશ્નર (યુઝરે આપેલા ફોટા)
+- `places/ahmedabad/amraiwadi_police_station.png`: અમરાઈવાડી પોલીસ સ્ટેશન (યુઝરે આપેલો)
+- `videos/2026-12-29-amraiwadi-hatya/`, builder `tools/amraiwadi_hatya/`
